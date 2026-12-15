@@ -2,7 +2,7 @@ import eslintPluginAstro from "eslint-plugin-astro";
 import tseslint from "typescript-eslint";
 
 export default [
-  { ignores: ["dist/", ".astro/", "node_modules/", ".wrangler/", "playwright-report/", "test-results/"] },
+  { ignores: ["dist/", ".astro/", "node_modules/", ".wrangler/", "playwright-report/", "test-results/", ".cloudflare/", ".claude/", ".agents/", ".gemini/", ".codex/"] },
   ...tseslint.configs.recommended,
   ...eslintPluginAstro.configs.recommended,
   {

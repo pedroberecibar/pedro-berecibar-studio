@@ -9,6 +9,7 @@ Este proyecto usa el [framework de agentes](https://github.com/pedroberecibar/fr
 - **Contratos:** `src/content.config.ts` (esquemas de las content collections) y `src/data/site.ts` (datos de contacto y de marca). Solo se cambian con permiso del PM.
 - **Módulos puros:** `src/lib/` no importa componentes, DOM ni estado de UI. Lo verifica el lint.
 - **Contenido:** cada campo nuevo de una collection va dentro del esquema, con un test que valide los archivos de contenido existentes.
+- **Diseño:** toda UI pasa por la skill Impeccable (`.claude/skills/impeccable`, `.agents/skills/impeccable`). Sus hooks revisan cada archivo de UI que editás, y la CI corre `npx impeccable detect`: si encuentra patrones de diseño genérico de IA, la CI queda en rojo. Antes de diseñar, leé `PRODUCT.md` y `DESIGN.md` cuando existan.
 - **Plan y contratos:** [`docs/plan-sprints.md`](docs/plan-sprints.md). Especificación: [`docs/ERS.md`](docs/ERS.md).
 
 ## Confidencialidad (regla dura)

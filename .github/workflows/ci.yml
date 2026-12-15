@@ -43,6 +43,10 @@ jobs:
         if: steps.node.outputs.present == 'true'
         run: npm run build
 
+      - name: Detector de diseño genérico (Impeccable)
+        if: steps.node.outputs.present == 'true'
+        run: npx -y impeccable detect src/ $(find .cloudflare/output -name '*.html' 2>/dev/null)
+
       - name: Instalar chromium de Playwright
         if: steps.node.outputs.present == 'true'
         run: npx playwright install --with-deps chromium
