@@ -81,6 +81,14 @@
 
 **Entregable:** una sesión con Pedro: el cliente principal, el nicho, 2 o 3 paquetes con su alcance y precio de entrada, y la promesa central. Se guarda en el repo privado y completa las marcas [S2] del ERS.
 
+### T2.5 Investigación de referencias visuales (QA y datos · riesgo bajo)
+
+**Entregable:** `diseno/referencias.md` en el repo privado, con capturas en `diseno/capturas/`. Parte de las dos referencias de Pedro, docker.com y stripe.com, y suma de 8 a 10 sitios del mismo estilo (B2B técnico, claro y premium). De cada uno: paleta, tipografía, grilla y ritmo, tratamiento del hero, ilustraciones o diagramas, la forma de mostrar el producto o los casos, las pruebas de confianza, el motion y los componentes que se repiten. Cierra con los patrones en común y con 3 direcciones de diseño posibles para Pedro.
+
+### T2.6 Design system (PM · riesgo bajo)
+
+**Entregable:** un taller con Pedro sobre T2.5, con variantes visuales para comparar y elegir. El resultado es `DESIGN.md` en este repo, con principios, tokens (color claro/oscuro, tipografía, espaciado, radios, sombras y motion), los componentes base y el uso de ilustraciones y diagramas, más su traducción a tokens `@theme` de Tailwind. Pedro lo aprueba antes de T3.1.
+
 ### T2.2 Textos del sitio (Dev ágil · riesgo bajo)
 
 **Entregable:** `src/content/` con el copy de la home, los servicios, el sobre mí y el contacto, según la voz definida y la banlist.
@@ -99,7 +107,7 @@
 
 ### T3.1 Diseño base y layout (Dev ágil · riesgo bajo)
 
-**Entregable:** los tokens, la tipografía, el header, el footer y las primitivas. Se reutiliza `04-diseno` del repo privado y se ajusta al nuevo posicionamiento.
+**Entregable:** los tokens, la tipografía, el header, el footer y las primitivas, implementados según `DESIGN.md` (T2.6).
 
 ### T3.2 Home y servicios (Dev ágil · riesgo bajo)
 
@@ -114,6 +122,10 @@
 ### T3.4 Contacto, calificación y embudo (Dev de lógica · riesgo alto)
 
 **Entregable:** RF-06, RF-07 y RF-08: el formulario con validación y honeypot, el Worker `/api/contact` con el servicio de email, la confirmación al cliente y el link a la agenda.
+
+### T3.6 Demo de chatbot de WhatsApp sobre la distribuidora ficticia (Dev de lógica · riesgo alto)
+
+**Entregable:** en el repo público `consultora-demo-pedidos`, un bot que responde precio y stock y toma pedidos, con derivación a una persona y un reporte semanal. Es el caso demostrable del nicho de T1.1, con un video corto y su página en `/casos`.
 
 ### T3.5 SEO, analítica y QA del sprint (QA y datos · riesgo bajo)
 
