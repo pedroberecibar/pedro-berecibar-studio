@@ -43,6 +43,10 @@ jobs:
         if: steps.node.outputs.present == 'true'
         run: npm run build
 
+      - name: Instalar chromium de Playwright
+        if: steps.node.outputs.present == 'true'
+        run: npx playwright install --with-deps chromium
+
       - name: E2E y accesibilidad (axe a 360 y 1280 px)
         if: steps.node.outputs.present == 'true'
         run: npm run test:e2e --if-present
