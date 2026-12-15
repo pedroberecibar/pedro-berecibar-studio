@@ -10,6 +10,8 @@ Este proyecto usa el [framework de agentes](https://github.com/pedroberecibar/fr
 - **Módulos puros:** `src/lib/` no importa componentes, DOM ni estado de UI. Lo verifica el lint.
 - **Contenido:** cada campo nuevo de una collection va dentro del esquema, con un test que valide los archivos de contenido existentes.
 - **Diseño:** toda UI pasa por la skill Impeccable (`.claude/skills/impeccable`, `.agents/skills/impeccable`). Sus hooks revisan cada archivo de UI que editás, y la CI corre `npx impeccable detect`: si encuentra patrones de diseño genérico de IA, la CI queda en rojo. Antes de diseñar, leé `PRODUCT.md` y `DESIGN.md` cuando existan.
+- **Textos:** el copy se escribe con las skills `copywriting` y `copy-editing`, y todo texto visible pasa al final por `humanizer`. Cada afirmación tiene que poder respaldarse: nada de métricas inventadas ni superlativos ("líder", "el mejor", "soluciones innovadoras"). Se aceptan con la checklist "people-first" de Google. El contexto de marketing va en `.agents/product-marketing.md` (skill `product-marketing`): en este repo público no lleva precios, nombres de competidores ni datos de clientes, que quedan en el repo privado.
+- **SEO:** `seo-audit`, `schema` (JSON-LD) y `ai-seo` (visibilidad en asistentes de IA).
 - **Plan y contratos:** [`docs/plan-sprints.md`](docs/plan-sprints.md). Especificación: [`docs/ERS.md`](docs/ERS.md).
 
 ## Confidencialidad (regla dura)
