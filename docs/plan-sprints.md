@@ -91,7 +91,7 @@
 
 ### T2.2 Textos del sitio (Dev ágil · riesgo bajo)
 
-**Entregable:** `src/content/` con el copy de la home, los servicios, el sobre mí y el contacto, según la voz definida y la banlist.
+**Entregable:** `src/content/` con el copy de la home, los servicios, el sobre mí y el contacto, según la voz definida y la banlist. Se escribe con las skills `copywriting` y `copy-editing`, con `humanizer` como pasada final obligatoria; el contexto sale de `.agents/product-marketing.md`. Criterio de aceptación: la checklist "people-first" de Google y ninguna afirmación sin respaldo.
 
 ### T2.3 Casos de estudio anonimizados (Dev ágil · riesgo bajo)
 
@@ -129,7 +129,7 @@
 
 ### T3.5 SEO, analítica y QA del sprint (QA y datos · riesgo bajo)
 
-**Entregable:** RNF-03 y RNF-06, más un informe de QA con capturas a 360 y 1280 px en `docs/qa/`.
+**Entregable:** RNF-03 y RNF-06 (con las skills `seo-audit`, `schema` y `ai-seo`, más una auditoría única con `claude-seo` antes del lanzamiento), más un informe de QA con capturas a 360 y 1280 px en `docs/qa/`.
 
 ## Sprint 4: lanzamiento y operación del embudo
 

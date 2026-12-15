@@ -1,71 +1,135 @@
 {
-  "version": 1,
   "skills": {
+    "ai-seo": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "aef248b22656dbf33c8c08fc8eb07f735abf297b9b58fe5b190363f4d48fe024",
+      "installMode": "copy",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "better-accessibility": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "c51486eff474937f7b66f036448465e4db1b15ef0706d79ab8e3a46f1796dd92",
       "skillPath": "skills/better-accessibility/SKILL.md",
-      "computedHash": "6b7ce68b54e8899f2678d47b0cc772c4aeb9ce178a2eec93c945948c1b044f19"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-colors": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "eaf1b10b3d4d23169a750b75e09c689892b4273f558c5a99ea685551df2c5ce6",
       "skillPath": "skills/better-colors/SKILL.md",
-      "computedHash": "47c25cca097d0993190ca12b416ec0be08429d8086d99adcac4621aa0e1f110f"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-interface": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "f19a0e91f4dc5f53329ad9940e70b7a7b9b8b9772ca3b5ade52325a667c026d6",
       "skillPath": "skills/better-interface/SKILL.md",
-      "computedHash": "c7a2c30c0b13709b2fa7e4210eef55907d8887017c15ea43478752db4f935fbf"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-layout": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "f5a1de4443ffab8dc2d72c69a5b6dbdb7bdc5a6153916de74b6284de9c5bccc9",
       "skillPath": "skills/better-layout/SKILL.md",
-      "computedHash": "c8d251ca0542cd92996b70d86d573e3972ba99fd23f5161d0b3ddf642516802e"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-typography": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "4ace2e7a66dff91e0d958ba8ed3610909d42828ae9353b60fd708b82fd76287f",
       "skillPath": "skills/better-typography/SKILL.md",
-      "computedHash": "3fb90fed3aeb57a6a545be4e4f285f0d1babdaff9644ec3526857437481747a1"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-ui": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "086bb100281b79da584d6c5355730ce3828f23451b73da8d944b4a5069ff7f03",
       "skillPath": "skills/better-ui/SKILL.md",
-      "computedHash": "907e6137d2019fe2b7de2357246ad8041d1b8318ba5c085cd0cb560ebb97025a"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "better-writing": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "8378e6578d61178cba4bfe0a2811fdd85620d73b0a0165d290637b96a8a8a9fa",
       "skillPath": "skills/better-writing/SKILL.md",
-      "computedHash": "a66da2a345b8e0c220841665c261cc9776c293fdb5d22f5165a98d0e7c790841"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     },
     "break": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "47aa1905bd1cd1d06806fbe003d3b0d6dc44ed9fd82e4ca096d3da5c9cd1098d",
       "skillPath": "skills/break/SKILL.md",
-      "computedHash": "908cb0db20a827e5e4862e700a8cb000d0979c8938b224f5f5e699b096d3e094"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "f419f842fb99de48fbc60d5b0105608c44e1f5a0cd7bff6e13785055bc1a4c30",
+      "installMode": "copy",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "installMode": "copy",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "customer-research": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "8acf4898d060811ac99940b75f47293fe37b1f8da4ecdf81aa2511618587d5bb",
+      "installMode": "copy",
+      "skillPath": "skills/customer-research/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "explain-interface": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "5446a4d8eb3bc1a78ad7827592293de7c813b28eacbf38bef8548accf305ee6b",
       "skillPath": "skills/explain-interface/SKILL.md",
-      "computedHash": "e30c30938fce98dcf8156c083f89b8015e3042f460bb9228dedeac8e4a8df557"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "computedHash": "5b1f74c933f91161808a82179bbd2b93b2d352c7275ca04e74bd4d691651a6ab",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
     },
     "interface-review": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "e087b9067a3c3d888a5f3eacef6abb49b11bc799aa8e09680e45d2e2abfb5595",
       "skillPath": "skills/interface-review/SKILL.md",
-      "computedHash": "e8575144eb155448757a82a3b89825c87045a85ca2ed3bd9131c53fc9682c8a5"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "product-marketing": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "c1106720e3d801e9b731110ef22e7b1b055f65a4de32136762683307a74707bc",
+      "installMode": "copy",
+      "skillPath": "skills/product-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "installMode": "copy",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "installMode": "copy",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     },
     "variant": {
-      "source": "jakubkrehel/skills",
-      "sourceType": "github",
+      "computedHash": "5e73bf30b2fe991e6113e4742bddcd5f12e9f6ef0f88aaadf7b746a53fa71b28",
       "skillPath": "skills/variant/SKILL.md",
-      "computedHash": "9d6d18d4305ff7f46e2120c05596986800780fee069ac978c94d60b587cb80cc"
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
