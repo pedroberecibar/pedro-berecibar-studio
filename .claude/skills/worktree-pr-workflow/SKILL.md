@@ -21,6 +21,7 @@ Además, los agentes suelen ejecutarse con permisos amplios (en Orca, Claude Cod
 4. **No commitees secretos ni artefactos generados**: `.env`, credenciales, tokens, `node_modules/`, `vendor/`, builds. Si algo así aparece en `git status`, frená y revisá el `.gitignore`.
 5. **Quedate dentro del alcance de la tarea.** Tocar archivos no relacionados genera conflictos con los otros worktrees que corren en paralelo y ensucia la revisión.
 6. **Pedí confirmación antes de cualquier comando destructivo**: `git reset --hard`, `git clean -fdx`, `git branch -D`, `git worktree remove`, borrar archivos fuera de tu worktree. Pueden borrar trabajo sin commitear, propio o de otro agente. Si los worktrees viven dentro del repo (`.worktrees/`), un `git clean -fdx` en el checkout principal los elimina a todos.
+7. **Antes de `git init`, `git worktree add` o `git worktree remove`, avisale al usuario y esperá su confirmación: en Orca cierran todas las terminales del proyecto.** Cuando cambia cómo Orca ve la carpeta (pasa a ser un repo git o se crea o quita un worktree), Orca mata a la vez todas las terminales abiertas de ese proyecto, incluida la tuya y las de otros agentes. El comando sí se ejecuta, pero su resultado se pierde y cualquier trabajo a mitad de camino en esas sesiones queda cortado. Antes de correrlo, pedile al usuario que deje las otras sesiones en un punto de corte, y decile que después las retome con `claude --resume <id>` o `/resume` (los transcripts no se pierden). Si el corte te toca a vos, al retomar verificá con `git status` / `git worktree list` qué quedó hecho antes de repetir nada.
 
 ## 1. Al empezar una tarea
 
@@ -32,7 +33,7 @@ git worktree list           # en qué worktree estás
 git status                  # árbol limpio
 ```
 
-- **Si estás en `main`**, no empieces. Pedile al usuario que cree un worktree para la tarea desde Orca, o crealo vos:
+- **Si estás en `main`**, no empieces. Pedile al usuario que cree un worktree para la tarea desde Orca, o crealo vos, previa confirmación (ver regla 7: cierra las terminales del proyecto):
   ```bash
   # con el CLI de Orca, si está disponible (command -v orca)
   orca worktree create --name <tipo>/<slug> --agent claude

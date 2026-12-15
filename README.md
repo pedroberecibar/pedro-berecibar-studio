@@ -1,6 +1,7 @@
 # Pedro Berecibar Studio
 
-Código fuente del sitio personal y portfolio de Pedro Berecibar: desarrollo web full-stack con criterio de datos.
+Sitio y portfolio de Pedro Berecibar: desarrollo de software, automatización de procesos y chatbots integrados a las herramientas de gestión de cada negocio.
 
-Se desarrolla con una oficina de agentes de IA coordinada por un PM, con Pedro como Product Owner.
-Todo cambio entra por pull request; ver `AGENTS.md`.
+- **Stack:** Astro + Tailwind CSS, con deploy en Cloudflare Pages.
+- **Cómo se trabaja:** un equipo de agentes de IA coordinado por un PM, con Pedro como Product Owner. Las reglas están en [`AGENTS.md`](AGENTS.md) y el plan, en [`docs/plan-sprints.md`](docs/plan-sprints.md).
+- **Cómo entra un cambio:** por pull request, con la CI en verde.

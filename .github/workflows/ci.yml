@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Se mantiene en verde antes de que exista el sitio (T0.2 agrega package.json).
+      - name: Detectar el proyecto de Node
+        id: node
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.node.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        if: steps.node.outputs.present == 'true'
+        run: npm ci
+
+      - name: Lint y tipos
+        if: steps.node.outputs.present == 'true'
+        run: npm run lint --if-present && npm run check --if-present
+
+      - name: Tests
+        if: steps.node.outputs.present == 'true'
+        run: npm test --if-present
+
+      - name: Build
+        if: steps.node.outputs.present == 'true'
+        run: npm run build
+
+      - name: E2E y accesibilidad (axe a 360 y 1280 px)
+        if: steps.node.outputs.present == 'true'
+        run: npm run test:e2e --if-present
+
+      - name: Sin proyecto todavía
+        if: steps.node.outputs.present != 'true'
+        run: echo "Todavía no hay package.json; se omiten los checks de Node."
