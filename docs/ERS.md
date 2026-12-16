@@ -12,8 +12,16 @@ Que un dueño o responsable de una pyme entre al sitio, entienda en 10 segundos 
 
 - **Servicios:** desarrollo de software a medida, automatización de procesos y chatbots (WhatsApp/web) integrados a las herramientas de gestión del negocio.
 - **Perfil:** estudiante avanzado de Ingeniería en Sistemas (UTN FRC), especializado en IA y automatización.
-- **Cliente principal, nicho y paquetes con alcance:** [S2].
-- **Precios:** no se publican en el sitio, salvo que en S2 se decida mostrar un "desde".
+- **Cliente principal:** comercios y distribuidoras de Córdoba que venden por WhatsApp y llevan stock y precios en planillas o en un sistema de gestión (corralones, ferreterías, repuestos, mayoristas). Decide el dueño.
+- **Promesa principal:** el WhatsApp del comercio responde solo las consultas de precio y stock, y cada semana el dueño ve cuántas atendió. Apoyos: un piloto con precio cerrado y resultado acordado antes de empezar, y la cercanía de alguien que está en Córdoba.
+- **Paquetes:**
+  1. **Piloto "Consultas por WhatsApp":** 3 semanas, precio cerrado, criterio de aceptación medible y garantía (ajuste sin costo con tope y devolución parcial si no se cumple).
+  2. **Automatización con tablero:** una tarea con planillas automatizada, más un tablero con el resultado. Se cotiza tras el diagnóstico.
+  3. **Sistema o integración a medida:** por etapas, tras el diagnóstico.
+  4. **Soporte mensual:** monitoreo, ajustes menores y reporte semanal.
+- **Precios:** se publica el "desde" del piloto y del soporte mensual. El resto se cotiza tras el diagnóstico. Los montos viven en el repo privado hasta que se publiquen en el sitio.
+- **Capacidad:** un piloto a la vez. El sitio no promete plazos más cortos que 3 semanas.
+- **Marca:** una marca propia, con nombre a definir [S2]. Pedro aparece con nombre y foto como quien hace el trabajo.
 
 ## 3. Requisitos funcionales
 
