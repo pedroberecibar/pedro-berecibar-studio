@@ -16,7 +16,7 @@ for (const { nombre, width, height } of viewports) {
       await expect(page.locator("html")).toHaveAttribute("lang", "es");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        "Pedro Berecibar Studio — sitio en construcción",
+        "Pobit — sitio en construcción",
       );
 
       const resultados = await new AxeBuilder({ page }).analyze();

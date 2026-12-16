@@ -1,4 +1,4 @@
-# ERS: sitio y embudo de Pedro Berecibar Studio
+# ERS: sitio y embudo de Pobit
 
 Especificación de requisitos del MVP. Lo que dependa del posicionamiento (Sprint 2) queda marcado **[S2]** y se completa cuando Pedro lo apruebe.
 
@@ -21,7 +21,7 @@ Que un dueño o responsable de una pyme entre al sitio, entienda en 10 segundos 
   4. **Soporte mensual:** monitoreo, ajustes menores y reporte semanal.
 - **Precios:** se publica el "desde" del piloto y del soporte mensual. El resto se cotiza tras el diagnóstico. Los montos viven en el repo privado hasta que se publiquen en el sitio.
 - **Capacidad:** un piloto a la vez. El sitio no promete plazos más cortos que 3 semanas.
-- **Marca:** una marca propia, con nombre a definir [S2]. Pedro aparece con nombre y foto como quien hace el trabajo.
+- **Marca:** **Pobit**, de las iniciales de Pedro Oscar Berecibar. Se pronuncia "pó-bit" y va siempre con la bajada "Automatización y software para pymes". Pedro aparece con nombre y foto como quien hace el trabajo. Dominio: `pobit.com.ar`.
 
 ## 3. Requisitos funcionales
 
