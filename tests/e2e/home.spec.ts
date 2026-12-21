@@ -19,6 +19,11 @@ for (const { nombre, width, height } of viewports) {
         "Tu WhatsApp responde precio y stock solo.",
       );
 
+      // La charla del hero se anima una vez al entrar: axe mide el estado final.
+      await page.waitForFunction(() =>
+        document.getAnimations().every((a) => a.playState !== "running"),
+      );
+
       const resultados = await new AxeBuilder({ page }).analyze();
       expect(resultados.violations).toEqual([]);
     });
