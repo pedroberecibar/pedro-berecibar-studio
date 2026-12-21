@@ -55,7 +55,7 @@ for (const { nombre, width, height } of viewports) {
       await expect(indice.getByRole("link", { name: /Consultas por WhatsApp/ })).toHaveCount(0);
 
       await filas.first().getByRole("link").click();
-      await expect(page).toHaveURL(/\/servicios\/automatizacion-y-tableros$/);
+      await expect(page).toHaveURL(/\/servicios\/automatizacion-y-tableros\/?$/);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     });
 
