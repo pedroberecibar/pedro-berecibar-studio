@@ -63,7 +63,9 @@ const rotulo = "actualizado solo, 07:00";
         <p class="font-display text-xs font-bold">Lista de precios</p>
         <ChipEjemplo />
       </div>
-      <div class="mt-2 grid grid-cols-2 gap-3 text-[0.8rem] leading-tight">
+      <div class="mt-2 grid grid-cols-2 gap-x-3 text-[0.8rem] leading-tight">
+        <p class="pb-1 text-[0.7rem] text-tinta-suave">Proveedor</p>
+        <p class="pb-1 text-[0.7rem] text-tinta-suave">Tu lista</p>
         <ul class="divide-y divide-linea border-y border-linea">
           {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.precio.replace("$ ", "")}</span></li>)}
         </ul>

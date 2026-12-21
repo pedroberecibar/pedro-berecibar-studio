@@ -24,7 +24,7 @@ const servicios = (await getCollection("servicios"))
   aria-labelledby={titulo ? "titulo-servicios" : undefined}
   aria-label={titulo ? undefined : "Servicios"}
 >
-  <div class:list={["mx-auto max-w-6xl px-5 pb-20 md:px-8 md:pb-28", titulo ? "pt-20 md:pt-28" : "pt-2 md:pt-4"]}>
+  <div class:list={["mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-20", titulo ? "pt-20 md:pt-28" : "pt-2 md:pt-4"]}>
     {
       titulo && (
         <h2 id="titulo-servicios" class="max-w-[20ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">

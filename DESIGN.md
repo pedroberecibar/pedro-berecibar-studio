@@ -283,7 +283,7 @@ Cada una ocurre una sola vez, cuando el contenido llega al 90% inferior de la pa
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
 - **Filas del índice de servicios:** entran desde la izquierda con 32px, escalonadas. El divisor no se mueve.
 - **Pasos de "Cómo funciona":** el número aparece, su línea se dibuja hacia el paso siguiente y el texto se descubre de arriba hacia abajo con `clip-path`. En escritorio se encadenan (200ms entre pasos, unos 0,9s en total); en celular cada paso se dispara al llegar.
-- **Precio:** cuenta de 0 al valor en 1s con salida cúbica. El texto real queda debajo, transparente, así el ancho no cambia.
+- **Precio:** sin conteo. Un precio que cuenta desde 0 no informa nada; el conteo queda para mediciones (consultas atendidas). El precio llega con la aparición normal de su sección.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
 - **Antes y después:** el "después" llega desde la derecha 300ms después.
 - **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y sigue marcando solo "lo que el sistema hizo solo": la planilla, la charla, el paso de stock, el producto más consultado.

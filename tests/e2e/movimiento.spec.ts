@@ -178,14 +178,13 @@ test.describe("con movimiento", () => {
     expect(enCurso).toEqual([]);
   });
 
-  test("el precio cuenta hasta su valor y queda con el texto de la oferta", async ({ page }) => {
+  test("el precio no cuenta: aparece con su valor", async ({ page }) => {
     await page.goto("/");
-    const precio = page.locator("#precio [data-contar]");
+    const precio = page.locator('#precio [data-mov="precio"]');
     await precio.scrollIntoViewIfNeeded();
     await expect(precio).toHaveText("USD 400");
-    // El conteo no deja nada colgado: ni la capa ni la clase.
+    await expect(page.locator("#precio [data-contar]")).toHaveCount(0);
     await expect(page.locator(".conteo-capa")).toHaveCount(0);
-    await expect(precio).not.toHaveClass(/contando/);
   });
 
   test("el encabezado se compacta al bajar sin cambiar de alto", async ({ page }) => {
