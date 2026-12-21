@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import IndiceServicios from "../../components/servicios/IndiceServicios.astro";
+import Contacto from "../../components/Contacto.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Base
+  titulo="Servicios de automatización y software para pymes | Pobit"
+  descripcion="Un bot de WhatsApp que responde precio y stock, planillas que se actualizan solas y sistemas a medida. Para pymes de Córdoba, con un resultado acordado."
+>
+  <Header />
+  <main id="contenido">
+    <section class="bg-white" aria-labelledby="titulo-servicios-pagina">
+      <div class="mx-auto max-w-6xl px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-20">
+        <h1 id="titulo-servicios-pagina" class="max-w-[20ch] text-[2.35rem] font-extrabold leading-[1.04] sm:text-5xl lg:text-[3.6rem]">
+          Tres servicios para trabajar menos a mano.
+        </h1>
+        <p class="mt-5 max-w-[58ch] text-lg leading-relaxed text-tinta-suave md:mt-6 md:text-xl">
+          Los tres se hacen con el mismo método. Empezamos con un diagnóstico gratis de 20 minutos, acordamos por escrito
+          qué se va a lograr y cómo se mide, y lo ponemos en marcha con tu equipo.
+        </p>
+      </div>
+    </section>
+    <IndiceServicios />
+    <Contacto />
+  </main>
+  <Footer />
+</Base>

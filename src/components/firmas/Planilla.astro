@@ -1,0 +1,95 @@
+---
+import ChipEjemplo from "./ChipEjemplo.astro";
+import Marca from "./Marca.astro";
+
+interface Props {
+  tamano: "grande" | "mini";
+}
+
+const { tamano } = Astro.props;
+const grande = tamano === "grande";
+
+// Datos de ejemplo. "cambio" marca lo que la automatización actualizó sola.
+const filas = [
+  { producto: "Cemento 50 kg", precio: "$ 10.400", cambio: true },
+  { producto: "Hierro del 8", precio: "$ 8.120", cambio: false },
+  { producto: "Cal 25 kg", precio: "$ 4.300", cambio: false },
+];
+const rotulo = "actualizado solo, 07:00";
+---
+
+{
+  grande ? (
+    <figure class="planilla mx-auto w-full max-w-[26rem] rounded-tarjeta border border-linea bg-white p-4 shadow-tarjeta sm:p-5" aria-label="Ejemplo de una lista de precios que se actualiza sola">
+      <div class="flex items-center justify-between gap-3">
+        <p class="font-display text-[0.95rem] font-bold">Lista de precios, 07:00</p>
+        <ChipEjemplo />
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+        <section aria-labelledby="planilla-proveedor">
+          <p id="planilla-proveedor" class="font-display text-sm font-bold text-tinta-suave">Lista del proveedor</p>
+          <ul class="mt-2 divide-y divide-linea border-y border-linea">
+            {
+              filas.map((f) => (
+                <li class="fila">
+                  <span class="text-[0.95rem] leading-tight">{f.producto}</span>
+                  <span class="tabular text-[0.95rem] font-semibold">{f.precio}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section aria-labelledby="planilla-tuya">
+          <p id="planilla-tuya" class="font-display text-sm font-bold text-tinta-suave">Tu lista</p>
+          <ul class="mt-2 divide-y divide-linea border-y border-linea">
+            {
+              filas.map((f, i) => (
+                <li class="fila">
+                  <span class="text-[0.95rem] leading-tight">{f.producto}</span>
+                  <span class="tabular text-[0.95rem] font-semibold">
+                    {f.cambio ? <Marca anima retraso={0.6 + i * 0.5}>{f.precio}</Marca> : f.precio}
+                  </span>
+                  {f.cambio && <span class="rotulo text-xs leading-tight text-tinta-suave" style={`--r:${1.1 + i * 0.5}s`}>{rotulo}</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </figure>
+  ) : (
+    <div class="mx-auto w-full max-w-[17rem] rounded-chico border border-linea bg-white p-3 shadow-tarjeta" aria-hidden="true">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-display text-xs font-bold">Lista de precios</p>
+        <ChipEjemplo />
+      </div>
+      <div class="mt-2 grid grid-cols-2 gap-3 text-[0.8rem] leading-tight">
+        <ul class="divide-y divide-linea border-y border-linea">
+          {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.precio.replace("$ ", "")}</span></li>)}
+        </ul>
+        <ul class="divide-y divide-linea border-y border-linea">
+          {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.cambio ? <Marca>{f.precio.replace("$ ", "")}</Marca> : f.precio.replace("$ ", "")}</span></li>)}
+        </ul>
+      </div>
+      <p class="mt-2 text-xs text-tinta-suave">{rotulo}</p>
+    </div>
+  )
+}
+
+<style>
+  .fila {
+    display: flex;
+    min-height: 5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+  .rotulo {
+    animation: aparecer 0.5s var(--ease-salida) both;
+    animation-delay: var(--r);
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
