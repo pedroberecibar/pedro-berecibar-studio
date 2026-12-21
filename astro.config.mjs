@@ -9,6 +9,7 @@ export default defineConfig({
   // Dominio provisional: se confirma en T4.1.
   site: "https://pobit.com.ar",
   adapter: cloudflare(),
+  devToolbar: { enabled: false },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

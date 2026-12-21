@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: clase = "" } = Astro.props;
+---
+
+<span class={`font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.03em] ${clase}`}>
+  Pobit<span class="text-pobit-500" aria-hidden="true">.</span>
+</span>

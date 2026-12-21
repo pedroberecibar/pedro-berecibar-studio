@@ -1,0 +1,45 @@
+---
+const preguntas = [
+  {
+    p: "WhatsApp ya trae un bot. ¿Para qué necesito esto?",
+    r: "El de WhatsApp contesta en general, pero no sabe si tenés un producto ni cuánto sale. El que armo lee tu lista de precios y tu stock, te pasa lo que no puede resolver y cada lunes te muestra qué pasó.",
+  },
+  {
+    p: "¿Y si el bot le contesta cualquier cosa a un cliente?",
+    r: "Responde solo con lo que está en tu lista. Si la consulta no está ahí, o es un reclamo, se la pasa a una persona y te avisa. Antes de prenderlo lo probamos juntos con consultas reales.",
+  },
+  {
+    p: "¿Qué pasa si no funciona como esperaba?",
+    r: "Antes de empezar fijamos un número para decir que funciona. Si no se cumple, lo ajusto sin cobrarte hasta 2 semanas más, y si aun así no llega, te devuelvo la mitad del piloto.",
+  },
+  {
+    p: "Trabajás solo. ¿Qué pasa si un día no estás?",
+    r: "Todo queda a tu nombre: la cuenta, los datos y el código, con la documentación de cómo funciona. No quedás atado a mí para seguir usándolo.",
+  },
+  {
+    p: "No tengo una lista de precios ordenada. ¿Sirve igual?",
+    r: "Primero hay que ordenarla, y eso lo vemos en el diagnóstico. A veces el primer paso es justamente ese, y el bot viene después.",
+  },
+];
+---
+
+<section id="preguntas" class="bg-white" aria-labelledby="titulo-preguntas">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
+    <h2 id="titulo-preguntas" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
+      Lo que me preguntan antes de arrancar.
+    </h2>
+    <div class="divide-y divide-linea border-y border-linea lg:col-span-7">
+      {
+        preguntas.map((q) => (
+          <details class="group py-1">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold marker:hidden">
+              {q.p}
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
+            </summary>
+            <p class="max-w-[62ch] pb-6 leading-relaxed text-tinta-suave">{q.r}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

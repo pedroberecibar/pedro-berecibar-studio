@@ -16,7 +16,7 @@ for (const { nombre, width, height } of viewports) {
       await expect(page.locator("html")).toHaveAttribute("lang", "es");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-        "Pobit — sitio en construcción",
+        "Tu WhatsApp responde precio y stock solo.",
       );
 
       const resultados = await new AxeBuilder({ page }).analyze();

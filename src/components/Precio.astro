@@ -1,0 +1,83 @@
+---
+import { oferta } from "../data/oferta";
+
+const incluye = [
+  "El bot conectado al WhatsApp de tu comercio",
+  "Precios y stock leídos de tu planilla o tu sistema",
+  "Pase a una persona, con aviso, cuando el bot no sabe",
+  "El reporte de cada lunes",
+  oferta.piloto.capacitacion,
+];
+const noIncluye = [
+  "Armar la lista de productos si todavía no existe",
+  "Mensajes masivos o campañas",
+  "El costo de WhatsApp Business y de la IA, que se paga aparte y al costo",
+];
+---
+
+<section id="precio" class="border-t border-linea bg-mostrador" aria-labelledby="titulo-precio">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+    <h2 id="titulo-precio" class="max-w-[20ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">
+      Un precio cerrado, antes de empezar.
+    </h2>
+    <div class="mt-12 overflow-hidden rounded-tarjeta border border-linea bg-white shadow-tarjeta">
+      <div class="grid lg:grid-cols-12">
+        <div class="border-b border-linea p-7 md:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+          <h3 class="text-2xl font-bold">Piloto de consultas por WhatsApp</h3>
+          <p class="mt-6 flex items-baseline gap-2">
+            <span class="text-tinta-suave">desde</span>
+            <span class="font-display text-5xl font-extrabold tracking-[-0.03em]">{oferta.piloto.desde}</span>
+          </p>
+          <p class="mt-2 text-[0.95rem] text-tinta-suave">{oferta.piloto.nota}. Plazo: {oferta.piloto.plazo}.</p>
+          <a
+            href="#contacto"
+            class="mt-8 inline-flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800 sm:w-auto"
+            >Agendá un diagnóstico gratis</a
+          >
+          <div class="mt-8 rounded-chico bg-pobit-50 p-5">
+            <p class="font-semibold text-pobit-900">La garantía</p>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-pobit-900">
+              Antes de empezar acordamos un número, por ejemplo cuántas consultas responde solo. Si al final no se cumple,
+              lo ajusto sin cobrarte hasta {oferta.garantia.ajusteSinCosto}. Si aun así no llega, te devuelvo {oferta.garantia.devolucion}.
+            </p>
+          </div>
+        </div>
+        <div class="grid gap-10 p-7 md:p-10 lg:col-span-7 sm:grid-cols-2">
+          <div>
+            <h3 class="font-display text-base font-bold">Qué incluye</h3>
+            <ul class="mt-4 space-y-3">
+              {
+                incluye.map((t) => (
+                  <li class="flex gap-3 leading-snug">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+                    <span>{t}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold">Qué no incluye</h3>
+            <ul class="mt-4 space-y-3 text-tinta-suave">
+              {
+                noIncluye.map((t) => (
+                  <li class="flex gap-3 leading-snug">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-tinta-suave/70" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10h10" /></svg>
+                    <span>{t}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="border-t border-linea pt-8 sm:col-span-2">
+            <h3 class="font-display text-base font-bold">Después del piloto</h3>
+            <p class="mt-3 leading-relaxed text-tinta-suave">
+              Si querés que lo siga cuidando: soporte desde <strong class="font-semibold text-tinta">{oferta.soporte.desde} {oferta.soporte.periodo}</strong>,
+              con monitoreo, ajustes chicos y el reporte de cada lunes. Si preferís seguir solo, todo queda a tu nombre.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

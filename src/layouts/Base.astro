@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { site } from "../data/site";
 
 interface Props {
   titulo: string;
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { titulo, descripcion } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -15,10 +17,23 @@ const { titulo, descripcion } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0e5a47" />
+    <link rel="canonical" href={canonica} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/encode-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/encode-sans-expanded-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.nombre} />
     <title>{titulo}</title>
   </head>
-  <body class="bg-white text-slate-900">
+  <body class="min-h-dvh bg-white text-tinta antialiased">
+    <a
+      href="#contenido"
+      class="fixed left-4 top-4 z-50 -translate-y-24 rounded-boton bg-tinta px-4 py-2 text-white no-underline transition-transform focus:translate-y-0"
+      >Saltar al contenido</a
+    >
     <slot />
   </body>
 </html>

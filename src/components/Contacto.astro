@@ -1,0 +1,44 @@
+---
+import { site } from "../data/site";
+import { linkWhatsApp } from "../lib/whatsapp";
+
+const whatsapp = linkWhatsApp(site.whatsapp, "Hola Pedro, quiero agendar el diagnóstico de 20 minutos.");
+const agenda = site.agenda || whatsapp;
+---
+
+<section id="contacto" class="bg-pobit-700 text-white" aria-labelledby="titulo-contacto">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+    <h2 id="titulo-contacto" class="max-w-[18ch] text-3xl font-extrabold leading-tight md:text-5xl">
+      ¿Lo vemos en 20 minutos?
+    </h2>
+    <p class="mt-5 max-w-[52ch] text-lg leading-relaxed text-pobit-100">
+      Me contás cómo atendés hoy y te digo si el bot te sirve. Si no es para vos, también te lo digo. Te contesto yo, no un bot.
+    </p>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      {
+        agenda ? (
+          <a
+            href={agenda}
+            class="inline-flex min-h-13 items-center justify-center rounded-boton bg-white px-7 text-[1.05rem] font-semibold text-pobit-900 no-underline transition-colors hover:bg-pobit-50"
+          >
+            Agendá el diagnóstico
+          </a>
+        ) : (
+          <p class="text-[1.05rem] text-pobit-100">
+            El link para agendar y el WhatsApp se publican con el lanzamiento del sitio.
+          </p>
+        )
+      }
+      {
+        whatsapp && (
+          <a
+            href={whatsapp}
+            class="inline-flex min-h-13 items-center justify-center rounded-boton border border-white/50 px-7 text-[1.05rem] font-semibold text-white no-underline transition-colors hover:border-white"
+          >
+            Escribime por WhatsApp
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
