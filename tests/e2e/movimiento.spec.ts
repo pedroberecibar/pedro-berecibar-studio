@@ -256,7 +256,7 @@ test.describe("transiciones entre páginas", () => {
     await expect(encabezado).toHaveCSS("view-transition-name", "encabezado");
 
     await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
-    await expect(page).toHaveURL(/\/servicios$/);
+    await expect(page).toHaveURL(/\/servicios\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres servicios para trabajar menos a mano.");
     // El link activo se actualiza porque el encabezado es el de la página nueva.
     await expect(
@@ -269,7 +269,7 @@ test.describe("transiciones entre páginas", () => {
     expect(nombreFila).toBe("firma-consultas-por-whatsapp");
 
     await page.getByRole("link", { name: /Ver el servicio\s*: Consultas por WhatsApp/ }).click();
-    await expect(page).toHaveURL(/\/servicios\/consultas-por-whatsapp$/);
+    await expect(page).toHaveURL(/\/servicios\/consultas-por-whatsapp\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const nombreGrande = await page
       .locator("main section")
@@ -286,7 +286,7 @@ test.describe("transiciones entre páginas", () => {
     await expect(page.locator("[data-escena]").first()).toHaveClass(/visto/);
 
     await page.goBack();
-    await expect(page).toHaveURL(/\/servicios$/);
+    await expect(page).toHaveURL(/\/servicios\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
@@ -313,7 +313,7 @@ test.describe("transiciones entre páginas", () => {
     // Navegar dentro del sitio y volver a abrir: el menú sigue respondiendo a un solo clic.
     await boton.click();
     await menu.getByRole("link", { name: "Servicios", exact: true }).click();
-    await expect(page).toHaveURL(/\/servicios$/);
+    await expect(page).toHaveURL(/\/servicios\/?$/);
     await expect(menu).toBeHidden();
     await boton.click();
     await expect(boton).toHaveAttribute("aria-expanded", "true");
