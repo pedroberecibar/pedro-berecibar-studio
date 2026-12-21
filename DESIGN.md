@@ -257,13 +257,55 @@ Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y
 Tarjeta con título display 700 ("Lista de precios, 07:00") y chip "Ejemplo". Dos columnas: "Lista del proveedor" a la izquierda y "Tu lista" a la derecha, con filas de 5rem alineadas, divisores de 1px y precios tabulares. Las celdas que cambiaron se pintan con el resaltador y llevan debajo el rótulo "actualizado solo, 07:00" en label. En la versión grande el marcador se pasa de izquierda a derecha celda por celda y el rótulo aparece después; con `prefers-reduced-motion` queda todo en su estado final.
 
 ### Signature: la pantalla
-Ventana de aplicación sin marca, con barra mostrador, título "Pedidos" y chip "Ejemplo". Arriba, la lista de pedidos con número tabular y estado en texto (el pedido abierto va sobre fondo verde claro); abajo, la ficha abierta con cliente, artículos y un historial con hora. El paso que el sistema cumplió solo ("Stock descontado solo") es lo único amarillo. El historial entra en secuencia una vez; la versión mini es estática.
+Ventana de aplicación sin marca, con barra mostrador, título "Pedidos" y chip "Ejemplo". Arriba, la lista de pedidos con número tabular y estado en texto (el pedido abierto va sobre fondo verde claro); abajo, la ficha abierta con cliente, artículos y un historial con hora. El paso que el sistema cumplió solo ("Stock descontado solo") es lo único amarillo. El historial entra en secuencia una vez; en la versión mini solo se pinta la marca.
 
 ### Firmas: tamaños
-Las tres firmas (celular, planilla, pantalla) comparten la prop `tamano`. **Grande** (máx. 25–26rem) va en el hero de cada subpágina y tiene un único momento animado. **Mini** (máx. 17rem) va en la fila de servicio: es estática, lleva `aria-hidden` y su texto equivalente es el de la fila. Las dos llevan el chip "Ejemplo" y están dibujadas con HTML, SVG y tokens, sin imágenes.
+Las tres firmas (celular, planilla, pantalla) comparten la prop `tamano`. **Grande** (máx. 25–26rem) va en el hero de cada subpágina y tiene su escena animada, que arranca cuando la transición de página terminó. **Mini** (máx. 17rem) va en la fila de servicio: no tiene escena, solo se pinta su marca amarilla cuando la fila entra; lleva `aria-hidden` y su texto equivalente es el de la fila. Las dos llevan el chip "Ejemplo" y están dibujadas con HTML, SVG y tokens, sin imágenes.
 
 ### Steps
 Número en círculo verde Pobit de 2.75rem, conector de 1px en verde claro, título, texto y una línea de lo que el dueño recibe en verde hondo 600.
+
+## Motion
+
+El movimiento es un pedido explícito de Pedro: que el sitio se sienta fluido y profesional. Reemplaza la regla anterior de un solo momento animado por página. Lo que se mantiene es el criterio: cada movimiento explica un estado, una relación o un cambio del contenido que lo lleva, y ninguno se repite igual en todo el sitio. Diez secciones con el mismo fade-up son una plantilla.
+
+### Tokens
+Están en `@theme static` de `src/styles/global.css`.
+- **Duraciones:** `--duration-corta` 150ms (feedback y salidas), `--duration-media` 350ms (estado, capa, menú), `--duration-larga` 550ms (aparición al entrar).
+- **Curvas:** `--ease-salida` `cubic-bezier(0.16, 1, 0.3, 1)` para todo lo que llega; `--ease-entrada` `cubic-bezier(0.7, 0, 0.84, 0)` para lo que se va. `--ease-suave` `cubic-bezier(0.33, 1, 0.68, 1)` y `--ease-cierre` `cubic-bezier(0.4, 0, 0.2, 1)` para capas que se abren y cierran a la vista (la salida exponencial termina en 100ms y el menú no se llegaría a ver); `--ease-morph` simétrica para lo que cambia de tamaño entre páginas. Sin rebote ni elástico.
+- **Distancias:** `--distancia-corta` 6px, `--distancia-media` 16px, `--distancia-larga` 32px. **Desenfoque:** `--desenfoque-suave` 4px, `--desenfoque-titulo` 10px.
+- Lo que se cierra es más rápido que lo que se abre: el menú abre en 420ms y cierra en 220ms; el acordeón abre en 350ms y cierra en 200ms. El cruce entre páginas es la excepción: sale y entra en lo mismo para que la opacidad sume 1.
+
+### Una aparición por tipo de contenido
+Cada una ocurre una sola vez, cuando el contenido llega al 90% inferior de la pantalla.
+- **Títulos (h2):** de borroso a nítido, con 6px de subida. Es el único lugar con desenfoque más allá de la transición de página. Los h1 hacen un desenfoque corto (4px) al cargar, sin opacidad, para no demorar el primer dibujo.
+- **Barras del reporte:** crecen desde la base con `scaleY`, una tras otra (90ms), y después el resaltador marca "lo más consultado".
+- **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
+- **Filas del índice de servicios:** entran desde la izquierda con 32px, escalonadas. El divisor no se mueve.
+- **Pasos de "Cómo funciona":** el número aparece, su línea se dibuja hacia el paso siguiente y el texto se descubre de arriba hacia abajo con `clip-path`. En escritorio se encadenan (200ms entre pasos, unos 0,9s en total); en celular cada paso se dispara al llegar.
+- **Precio:** sin conteo. Un precio que cuenta desde 0 no informa nada; el conteo queda para mediciones (consultas atendidas). El precio llega con la aparición normal de su sección.
+- **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
+- **Antes y después:** el "después" llega desde la derecha 300ms después.
+- **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y sigue marcando solo "lo que el sistema hizo solo": la planilla, la charla, el paso de stock, el producto más consultado.
+- **Hero:** el texto entra en cascada corta (4 piezas, 90ms; sube y se aclara, sin desenfoque), el celular sube, el reporte llega al final.
+
+### Entre páginas
+View Transitions de Astro (`ClientRouter`). El contenido se funde con un desenfoque de 6px en 320ms; lo que sale y lo que entra comparten duración y curva, así suman opacidad 1 en todo momento y no hay bache (medido). El encabezado es un grupo aparte (`transition:name="encabezado"`) y no se mueve. La firma de la fila del índice y la firma grande de la subpágina comparten `transition:name="firma-<id>"` y se transforman una en la otra en 600ms con `--ease-morph`; las dos imágenes se funden con la misma duración y curva y el grupo recorta lo que se pase de su caja.
+
+### Estados
+- **Botones:** hover con sombra flotante que crece en un pseudo-elemento (el botón no se mueve de debajo del puntero); al apretar se hunde a 0.975. Solo con `(hover: hover)`.
+- **Filas de servicio:** el fondo se tiñe, el texto se corre 6px y la flecha avanza 4px. La fila, que es el blanco del puntero, queda quieta.
+- **Links de navegación:** una línea se dibuja bajo el link en hover.
+- **Foco:** el anillo de 3px aparece desde el borde del elemento en 150ms.
+- **Encabezado:** al bajar se compacta. Fondo, línea y sombra son pseudo-elementos que se achican con `scaleY`, así que la caja de layout no cambia y la página no se corre. Con el menú abierto vuelve a su tamaño.
+- **Menú del celular:** se revela con `clip-path` y 12px de caída, sus links entran escalonados (60ms), el ícono gira de tres rayas a cruz. El texto no cambia de opacidad, así el contraste se mantiene durante la animación.
+- **Acordeón:** altura fluida con `interpolate-size: allow-keywords` y `::details-content`; es el único movimiento de layout y está acotado a un `<details>` y a una acción del usuario. Sin soporte, abre y cierra de golpe.
+
+### Reglas
+- Se animan `transform`, `opacity`, `filter` y `clip-path`. Excepciones: la altura del acordeón y el barrido del resaltador (`background-size`), que es solo pintura y permite que la marca siga el texto si se parte en dos líneas.
+- **Mejora progresiva:** sin JS el contenido está a la vista. La clase `mov-listo` (que agrega un script de `Base.astro`) es la única que lo oculta antes de su aparición, y se saca sola si el script de movimiento no carga en 3 segundos.
+- **`prefers-reduced-motion`:** no hay estado inicial, nada se anima y todo carga en su estado final. Los estados ocultos están dentro de `@media (prefers-reduced-motion: no-preference)`.
+- Sin librerías: CSS y un script chico (`src/components/Movimiento.astro`, con cálculos puros en `src/lib/movimiento.ts`).
 
 ## Do's and Don'ts
 
@@ -275,8 +317,10 @@ Número en círculo verde Pobit de 2.75rem, conector de 1px en verde claro, tít
 - **Do** dibujar los íconos como SVG de trazo 1.8 con puntas redondeadas, en verde hoja (#1f8a6c).
 - **Do** mostrar el botón de WhatsApp solo cuando existe el número; si falta, texto plano.
 - **Do** respetar `prefers-reduced-motion` mostrando el estado final.
+- **Do** darle a cada tipo de contenido su propia aparición, una sola vez, y animar solo `transform`, `opacity`, `filter` y `clip-path`.
 
 ### Don't:
+- **Don't** repetir el mismo fade-up en todas las secciones, ni usar rebote o elástico.
 - **Don't** usar el amarillo en botones, títulos, fondos ni decoración.
 - **Don't** armar filas de tres tarjetas iguales con íconos, ni usar azul genérico.
 - **Don't** publicar métricas, testimonios o logos de clientes que no existan.

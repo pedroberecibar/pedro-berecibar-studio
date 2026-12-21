@@ -19,7 +19,7 @@ const pedidos = [
 
 {
   grande ? (
-    <figure class="pantalla mx-auto w-full max-w-[26rem] overflow-hidden rounded-tarjeta border border-linea bg-white shadow-flotante" aria-label="Ejemplo de un sistema de pedidos a medida">
+    <figure class="pantalla mx-auto w-full max-w-[26rem] overflow-hidden rounded-tarjeta border border-linea bg-white shadow-flotante" aria-label="Ejemplo de un sistema de pedidos a medida" data-escena>
       <div class="flex items-center justify-between gap-3 border-b border-linea bg-mostrador px-4 py-3">
         <p class="font-display text-[0.95rem] font-bold">Pedidos</p>
         <ChipEjemplo />
@@ -64,7 +64,7 @@ const pedidos = [
                 <span class="tabular font-semibold">#{p.numero}</span>
                 <span class="text-tinta-suave">{p.estado}</span>
               </span>
-              {p.actual && <span class="mt-1 block text-xs"><Marca>stock descontado solo</Marca></span>}
+              {p.actual && <span class="mt-1 block text-xs"><Marca anima retraso={0.7}>stock descontado solo</Marca></span>}
             </li>
           ))
         }

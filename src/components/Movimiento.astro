@@ -1,0 +1,138 @@
+---
+// Script de movimiento de todo el sitio. No dibuja nada: marca con .visto lo que entra a la pantalla y arranca
+// los conteos. El CSS (src/styles/global.css) decide cómo se ve cada aparición, una distinta por tipo de contenido.
+//
+// Mejora progresiva: sin este script el contenido está a la vista; el estado inicial lo pone .mov-listo, que agrega
+// el script de Base.astro solo cuando hay JS y no hay movimiento reducido.
+---
+
+<script>
+  import { formatearEntero, numeroEnTexto, retrasoEscalonado, valorDeConteo } from "../lib/movimiento";
+
+  const SELECTOR_APARICIONES = "main h2, [data-mov], [data-escena]";
+
+  let observador: IntersectionObserver | null = null;
+
+  function sinMovimiento(): boolean {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  // Espera a que termine la transición entre páginas (Astro marca <html data-astro-transition> mientras dura),
+  // para que las escenas, como la charla del celular, arranquen cuando ya se ve la página nueva.
+  function esperarTransicion(): Promise<void> {
+    const html = document.documentElement;
+    if (!html.hasAttribute("data-astro-transition")) return Promise.resolve();
+    return new Promise((resolver) => {
+      const fin = () => {
+        espia.disconnect();
+        window.clearTimeout(tope);
+        resolver();
+      };
+      const espia = new MutationObserver(() => {
+        if (!html.hasAttribute("data-astro-transition")) fin();
+      });
+      espia.observe(html, { attributes: true, attributeFilter: ["data-astro-transition"] });
+      const tope = window.setTimeout(fin, 1200);
+    });
+  }
+
+  // El número cuenta de 0 al valor final. El texto real queda debajo, quieto y transparente, así el ancho no cambia,
+  // no hay desplazamiento de layout y los lectores de pantalla leen siempre el valor final.
+  function contar(el: HTMLElement): void {
+    const original = el.textContent ?? "";
+    const n = numeroEnTexto(original);
+    if (!n || el.classList.contains("contando")) return;
+
+    const capa = document.createElement("span");
+    capa.className = "conteo-capa";
+    capa.setAttribute("aria-hidden", "true");
+    capa.textContent = `${n.antes}0${n.despues}`;
+    el.append(capa);
+    el.classList.add("contando");
+
+    const duracion = 1000;
+    const inicio = performance.now();
+    const paso = (ahora: number) => {
+      const progreso = Math.min(1, (ahora - inicio) / duracion);
+      capa.textContent = `${n.antes}${formatearEntero(valorDeConteo(n.valor, progreso))}${n.despues}`;
+      if (progreso < 1) requestAnimationFrame(paso);
+      else {
+        capa.remove();
+        el.classList.remove("contando");
+      }
+    };
+    requestAnimationFrame(paso);
+  }
+
+  // Cambios que hace el sistema solo en una escena: el contador del hero sube en uno cuando llega la respuesta.
+  function programarCambio(el: HTMLElement): void {
+    const final = el.dataset.final;
+    if (final === undefined) return;
+    const despues = Number(el.dataset.despues ?? 0);
+    window.setTimeout(() => {
+      el.textContent = final;
+      el.classList.add("sube");
+    }, despues);
+  }
+
+  async function revelar(el: HTMLElement): Promise<void> {
+    if (el.hasAttribute("data-escena")) await esperarTransicion();
+    el.classList.add("visto");
+    if (el.hasAttribute("data-contar")) contar(el);
+    el.querySelectorAll<HTMLElement>("[data-final]").forEach(programarCambio);
+  }
+
+  // Los hijos de un contenedor con data-escalonar reciben un retraso creciente en --r, con un tope total.
+  function escalonar(): void {
+    document.querySelectorAll<HTMLElement>("[data-escalonar]").forEach((contenedor) => {
+      const paso = Number(contenedor.dataset.paso ?? 70);
+      const tope = Number(contenedor.dataset.tope ?? 420);
+      Array.from(contenedor.children).forEach((hijo, i) => {
+        (hijo as HTMLElement).style.setProperty("--r", `${retrasoEscalonado(i, paso, tope)}ms`);
+      });
+    });
+  }
+
+  function iniciar(): void {
+    (window as unknown as { __movActivo?: boolean }).__movActivo = true;
+    observador?.disconnect();
+    observador = null;
+
+    // Con movimiento reducido todo queda en su estado final, sin animar nada.
+    if (sinMovimiento()) {
+      document.documentElement.classList.remove("mov-listo");
+      document.querySelectorAll<HTMLElement>("[data-final]").forEach((el) => {
+        if (el.dataset.final !== undefined) el.textContent = el.dataset.final;
+      });
+      return;
+    }
+
+    document.documentElement.classList.add("mov-listo");
+    escalonar();
+
+    const objetivos = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR_APARICIONES));
+    if (!("IntersectionObserver" in window)) {
+      objetivos.forEach((el) => void revelar(el));
+      return;
+    }
+
+    // Cada aparición ocurre una sola vez: al revelarla se deja de observar.
+    observador = new IntersectionObserver(
+      (entradas, obs) => {
+        for (const entrada of entradas) {
+          if (!entrada.isIntersecting) continue;
+          obs.unobserve(entrada.target);
+          void revelar(entrada.target as HTMLElement);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+    );
+    objetivos.forEach((el) => observador?.observe(el));
+  }
+
+  document.addEventListener("astro:page-load", iniciar);
+  document.addEventListener("astro:before-swap", () => {
+    observador?.disconnect();
+    observador = null;
+  });
+</script>

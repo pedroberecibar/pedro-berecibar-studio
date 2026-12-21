@@ -12,7 +12,7 @@ const grande = tamano === "grande";
 
 {
   grande ? (
-    <figure class="celular mx-auto w-full max-w-[25rem] rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante" aria-label="Ejemplo de una consulta respondida por el bot">
+    <figure class="celular mx-auto w-full max-w-[25rem] rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante" aria-label="Ejemplo de una consulta respondida por el bot" data-escena>
       <div class="overflow-hidden rounded-[1.95rem] bg-white">
         <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
           <span class="tabular">10:43</span>
@@ -31,19 +31,19 @@ const grande = tamano === "grande";
           <ChipEjemplo />
         </div>
         <ol class="flex min-h-[19rem] flex-col gap-2.5 px-4 pb-10 pt-4 text-[0.95rem] leading-snug">
-          <li class="msg msg-cliente" style="--d:.3s">
+          <li class="msg msg-cliente" style="--d:.1s">
             Hola! ¿Tenés cemento de 50 kg? ¿A cuánto está?
             <span class="hora">10:42</span>
           </li>
-          <li class="msg msg-bot" style="--d:1.3s">
+          <li class="msg msg-bot" style="--d:.8s">
             Sí, hay 38 bolsas a $ 9.850 cada una (precio de ejemplo). ¿Te reservo?
-            <span class="hora">10:42 · <Marca anima retraso={2}>respondió solo</Marca></span>
+            <span class="hora">10:42 · <Marca anima retraso={1.3}>respondió solo</Marca></span>
           </li>
-          <li class="msg msg-cliente" style="--d:2.8s">
+          <li class="msg msg-cliente" style="--d:1.9s">
             Dale, 6. ¿Llegan a Villa Allende?
             <span class="hora">10:43</span>
           </li>
-          <li class="msg msg-bot" style="--d:3.8s">
+          <li class="msg msg-bot" style="--d:2.6s">
             Eso lo confirma Carlos del mostrador. Ya le pasé tu consulta.
             <span class="hora">10:43 · pasada a Carlos</span>
           </li>
@@ -51,7 +51,7 @@ const grande = tamano === "grande";
       </div>
     </figure>
   ) : (
-    <div class="mini mx-auto w-full max-w-[17rem] overflow-hidden rounded-t-[1.5rem] bg-tinta px-1.5 pt-1.5" aria-hidden="true">
+    <div class="mini mx-auto w-full max-w-[17rem] overflow-hidden rounded-t-[1.5rem] bg-tinta px-1.5 pt-1.5 [mask-image:linear-gradient(to_bottom,#000_88%,transparent)]" aria-hidden="true">
       <div class="h-[9.25rem] overflow-hidden rounded-t-[1.15rem] bg-white">
         <div class="flex items-center gap-2 border-b border-linea px-3 py-2">
           <span class="grid size-6 place-items-center rounded-full bg-pobit-100 font-display text-[0.65rem] font-extrabold text-pobit-800">CS</span>
@@ -62,7 +62,7 @@ const grande = tamano === "grande";
           <p class="burbuja burbuja-cliente">¿Tenés cemento de 50 kg?</p>
           <p class="burbuja burbuja-bot">
             Sí, 38 bolsas a $ 9.850.
-            <span class="block text-xs text-pobit-100"><Marca>respondió solo</Marca></span>
+            <span class="block text-xs text-pobit-100"><Marca anima retraso={0.6}>respondió solo</Marca></span>
           </p>
         </div>
       </div>

@@ -19,22 +19,22 @@ const whatsapp = linkWhatsApp(
       >
         Tu WhatsApp responde precio y stock solo.
       </h1>
-      <p class="mt-4 max-w-[54ch] text-lg md:mt-6 leading-relaxed text-tinta-suave md:text-xl">
+      <p class="entra mt-4 max-w-[54ch] text-lg md:mt-6 leading-relaxed text-tinta-suave md:text-xl" style="--e:1">
         Lo conecto con tu lista de precios y tu stock. Lo que no sabe responder te lo pasa a vos, y cada lunes ves
         cuántas consultas atendió.
       </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div class="entra mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style="--e:2">
         <a
           id="cta-hero"
           href="#contacto"
-          class="inline-flex min-h-13 items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta transition-colors hover:bg-pobit-800"
+          class="boton inline-flex min-h-13 items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta hover:bg-pobit-800"
           >Agendá un diagnóstico gratis</a
         >
         {
           whatsapp && (
             <a
               href={whatsapp}
-              class="inline-flex min-h-13 items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-7 text-[1.05rem] font-semibold text-tinta no-underline transition-colors hover:border-tinta/40"
+              class="boton inline-flex min-h-13 items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-7 text-[1.05rem] font-semibold text-tinta no-underline hover:border-tinta/40"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" /><path d="M9.5 9.5c.4 1.8 1.8 3.4 3.8 4.2" /></svg>
               Escribime por WhatsApp
@@ -42,23 +42,23 @@ const whatsapp = linkWhatsApp(
           )
         }
       </div>
-      <p class="mt-4 flex items-start gap-2 md:mt-6 text-[0.95rem] text-tinta-suave">
+      <p class="entra mt-4 flex items-start gap-2 md:mt-6 text-[0.95rem] text-tinta-suave" style="--e:3">
         <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg>
         <span>
           Piloto de {oferta.piloto.plazo} desde <strong class="font-semibold text-tinta">{oferta.piloto.desde}</strong>. Si no
           cumple lo que acordamos, lo ajusto sin cobrarte.
         </span>
       </p>
-      <p class="mt-3 text-[0.95rem] leading-relaxed">
+      <p class="entra mt-3 text-[0.95rem] leading-relaxed" style="--e:4">
         <a
           href="/servicios"
-          class="group py-3 text-tinta-suave underline decoration-tinta/30 decoration-1 underline-offset-4 transition-colors hover:text-tinta hover:decoration-pobit-500"
-          >También hago automatización con planillas y sistemas a medida<svg aria-hidden="true" viewBox="0 0 20 20" class="ml-1.5 inline-block size-4 align-[-0.15em] text-pobit-500 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path></svg></a
+          class="py-3 text-tinta-suave underline decoration-tinta/30 decoration-1 underline-offset-4 transition-colors hover:text-tinta hover:decoration-pobit-500"
+          >También hago automatización con planillas y sistemas a medida<svg aria-hidden="true" viewBox="0 0 20 20" data-flecha class="ml-1.5 inline-block size-4 align-[-0.15em] text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path></svg></a
         >
       </p>
     </div>
 
-    <div class="relative mx-auto w-full max-w-[25rem] lg:col-span-5 lg:mr-0">
+    <div class="relative mx-auto w-full max-w-[25rem] lg:col-span-5 lg:mr-0" data-escena>
       <figure class="chat relative rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante" aria-label="Ejemplo de una consulta respondida por el bot">
         <div class="overflow-hidden rounded-[1.95rem] bg-white">
           <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
@@ -82,7 +82,7 @@ const whatsapp = linkWhatsApp(
               Hola! ¿Tenés cemento de 50 kg? ¿A cuánto está?
               <span class="hora">10:42</span>
             </li>
-            <li class="escribiendo" aria-hidden="true" style="--d:1s"><span></span><span></span><span></span></li>
+            <li class="escribiendo" aria-hidden="true" style="--d:1s"><span class="burbuja-escribe"><span></span><span></span><span></span></span></li>
             <li class="msg msg-bot" style="--d:2s">
               Sí, hay 38 bolsas a $ 9.850 cada una (precio de ejemplo). ¿Te reservo?
               <span class="hora">10:42 · respondió solo</span>
@@ -110,7 +110,7 @@ const whatsapp = linkWhatsApp(
         <dl class="mt-3 divide-y divide-linea text-[0.95rem]">
           <div class="flex items-baseline justify-between gap-4 py-2">
             <dt class="text-tinta-suave">Respondidas solas</dt>
-            <dd class="tabular font-semibold"><span class="contador" data-final="143">142</span></dd>
+            <dd class="tabular font-semibold"><span class="contador" data-final="143" data-despues="2200">142</span></dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 py-2">
             <dt class="text-tinta-suave">Pasadas a una persona</dt>
@@ -127,6 +127,19 @@ const whatsapp = linkWhatsApp(
 </section>
 
 <style>
+  /* El celular sube y se asienta; el reporte llega después, ya con la charla en marcha. */
+  .chat {
+    animation: subir-celular 900ms var(--ease-salida) backwards;
+  }
+  .reporte {
+    animation: llegar-reporte 900ms var(--ease-salida) 500ms backwards;
+  }
+  @keyframes subir-celular {
+    from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-larga)) scale(0.98); }
+  }
+  @keyframes llegar-reporte {
+    from { opacity: 0; transform: translate(var(--distancia-media), var(--distancia-larga)); }
+  }
   .msg {
     position: relative;
     max-width: 85%;
@@ -152,17 +165,27 @@ const whatsapp = linkWhatsApp(
     font-size: 0.75rem;
     opacity: 0.75;
   }
+  /* "Escribiendo…": ocupa 0 de alto y la burbuja se dibuja sobre el lugar de la respuesta, así que animarla no mueve nada. */
   .escribiendo {
+    position: relative;
     align-self: flex-end;
+    height: 0;
+    margin-block: -0.3125rem;
+    animation: escribiendo 1s var(--ease-salida) both;
+    animation-delay: var(--d);
+  }
+  .burbuja-escribe {
+    position: absolute;
+    right: 0;
+    top: 0;
     display: flex;
     gap: 0.25rem;
     padding: 0.7rem 0.85rem;
     border-radius: 1rem;
+    border-bottom-right-radius: 0.35rem;
     background: var(--color-pobit-50);
-    animation: escribiendo 1s var(--ease-salida) both;
-    animation-delay: var(--d);
   }
-  .escribiendo span {
+  .burbuja-escribe span {
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
@@ -170,8 +193,8 @@ const whatsapp = linkWhatsApp(
     animation: punto 0.5s ease-in-out 2;
     animation-delay: var(--d);
   }
-  .escribiendo span:nth-child(2) { animation-delay: calc(var(--d) + 0.15s); }
-  .escribiendo span:nth-child(3) { animation-delay: calc(var(--d) + 0.3s); }
+  .burbuja-escribe span:nth-child(2) { animation-delay: calc(var(--d) + 0.15s); }
+  .burbuja-escribe span:nth-child(3) { animation-delay: calc(var(--d) + 0.3s); }
   .fila-nueva {
     background: linear-gradient(var(--color-resaltador), var(--color-resaltador)) no-repeat 0 0 / 0% 100%;
     animation: resaltar 0.7s var(--ease-salida) both;
@@ -182,9 +205,9 @@ const whatsapp = linkWhatsApp(
     to { opacity: 1; transform: none; filter: none; }
   }
   @keyframes escribiendo {
-    0% { opacity: 0; max-height: 0; padding-block: 0; margin-block: -0.3rem; }
-    20%, 80% { opacity: 1; max-height: 2rem; }
-    100% { opacity: 0; max-height: 0; padding-block: 0; margin-block: -0.3rem; }
+    0% { opacity: 0; transform: translateY(6px) scale(0.92); }
+    20%, 80% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-2px) scale(0.96); }
   }
   @keyframes punto {
     0%, 100% { transform: translateY(0); opacity: 0.5; }
@@ -197,13 +220,3 @@ const whatsapp = linkWhatsApp(
     .escribiendo { display: none; }
   }
 </style>
-
-<script>
-  const contador = document.querySelector<HTMLElement>(".contador");
-  if (contador?.dataset.final) {
-    const final = contador.dataset.final;
-    const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (sinMovimiento) contador.textContent = final;
-    else window.setTimeout(() => (contador.textContent = final), 2200);
-  }
-</script>

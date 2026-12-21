@@ -27,18 +27,20 @@ const productos = [
         a alguien del mostrador y qué productos te piden más, para decidir qué reponer.
       </p>
     </div>
-    <figure class="rounded-tarjeta border border-linea bg-white p-6 shadow-tarjeta md:p-8 lg:col-span-7" aria-labelledby="pie-reporte">
+    <figure class="rounded-tarjeta border border-linea bg-white p-6 shadow-tarjeta md:p-8 lg:col-span-7" aria-labelledby="pie-reporte" data-mov="barras">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <p class="font-display text-lg font-bold">Semana del 14 al 20 de diciembre</p>
         <figcaption id="pie-reporte" class="text-sm font-medium text-tinta-suave">Ejemplo con datos inventados</figcaption>
       </div>
-      <div class="mt-6 grid grid-cols-7 items-end gap-2 sm:gap-3" role="img" aria-label="Consultas por día: la mayoría se respondió sola; el viernes fue el día con más consultas.">
+      <div class="mt-6 grid grid-cols-7 items-end gap-2 sm:gap-3" data-escalonar data-paso="90" role="img" aria-label="Consultas por día: la mayoría se respondió sola; el viernes fue el día con más consultas.">
         {
           dias.map((d) => (
             <div class="flex flex-col items-center gap-2">
               <div class="flex h-36 w-full max-w-11 flex-col justify-end overflow-hidden rounded-lg bg-mostrador">
-                <div class="bg-pobit-200" style={`height:${(d.personas / max) * 100}%`} />
-                <div class="bg-pobit-700" style={`height:${(d.solas / max) * 100}%`} />
+                <div data-barra class="flex h-full flex-col justify-end">
+                  <div class="bg-pobit-200" style={`height:${(d.personas / max) * 100}%`} />
+                  <div class="bg-pobit-700" style={`height:${(d.solas / max) * 100}%`} />
+                </div>
               </div>
               <span class="text-xs font-medium text-tinta-suave">{d.dia}</span>
             </div>
@@ -54,7 +56,7 @@ const productos = [
         {
           productos.map((p, i) => (
             <li class="flex items-baseline justify-between gap-4 py-2.5">
-              <span class:list={["rounded-md px-1.5 -mx-1.5", i === 0 && "bg-resaltador font-semibold"]}>{p.nombre}</span>
+              <span class:list={["rounded-md px-1.5 -mx-1.5", i === 0 && "font-semibold"]} data-marcar={i === 0 ? "" : undefined}>{p.nombre}</span>
               <span class="tabular text-tinta-suave">{p.consultas} consultas</span>
             </li>
           ))
