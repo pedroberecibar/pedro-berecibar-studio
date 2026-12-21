@@ -55,6 +55,7 @@ jobs:
           npx astro preview --port 4330 > /tmp/preview.log 2>&1 &
           timeout 60 bash -c 'until curl -s -o /dev/null http://localhost:4330/; do sleep 2; done'
           npx -y impeccable detect src/ http://localhost:4330/
+          npx astro preview stop
 
       - name: E2E y accesibilidad (axe a 360 y 1280 px)
         if: steps.node.outputs.present == 'true'
