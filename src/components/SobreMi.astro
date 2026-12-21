@@ -1,16 +1,5 @@
 ---
 import { site } from "../data/site";
-
-const otros = [
-  {
-    titulo: "Automatización con tablero",
-    texto: "Una tarea repetitiva con planillas, como cargar pedidos o actualizar precios, hecha sola y con un tablero que muestra el resultado.",
-  },
-  {
-    titulo: "Sistema o integración a medida",
-    texto: "Cuando la planilla ya no alcanza: un sistema chico o la conexión entre las herramientas que ya usás. Se arma por etapas.",
-  },
-];
 ---
 
 <section id="sobre-mi" class="border-t border-linea bg-mostrador" aria-labelledby="titulo-sobre-mi">
@@ -36,17 +25,6 @@ const otros = [
           todo a tu nombre.
         </p>
       </div>
-      <h3 class="mt-12 font-display text-lg font-bold">También hago</h3>
-      <ul class="mt-4 divide-y divide-linea border-y border-linea">
-        {
-          otros.map((o) => (
-            <li class="py-5">
-              <p class="font-semibold">{o.titulo}</p>
-              <p class="mt-1.5 max-w-[60ch] leading-relaxed text-tinta-suave">{o.texto}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>

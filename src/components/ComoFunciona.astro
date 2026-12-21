@@ -1,47 +1,61 @@
 ---
+// El método es el mismo para las tres líneas de servicio: lo que cambia es qué se construye en el paso 3.
 const pasos = [
   {
     titulo: "Charlamos 20 minutos",
     texto:
-      "Me contás cuántas consultas te llegan, dónde tenés los precios y el stock, y quién contesta hoy. Si no hay un caso claro, te lo digo ahí.",
+      "Me contás qué te come tiempo, cómo lo hacés hoy y con qué herramientas. Si no hay un caso claro, te lo digo ahí.",
     recibis: "Sin costo y sin compromiso.",
   },
   {
-    titulo: "Lo armo en 3 semanas",
+    titulo: "Veo cómo trabajás",
     texto:
-      "Conecto tu WhatsApp con la planilla o el sistema que ya usás. Antes de empezar acordamos un número para decir que funciona.",
-    recibis: "Una propuesta de una página, con precio cerrado.",
+      "Miro tus planillas o tu sistema y cómo se hace la tarea en el día a día, con quien la hace. Anotamos qué se resuelve y qué queda afuera.",
+    recibis: "Una propuesta de una página, con alcance, plazo y precio.",
+  },
+  {
+    titulo: "Lo construyo",
+    texto:
+      "Armo el bot, la automatización o el sistema que acordamos, sobre las herramientas que ya usás. Lo probamos juntos con tus datos.",
+    recibis: "Todo queda a tu nombre.",
   },
   {
     titulo: "Lo medimos",
     texto:
-      "Cada lunes te llega el reporte: qué se respondió solo, qué te pasó a vos y qué productos te preguntaron más.",
-    recibis: "Si no llega al número acordado, lo ajusto sin cobrarte.",
+      "Antes de empezar acordamos cómo se mide que funciona. Después lo revisamos juntos con datos reales.",
+    recibis: "Un reporte o un tablero con lo que el sistema hizo.",
   },
 ];
 ---
 
 <section id="como-funciona" class="border-t border-linea bg-mostrador" aria-labelledby="titulo-como">
   <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-    <h2 id="titulo-como" class="max-w-[22ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">
-      De la primera charla al bot andando, en tres pasos.
+    <h2 id="titulo-como" class="max-w-[24ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">
+      Cómo trabajo, de la primera charla a que ande.
     </h2>
-    <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+    <p class="mt-4 max-w-[56ch] text-lg leading-relaxed text-tinta-suave">
+      Son los mismos cuatro pasos para un bot de consultas, una automatización con planillas o un sistema a medida.
+    </p>
+    <ol class="mt-12 grid gap-0 lg:grid-cols-4 lg:gap-8">
       {
         pasos.map((p, i) => (
-          <li class="relative">
-            <div class="flex items-center gap-4">
+          <li class="grid grid-cols-[2.75rem_1fr] gap-x-5 lg:block">
+            <div class="flex flex-col items-center lg:flex-row lg:gap-4">
               <span
                 class="grid size-11 shrink-0 place-items-center rounded-full bg-pobit-700 font-display text-lg font-extrabold text-white"
                 aria-hidden="true"
               >
                 {i + 1}
               </span>
-              {i < pasos.length - 1 && <span class="hidden h-px flex-1 bg-pobit-200 md:block" aria-hidden="true" />}
+              {i < pasos.length - 1 && (
+                <span class="my-2 w-px flex-1 bg-pobit-200 lg:my-0 lg:h-px lg:w-auto" aria-hidden="true" />
+              )}
             </div>
-            <h3 class="mt-5 text-xl font-bold">{p.titulo}</h3>
-            <p class="mt-3 max-w-[38ch] leading-relaxed text-tinta-suave">{p.texto}</p>
-            <p class="mt-4 font-semibold text-pobit-800">{p.recibis}</p>
+            <div class:list={["lg:mt-5", i < pasos.length - 1 ? "pb-10 lg:pb-0" : ""]}>
+              <h3 class="pt-2 text-xl font-bold lg:pt-0">{p.titulo}</h3>
+              <p class="mt-3 max-w-[52ch] leading-relaxed text-tinta-suave lg:max-w-[38ch]">{p.texto}</p>
+              <p class="mt-4 font-semibold text-pobit-800">{p.recibis}</p>
+            </div>
           </li>
         ))
       }

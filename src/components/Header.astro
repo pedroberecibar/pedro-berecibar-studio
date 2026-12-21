@@ -1,34 +1,154 @@
 ---
 import Logo from "./Logo.astro";
 
+// Los links son absolutos (/ + ancla) para que funcionen igual desde la home y desde cualquier subpágina.
 const links = [
-  { href: "#como-funciona", texto: "Cómo funciona" },
-  { href: "#precio", texto: "Precio" },
-  { href: "#preguntas", texto: "Preguntas" },
-  { href: "#sobre-mi", texto: "Sobre mí" },
+  { href: "/servicios", texto: "Servicios", seccion: "/servicios" },
+  { href: "/#como-funciona", texto: "Cómo trabajo" },
+  { href: "/#precio", texto: "Precio" },
+  { href: "/#preguntas", texto: "Preguntas" },
+  { href: "/#sobre-mi", texto: "Sobre mí" },
 ];
+
+// El único link que se puede marcar como activo en el servidor es Servicios: las anclas de la home no son páginas.
+const ruta = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const actual = (seccion?: string) => {
+  if (!seccion) return undefined;
+  if (ruta === seccion) return "page";
+  if (ruta.startsWith(`${seccion}/`)) return "true";
+  return undefined;
+};
 ---
 
-<header class="sticky top-0 z-40 border-b border-linea/70 bg-white/95 backdrop-blur-sm">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 md:h-18 md:px-8">
-    <a href="/" class="rounded-md text-tinta no-underline" aria-label="Pobit, inicio"><Logo /></a>
-    <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-8 text-[0.95rem] font-medium text-tinta-suave">
+<header id="encabezado" class="sticky top-0 z-40 border-b border-linea/70 bg-white/95 backdrop-blur-sm">
+  <div
+    class="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 px-5 md:h-18 md:px-8 lg:grid-cols-[auto_1fr_auto] lg:gap-x-6"
+  >
+    <a
+      href="/"
+      class="col-start-1 row-start-1 justify-self-start rounded-md text-tinta no-underline"
+      aria-label="Pobit, inicio"><Logo /></a
+    >
+
+    <div class="col-start-2 row-start-1 flex items-center gap-3 lg:col-start-3">
+      <a
+        href="/#contacto"
+        class="hidden min-h-11 items-center rounded-boton bg-pobit-700 px-5 text-[0.95rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800 sm:inline-flex"
+        >Agendá el diagnóstico</a
+      >
+      <button
+        type="button"
+        id="boton-menu"
+        hidden
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        class="group/boton inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-4 text-[0.95rem] font-semibold text-tinta transition-colors hover:border-tinta/40 lg:!hidden"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        >
+          <path class="hidden group-aria-expanded/boton:block" d="M5 5l10 10M15 5L5 15"></path>
+          <path class="group-aria-expanded/boton:hidden" d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"></path>
+        </svg>
+        Menú
+      </button>
+    </div>
+
+    <nav
+      id="menu-principal"
+      aria-label="Principal"
+      class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-linea bg-white px-5 pb-6 pt-2 shadow-tarjeta max-lg:data-cerrado:hidden md:px-8 lg:static lg:col-start-2 lg:row-start-1 lg:max-h-none lg:justify-self-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+    >
+      <ul
+        class="mx-auto flex max-w-6xl flex-col divide-y divide-linea text-lg font-medium text-tinta lg:flex-row lg:items-center lg:gap-6 lg:divide-y-0 lg:text-[0.95rem] lg:text-tinta-suave xl:gap-8"
+      >
         {
           links.map((l) => (
             <li>
-              <a href={l.href} class="rounded-md py-2 no-underline transition-colors hover:text-tinta">
+              <a
+                href={l.href}
+                aria-current={actual(l.seccion)}
+                class="flex min-h-12 items-center rounded-md no-underline transition-colors hover:text-tinta aria-[current]:font-semibold aria-[current]:text-tinta aria-[current]:underline aria-[current]:decoration-pobit-500 aria-[current]:decoration-2 aria-[current]:underline-offset-8 lg:min-h-11"
+              >
                 {l.texto}
               </a>
             </li>
           ))
         }
       </ul>
+      <a
+        href="/#contacto"
+        class="mt-4 inline-flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-[1.05rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800 sm:hidden"
+        >Agendá el diagnóstico</a
+      >
     </nav>
-    <a
-      href="#contacto"
-      class="inline-flex min-h-11 items-center rounded-boton bg-pobit-700 px-5 text-[0.95rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800"
-      >Agendá el diagnóstico</a
-    >
   </div>
 </header>
+
+<!-- Sin JS el menú queda abierto y se puede leer; con JS arranca cerrado y se maneja con el botón. -->
+<script is:inline>
+  (function () {
+    const boton = document.getElementById("boton-menu");
+    const menu = document.getElementById("menu-principal");
+    const encabezado = document.getElementById("encabezado");
+    if (!boton || !menu || !encabezado) return;
+
+    const escritorio = window.matchMedia("(min-width: 64rem)");
+
+    function abierto() {
+      return boton.getAttribute("aria-expanded") === "true";
+    }
+    function cerrar(devolverFoco) {
+      boton.setAttribute("aria-expanded", "false");
+      menu.setAttribute("data-cerrado", "");
+      if (devolverFoco) boton.focus();
+    }
+    function abrir() {
+      boton.setAttribute("aria-expanded", "true");
+      menu.removeAttribute("data-cerrado");
+      const primero = menu.querySelector("a");
+      if (primero) primero.focus();
+    }
+
+    boton.hidden = false;
+    cerrar(false);
+
+    boton.addEventListener("click", function () {
+      if (abierto()) cerrar(false);
+      else abrir();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && abierto() && !escritorio.matches) {
+        e.preventDefault();
+        cerrar(true);
+      }
+    });
+
+    // Elegir un link cierra el menú, así se ve la sección a la que se va.
+    menu.addEventListener("click", function (e) {
+      const destino = e.target instanceof Element ? e.target.closest("a") : null;
+      if (destino && abierto()) cerrar(false);
+    });
+
+    // Si el foco sale del encabezado con Tab, el menú no queda abierto tapando la página.
+    encabezado.addEventListener("focusout", function (e) {
+      if (abierto() && e.relatedTarget && !encabezado.contains(e.relatedTarget)) cerrar(false);
+    });
+
+    // Un toque afuera también lo cierra.
+    document.addEventListener("click", function (e) {
+      if (abierto() && e.target instanceof Node && !encabezado.contains(e.target)) cerrar(false);
+    });
+
+    escritorio.addEventListener("change", function () {
+      cerrar(false);
+    });
+  })();
+</script>
