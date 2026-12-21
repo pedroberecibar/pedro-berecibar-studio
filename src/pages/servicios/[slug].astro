@@ -34,12 +34,12 @@ const resumen = ligar(s.resumen);
           <div class="mt-8">
             <a
               href="#contacto"
-              class="inline-flex min-h-13 items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta transition-colors hover:bg-pobit-800"
+              class="boton inline-flex min-h-13 items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta hover:bg-pobit-800"
               >Agendá un diagnóstico gratis</a
             >
           </div>
         </div>
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5" transition:name={`firma-${servicio.id}`}>
           <Firma firma={s.firma} tamano="grande" />
         </div>
       </div>
@@ -50,7 +50,7 @@ const resumen = ligar(s.resumen);
         <h2 id="titulo-antes-despues" class="max-w-[20ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">
           Qué cambia en el día a día.
         </h2>
-        <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-0">
+        <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-0" data-mov="contraste">
           <div class="md:pr-12">
             <h3 class="font-display text-lg font-bold text-tinta-suave">Antes</h3>
             <p class="mt-3 max-w-[46ch] text-lg leading-relaxed text-tinta-suave">{s.antes}</p>
@@ -74,11 +74,11 @@ const resumen = ligar(s.resumen);
         <div class="grid gap-10 sm:grid-cols-2 lg:col-span-7">
           <div>
             <h3 class="font-display text-base font-bold">Qué incluye</h3>
-            <ul class="mt-4 space-y-3">
+            <ul class="mt-4 space-y-3" data-mov="tildes" data-escalonar data-paso="130" data-tope="650">
               {
                 s.entregables.map((t) => (
                   <li class="flex gap-3 leading-snug">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+                    <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" pathLength="1" /></svg>
                     <span>{t}</span>
                   </li>
                 ))
@@ -133,7 +133,7 @@ const resumen = ligar(s.resumen);
                   publicado ? (
                     <p class="flex flex-wrap items-baseline gap-x-2">
                       <span class="text-tinta-suave">desde</span>
-                      <span class="font-display text-5xl font-extrabold tracking-[-0.03em]">{oferta.piloto.desde}</span>
+                      <span class="tabular font-display text-5xl font-extrabold tracking-[-0.03em]" data-mov="precio" data-contar>{oferta.piloto.desde}</span>
                     </p>
                   ) : (
                     <p class="max-w-[46ch] text-lg leading-relaxed">
@@ -167,7 +167,7 @@ const resumen = ligar(s.resumen);
             <h2 id="titulo-preguntas-servicio" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
               Lo que suelen preguntar.
             </h2>
-            <div class="divide-y divide-linea border-y border-linea lg:col-span-7">
+            <div class="acordeon divide-y divide-linea border-y border-linea lg:col-span-7">
               {
                 s.preguntas.map((q) => (
                   <details class="group py-1">

@@ -20,7 +20,7 @@ const actual = (seccion?: string) => {
 };
 ---
 
-<header id="encabezado" class="sticky top-0 z-40 border-b border-linea/70 bg-white/95 backdrop-blur-sm">
+<header id="encabezado" class="sticky top-0 z-40" transition:name="encabezado">
   <div
     class="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 px-5 md:h-18 md:px-8 lg:grid-cols-[auto_1fr_auto] lg:gap-x-6"
   >
@@ -33,7 +33,7 @@ const actual = (seccion?: string) => {
     <div class="col-start-2 row-start-1 flex items-center gap-3 lg:col-start-3">
       <a
         href="/#contacto"
-        class="hidden min-h-11 items-center rounded-boton bg-pobit-700 px-5 text-[0.95rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800 sm:inline-flex"
+        class="boton hidden min-h-11 items-center rounded-boton bg-pobit-700 px-5 text-[0.95rem] font-semibold text-white no-underline hover:bg-pobit-800 sm:inline-flex"
         >Agendá el diagnóstico</a
       >
       <button
@@ -42,7 +42,7 @@ const actual = (seccion?: string) => {
         hidden
         aria-expanded="false"
         aria-controls="menu-principal"
-        class="group/boton inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-4 text-[0.95rem] font-semibold text-tinta transition-colors hover:border-tinta/40 lg:!hidden"
+        class="boton inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-4 text-[0.95rem] font-semibold text-tinta hover:border-tinta/40 lg:!hidden"
       >
         <svg
           aria-hidden="true"
@@ -53,8 +53,8 @@ const actual = (seccion?: string) => {
           stroke-width="1.8"
           stroke-linecap="round"
         >
-          <path class="hidden group-aria-expanded/boton:block" d="M5 5l10 10M15 5L5 15"></path>
-          <path class="group-aria-expanded/boton:hidden" d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"></path>
+          <path class="icono icono-cerrar" d="M5 5l10 10M15 5L5 15"></path>
+          <path class="icono icono-abrir" d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"></path>
         </svg>
         Menú
       </button>
@@ -63,18 +63,18 @@ const actual = (seccion?: string) => {
     <nav
       id="menu-principal"
       aria-label="Principal"
-      class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-linea bg-white px-5 pb-6 pt-2 shadow-tarjeta max-lg:data-cerrado:hidden md:px-8 lg:static lg:col-start-2 lg:row-start-1 lg:max-h-none lg:justify-self-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+      class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-linea bg-white px-5 pb-6 pt-2 shadow-tarjeta md:px-8 lg:static lg:col-start-2 lg:row-start-1 lg:max-h-none lg:justify-self-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
     >
       <ul
         class="mx-auto flex max-w-6xl flex-col divide-y divide-linea text-lg font-medium text-tinta lg:flex-row lg:items-center lg:gap-6 lg:divide-y-0 lg:text-[0.95rem] lg:text-tinta-suave xl:gap-8"
       >
         {
-          links.map((l) => (
-            <li>
+          links.map((l, i) => (
+            <li style={`--i:${i}`}>
               <a
                 href={l.href}
                 aria-current={actual(l.seccion)}
-                class="flex min-h-12 items-center rounded-md no-underline transition-colors hover:text-tinta aria-[current]:font-semibold aria-[current]:text-tinta aria-[current]:underline aria-[current]:decoration-pobit-500 aria-[current]:decoration-2 aria-[current]:underline-offset-8 lg:min-h-11"
+                class="enlace-nav flex min-h-12 items-center rounded-md no-underline transition-colors hover:text-tinta aria-[current]:font-semibold aria-[current]:text-tinta aria-[current]:underline aria-[current]:decoration-pobit-500 aria-[current]:decoration-2 aria-[current]:underline-offset-8 lg:min-h-11"
               >
                 {l.texto}
               </a>
@@ -84,71 +84,252 @@ const actual = (seccion?: string) => {
       </ul>
       <a
         href="/#contacto"
-        class="mt-4 inline-flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-[1.05rem] font-semibold text-white no-underline transition-colors hover:bg-pobit-800 sm:hidden"
+        style={`--i:${links.length}`}
+        class="boton mt-4 inline-flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-[1.05rem] font-semibold text-white no-underline hover:bg-pobit-800 sm:hidden"
         >Agendá el diagnóstico</a
       >
     </nav>
   </div>
 </header>
 
-<!-- Sin JS el menú queda abierto y se puede leer; con JS arranca cerrado y se maneja con el botón. -->
+<!-- Sin JS el menú queda abierto y se puede leer. Este script corto lo cierra antes del primer dibujo, para que no parpadee abierto. -->
 <script is:inline>
   (function () {
+    const boton = document.getElementById("boton-menu");
+    const menu = document.getElementById("menu-principal");
+    if (!boton || !menu) return;
+    boton.hidden = false;
+    menu.setAttribute("data-cerrado", "");
+  })();
+</script>
+
+<script>
+  // El comportamiento del menú y del encabezado. Corre en cada página (astro:page-load) y suelta sus listeners
+  // antes de cada navegación, para que no se acumulen.
+  function iniciarEncabezado() {
     const boton = document.getElementById("boton-menu");
     const menu = document.getElementById("menu-principal");
     const encabezado = document.getElementById("encabezado");
     if (!boton || !menu || !encabezado) return;
 
-    const escritorio = window.matchMedia("(min-width: 64rem)");
+    const control = new AbortController();
+    const { signal } = control;
+    document.addEventListener("astro:before-swap", () => control.abort(), { once: true });
 
-    function abierto() {
-      return boton.getAttribute("aria-expanded") === "true";
+    const escritorio = window.matchMedia("(min-width: 64rem)");
+    const abierto = () => boton.getAttribute("aria-expanded") === "true";
+
+    // El encabezado se compacta al bajar: la barra se achica con transform, así que no mueve la página.
+    // Con el menú abierto vuelve a su tamaño, para que el menú cuelgue de la barra completa.
+    let compacto = false;
+    function revisarScroll() {
+      const y = window.scrollY;
+      const debe = !abierto() && (compacto ? y > 12 : y > 48);
+      if (debe !== compacto) {
+        compacto = debe;
+        encabezado!.toggleAttribute("data-compacto", compacto);
+      }
     }
-    function cerrar(devolverFoco) {
-      boton.setAttribute("aria-expanded", "false");
-      menu.setAttribute("data-cerrado", "");
-      if (devolverFoco) boton.focus();
+    let pendiente = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(() => {
+          pendiente = false;
+          revisarScroll();
+        });
+      },
+      { passive: true, signal },
+    );
+
+    function cerrar(devolverFoco: boolean) {
+      boton!.setAttribute("aria-expanded", "false");
+      menu!.setAttribute("data-cerrado", "");
+      if (devolverFoco) boton!.focus();
+      revisarScroll();
     }
     function abrir() {
-      boton.setAttribute("aria-expanded", "true");
-      menu.removeAttribute("data-cerrado");
-      const primero = menu.querySelector("a");
-      if (primero) primero.focus();
+      boton!.setAttribute("aria-expanded", "true");
+      menu!.removeAttribute("data-cerrado");
+      revisarScroll();
+      menu!.querySelector("a")?.focus();
     }
 
     boton.hidden = false;
     cerrar(false);
+    // Las transiciones se activan recién después del primer dibujo, así el estado inicial no se anima.
+    requestAnimationFrame(() => requestAnimationFrame(() => encabezado.setAttribute("data-listo", "")));
 
-    boton.addEventListener("click", function () {
-      if (abierto()) cerrar(false);
-      else abrir();
-    });
+    boton.addEventListener("click", () => (abierto() ? cerrar(false) : abrir()), { signal });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && abierto() && !escritorio.matches) {
-        e.preventDefault();
-        cerrar(true);
-      }
-    });
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && abierto() && !escritorio.matches) {
+          e.preventDefault();
+          cerrar(true);
+        }
+      },
+      { signal },
+    );
 
     // Elegir un link cierra el menú, así se ve la sección a la que se va.
-    menu.addEventListener("click", function (e) {
-      const destino = e.target instanceof Element ? e.target.closest("a") : null;
-      if (destino && abierto()) cerrar(false);
-    });
+    menu.addEventListener(
+      "click",
+      (e) => {
+        const destino = e.target instanceof Element ? e.target.closest("a") : null;
+        if (destino && abierto()) cerrar(false);
+      },
+      { signal },
+    );
 
     // Si el foco sale del encabezado con Tab, el menú no queda abierto tapando la página.
-    encabezado.addEventListener("focusout", function (e) {
-      if (abierto() && e.relatedTarget && !encabezado.contains(e.relatedTarget)) cerrar(false);
-    });
+    encabezado.addEventListener(
+      "focusout",
+      (e) => {
+        if (abierto() && e.relatedTarget instanceof Node && !encabezado.contains(e.relatedTarget)) cerrar(false);
+      },
+      { signal },
+    );
 
     // Un toque afuera también lo cierra.
-    document.addEventListener("click", function (e) {
-      if (abierto() && e.target instanceof Node && !encabezado.contains(e.target)) cerrar(false);
-    });
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (abierto() && e.target instanceof Node && !encabezado.contains(e.target)) cerrar(false);
+      },
+      { signal },
+    );
 
-    escritorio.addEventListener("change", function () {
-      cerrar(false);
-    });
-  })();
+    escritorio.addEventListener("change", () => cerrar(false), { signal });
+
+    revisarScroll();
+  }
+
+  document.addEventListener("astro:page-load", iniciarEncabezado);
 </script>
+
+<style>
+  /* La barra (fondo, línea y sombra) es de pseudo-elementos para poder achicarla con transform sin tocar el layout. */
+  #encabezado::before,
+  #encabezado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform-origin: top;
+    pointer-events: none;
+  }
+  #encabezado::before {
+    background: rgb(255 255 255 / 0.95);
+    border-bottom: 1px solid rgb(221 227 220 / 0.7);
+    backdrop-filter: blur(4px);
+  }
+  #encabezado::after {
+    box-shadow: var(--shadow-tarjeta);
+    opacity: 0;
+  }
+  #encabezado[data-listo]::before,
+  #encabezado[data-listo]::after {
+    transition:
+      transform var(--duration-media) var(--ease-salida),
+      opacity var(--duration-media) var(--ease-salida);
+  }
+  #encabezado > div {
+    transition: transform var(--duration-media) var(--ease-salida);
+  }
+  #encabezado[data-compacto]::before,
+  #encabezado[data-compacto]::after {
+    transform: scaleY(0.875);
+  }
+  #encabezado[data-compacto]::after {
+    opacity: 1;
+  }
+  #encabezado[data-compacto] > div {
+    transform: translateY(-0.3rem);
+  }
+
+  /* Links de escritorio: una línea se dibuja bajo el link que recibe el puntero. */
+  .enlace-nav {
+    position: relative;
+  }
+  .enlace-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.55rem 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-pobit-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-media) var(--ease-salida);
+  }
+  .enlace-nav[aria-current]::after {
+    display: none;
+  }
+  @media (hover: hover) and (min-width: 64rem) {
+    .enlace-nav:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* El ícono del botón pasa de tres rayas a cruz girando. */
+  .icono {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity var(--duration-media) var(--ease-salida),
+      transform var(--duration-media) var(--ease-salida);
+  }
+  .icono-cerrar {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  [aria-expanded="true"] .icono-cerrar {
+    opacity: 1;
+    transform: none;
+  }
+  [aria-expanded="true"] .icono-abrir {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+
+  /* Menú del celular: baja revelándose con clip-path y sus links entran uno tras otro. Al cerrar es más rápido.
+     El texto no se desvanece: queda opaco todo el tiempo, así el contraste se mantiene. */
+  @media (max-width: 63.999rem) {
+    #menu-principal {
+      clip-path: inset(0 -3rem -3rem -3rem);
+    }
+    #menu-principal[data-cerrado] {
+      visibility: hidden;
+      transform: translateY(-0.5rem);
+      clip-path: inset(0 -3rem 100% -3rem);
+    }
+    #encabezado[data-listo] #menu-principal {
+      transition:
+        transform var(--duration-media) var(--ease-salida),
+        clip-path var(--duration-media) var(--ease-salida);
+    }
+    #encabezado[data-listo] #menu-principal[data-cerrado] {
+      transition:
+        transform var(--duration-corta) var(--ease-entrada),
+        clip-path var(--duration-corta) var(--ease-entrada),
+        visibility 0s linear var(--duration-corta);
+    }
+    #menu-principal li,
+    #menu-principal > a {
+      transform: none;
+    }
+    #encabezado[data-listo] #menu-principal li,
+    #encabezado[data-listo] #menu-principal > a {
+      transition: transform var(--duration-media) var(--ease-salida) calc(60ms + var(--i, 0) * 45ms);
+    }
+    #menu-principal[data-cerrado] li,
+    #menu-principal[data-cerrado] > a {
+      transform: translateY(0.5rem);
+      transition-delay: 0ms;
+    }
+  }
+</style>

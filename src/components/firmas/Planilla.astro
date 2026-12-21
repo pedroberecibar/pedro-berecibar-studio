@@ -20,7 +20,7 @@ const rotulo = "actualizado solo, 07:00";
 
 {
   grande ? (
-    <figure class="planilla mx-auto w-full max-w-[26rem] rounded-tarjeta border border-linea bg-white p-4 shadow-tarjeta sm:p-5" aria-label="Ejemplo de una lista de precios que se actualiza sola">
+    <figure class="planilla mx-auto w-full max-w-[26rem] rounded-tarjeta border border-linea bg-white p-4 shadow-tarjeta sm:p-5" aria-label="Ejemplo de una lista de precios que se actualiza sola" data-escena>
       <div class="flex items-center justify-between gap-3">
         <p class="font-display text-[0.95rem] font-bold">Lista de precios, 07:00</p>
         <ChipEjemplo />
@@ -68,7 +68,7 @@ const rotulo = "actualizado solo, 07:00";
           {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.precio.replace("$ ", "")}</span></li>)}
         </ul>
         <ul class="divide-y divide-linea border-y border-linea">
-          {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.cambio ? <Marca>{f.precio.replace("$ ", "")}</Marca> : f.precio.replace("$ ", "")}</span></li>)}
+          {filas.map((f) => <li class="flex items-center justify-between gap-1 py-1.5"><span class="truncate">{f.producto.split(" ")[0]}</span><span class="tabular font-semibold">{f.cambio ? <Marca anima retraso={0.7}>{f.precio.replace("$ ", "")}</Marca> : f.precio.replace("$ ", "")}</span></li>)}
         </ul>
       </div>
       <p class="mt-2 text-xs text-tinta-suave">{rotulo}</p>

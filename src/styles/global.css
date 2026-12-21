@@ -79,6 +79,24 @@
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Movimiento: tokens del sistema. Están en un bloque static para que salgan siempre, también los que solo usa el CSS de los componentes. */
+@theme static {
+  /* Duraciones: corta = feedback inmediato, media = cambio de estado o capa, larga = aparición al entrar. */
+  --duration-corta: 150ms;
+  --duration-media: 350ms;
+  --duration-larga: 700ms;
+
+  /* Curvas: salida exponencial para todo lo que llega, entrada acelerada para lo que se va. */
+  --ease-entrada: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Distancias de desplazamiento y desenfoque inicial de las apariciones. */
+  --distancia-corta: 6px;
+  --distancia-media: 16px;
+  --distancia-larga: 32px;
+  --desenfoque-suave: 4px;
+  --desenfoque-titulo: 10px;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -103,9 +121,295 @@
     outline: 3px solid var(--color-pobit-500);
     outline-offset: 3px;
     border-radius: 6px;
+    animation: foco var(--duration-corta) var(--ease-salida) backwards;
   }
   a { text-underline-offset: 0.2em; }
   .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* ==========================================================================
+   Movimiento
+   Cada tipo de contenido tiene su propia aparición; ninguna se repite para todo.
+   - El estado inicial (oculto) solo existe con .mov-listo, que pone el JS. Sin JS todo se ve.
+   - Con prefers-reduced-motion, y al imprimir, no hay estado inicial: todo está en su estado final.
+   - Cada aparición ocurre una vez: el script agrega .visto y no lo saca.
+   - Se animan transform, opacity, filter y clip-path. La excepción es el acordeón (altura con interpolate-size).
+   ========================================================================== */
+
+@keyframes foco {
+  from { outline-offset: 0; outline-color: transparent; }
+}
+
+/* Titulares de página: al cargar pasan de borrosos a nítidos. */
+@keyframes titulo-carga {
+  from { filter: blur(var(--desenfoque-titulo)); transform: translateY(var(--distancia-corta)); }
+}
+main h1 {
+  animation: titulo-carga var(--duration-larga) var(--ease-salida) backwards;
+}
+
+/* Entrada escalonada del texto del hero: es un solo grupo y no se repite en el resto del sitio. */
+@keyframes entra {
+  from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-corta)); }
+}
+.entra {
+  animation: entra var(--duration-larga) var(--ease-salida) backwards;
+  animation-delay: calc(80ms + var(--e, 0) * 90ms);
+}
+
+/* Contador del reporte: el dígito nuevo sube desde abajo. */
+@keyframes sube {
+  from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(70%); }
+}
+.sube {
+  display: inline-block;
+  animation: sube var(--duration-media) var(--ease-salida) backwards;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Las escenas (la charla del hero, las firmas grandes, las firmas de las filas) esperan a estar a la vista. */
+  .mov-listo :is([data-escena], [data-mov="fila"]):not(.visto) * {
+    animation-play-state: paused;
+  }
+
+  /* Títulos: de borroso a nítido. */
+  main h2 {
+    transition:
+      opacity var(--duration-larga) var(--ease-salida),
+      filter var(--duration-larga) var(--ease-salida),
+      transform var(--duration-larga) var(--ease-salida);
+  }
+  .mov-listo main h2:not(.visto) {
+    opacity: 0;
+    filter: blur(var(--desenfoque-titulo));
+    transform: translateY(var(--distancia-corta));
+  }
+
+  /* Reporte: las barras crecen desde la base, una tras otra. */
+  [data-barra] {
+    transform-origin: bottom;
+    transition: transform 900ms var(--ease-salida);
+    transition-delay: var(--r, 0ms);
+  }
+  .mov-listo [data-mov="barras"]:not(.visto) [data-barra] {
+    transform: scaleY(0);
+  }
+  /* Lo más consultado se marca con el resaltador cuando las barras terminan de subir. */
+  [data-marcar] {
+    transition: background-size 700ms var(--ease-salida) 1100ms;
+  }
+  .mov-listo [data-mov="barras"]:not(.visto) [data-marcar] {
+    background-size: 0% 100%;
+  }
+
+  /* Qué incluye: cada tilde se dibuja después del anterior. */
+  [data-mov="tildes"] svg path[pathLength] {
+    stroke-dasharray: 1 1.2;
+    transition: stroke-dashoffset 520ms var(--ease-salida);
+    transition-delay: calc(var(--r, 0ms) + 120ms);
+  }
+  .mov-listo [data-mov="tildes"]:not(.visto) svg path[pathLength] {
+    stroke-dashoffset: 1.08;
+  }
+
+  /* Índice de servicios: cada fila entra desde el costado. El divisor no se mueve. */
+  [data-mov="fila"] > a {
+    transition:
+      opacity var(--duration-larga) var(--ease-salida),
+      filter var(--duration-larga) var(--ease-salida),
+      transform var(--duration-larga) var(--ease-salida),
+      background-color var(--duration-media) var(--ease-salida);
+    transition-delay: var(--r, 0ms), var(--r, 0ms), var(--r, 0ms), 0ms;
+  }
+  .mov-listo [data-mov="fila"]:not(.visto) > a {
+    opacity: 0;
+    filter: blur(var(--desenfoque-suave));
+    transform: translateX(calc(var(--distancia-larga) * -1));
+  }
+
+  /* Cómo funciona: el número aparece, su línea se dibuja hacia el paso siguiente y después llega el texto. */
+  [data-mov="paso"] [data-num] {
+    transition:
+      transform var(--duration-media) var(--ease-salida),
+      opacity var(--duration-media) var(--ease-salida);
+  }
+  [data-mov="paso"] [data-linea] {
+    transform-origin: top;
+    transition: transform 520ms var(--ease-salida) 150ms;
+  }
+  [data-mov="paso"] [data-texto] {
+    transition:
+      opacity var(--duration-larga) var(--ease-salida) 120ms,
+      filter var(--duration-larga) var(--ease-salida) 120ms,
+      transform var(--duration-larga) var(--ease-salida) 120ms;
+  }
+  .mov-listo [data-mov="paso"]:not(.visto) [data-num] {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  .mov-listo [data-mov="paso"]:not(.visto) [data-linea] {
+    transform: scaleY(0);
+  }
+  .mov-listo [data-mov="paso"]:not(.visto) [data-texto] {
+    opacity: 0;
+    filter: blur(var(--desenfoque-suave));
+    transform: translateY(var(--distancia-corta));
+  }
+  @media (min-width: 64rem) {
+    [data-mov="paso"] [data-linea] {
+      transform-origin: left;
+    }
+    .mov-listo [data-mov="paso"]:not(.visto) [data-linea] {
+      transform: scaleX(0);
+    }
+    /* En escritorio los cuatro pasos están a la vista juntos y se encadenan. */
+    [data-mov="paso"] [data-num] { transition-delay: var(--r, 0ms); }
+    [data-mov="paso"] [data-linea] { transition-delay: calc(var(--r, 0ms) + 150ms); }
+    [data-mov="paso"] [data-texto] { transition-delay: calc(var(--r, 0ms) + 120ms); }
+  }
+
+  /* Antes y después: el "después" llega desde la derecha cuando el "antes" ya se leyó. */
+  [data-mov="contraste"] > :last-child > * {
+    transition:
+      opacity var(--duration-larga) var(--ease-salida) 300ms,
+      transform var(--duration-larga) var(--ease-salida) 300ms;
+  }
+  .mov-listo [data-mov="contraste"]:not(.visto) > :last-child > * {
+    opacity: 0;
+    transform: translateX(var(--distancia-media));
+  }
+
+  /* Banda de cierre: el verde se abre desde adentro hasta tomar todo el ancho. */
+  [data-mov="banda"] {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 900ms var(--ease-salida);
+  }
+  .mov-listo [data-mov="banda"]:not(.visto) {
+    clip-path: inset(12% 5% 0 5% round 28px);
+  }
+
+  /* Precio: el conteo lo hace el script. Mientras cuenta, el texto real queda debajo, quieto, y conserva el ancho. */
+  .contando {
+    position: relative;
+    color: transparent;
+  }
+  .conteo-capa {
+    position: absolute;
+    inset: 0 auto auto 0;
+    color: var(--color-tinta);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* El resaltador del reporte: marca lo que el sistema resolvió solo. */
+[data-marcar] {
+  background: linear-gradient(var(--color-resaltador), var(--color-resaltador)) no-repeat 0 0 / 100% 100%;
+}
+
+/* Botones: la sombra crece abajo, sin mover el botón de debajo del puntero. Al apretar se hunde. */
+.boton {
+  position: relative;
+  transition:
+    background-color var(--duration-corta) var(--ease-salida),
+    border-color var(--duration-corta) var(--ease-salida),
+    color var(--duration-corta) var(--ease-salida),
+    transform var(--duration-corta) var(--ease-salida);
+}
+.boton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-flotante);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-media) var(--ease-salida);
+}
+.boton:active {
+  transform: scale(0.975);
+  transition-duration: 80ms;
+}
+@media (hover: hover) {
+  .boton:hover::after { opacity: 1; }
+}
+.boton:active::after { opacity: 0.5; }
+
+/* Flechas que avanzan cuando el link recibe el puntero o el foco. */
+[data-flecha] {
+  transition: transform var(--duration-media) var(--ease-salida);
+}
+a:is(:hover, :focus-visible) [data-flecha] {
+  transform: translateX(4px);
+}
+
+/* Acordeón: abre y cierra con altura fluida. Sin soporte de interpolate-size, abre y cierra de golpe, que también funciona. */
+.acordeon details {
+  interpolate-size: allow-keywords;
+}
+.acordeon summary {
+  transition: color var(--duration-corta) var(--ease-salida);
+}
+.acordeon summary:hover {
+  color: var(--color-pobit-700);
+}
+.acordeon details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    block-size var(--duration-corta) var(--ease-entrada),
+    opacity var(--duration-corta) var(--ease-entrada),
+    content-visibility var(--duration-corta) allow-discrete;
+}
+.acordeon details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+  transition:
+    block-size var(--duration-media) var(--ease-salida),
+    opacity var(--duration-media) var(--ease-salida) 60ms,
+    content-visibility var(--duration-media) allow-discrete;
+}
+
+/* Transiciones entre páginas (View Transitions de Astro).
+   El contenido se funde con un desenfoque corto. Lo que sale y lo que entra suman siempre 1 de opacidad, así no hay un bache blanco en el medio. */
+@keyframes pagina-sale {
+  to { opacity: 0; filter: blur(6px); }
+}
+@keyframes pagina-entra {
+  from { opacity: 0; filter: blur(6px); }
+}
+::view-transition-group(*) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-salida);
+}
+::view-transition-old(root) {
+  animation: pagina-sale 320ms var(--ease-salida) both;
+}
+::view-transition-new(root) {
+  animation: pagina-entra 320ms var(--ease-salida) both;
+}
+/* El encabezado se queda fijo: no se funde ni se mueve. */
+::view-transition-group(encabezado) {
+  animation: none;
+  z-index: 10;
+}
+::view-transition-old(encabezado) {
+  display: none;
+}
+::view-transition-new(encabezado) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Los dos pares de una misma firma (fila y subpágina) se funden mientras la caja cambia de tamaño. */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 500ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

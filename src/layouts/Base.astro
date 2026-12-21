@@ -1,6 +1,8 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import { site } from "../data/site";
+import Movimiento from "../components/Movimiento.astro";
 
 interface Props {
   titulo: string;
@@ -27,6 +29,25 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={site.nombre} />
     <title>{titulo}</title>
+    <ClientRouter />
+    <!--
+      Estado inicial de las apariciones: solo con JS y sin movimiento reducido. Astro reemplaza los atributos de <html> en cada
+      navegación, así que la clase se vuelve a poner en el documento que entra. Si el script de movimiento no llega a cargar,
+      a los 3 segundos se saca la clase y todo el contenido queda a la vista.
+    -->
+    <script is:inline>
+      (function () {
+        const html = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        html.classList.add("mov-listo");
+        document.addEventListener("astro:before-swap", function (e) {
+          e.newDocument.documentElement.classList.add("mov-listo");
+        });
+        window.setTimeout(function () {
+          if (!window.__movActivo) html.classList.remove("mov-listo");
+        }, 3000);
+      })();
+    </script>
   </head>
   <body class="min-h-dvh bg-white text-tinta antialiased">
     <a
@@ -35,5 +56,6 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
       >Saltar al contenido</a
     >
     <slot />
+    <Movimiento />
   </body>
 </html>
