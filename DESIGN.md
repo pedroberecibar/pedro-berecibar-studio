@@ -1,0 +1,274 @@
+---
+name: Pobit
+description: Automatización y software para pymes
+colors:
+  pobit-50: "#eef6f2"
+  pobit-100: "#d6ebe1"
+  pobit-200: "#a9d3c0"
+  pobit-500: "#1f8a6c"
+  pobit-700: "#0e5a47"
+  pobit-800: "#0a4638"
+  pobit-900: "#08362b"
+  tinta: "#10201b"
+  tinta-suave: "#44544e"
+  mostrador: "#f3f5f1"
+  linea: "#dde3dc"
+  resaltador: "#ffd84d"
+  alerta: "#b42318"
+  blanco: "#ffffff"
+typography:
+  display:
+    fontFamily: "Encode Sans Expanded, Encode Sans, ui-sans-serif, sans-serif"
+    fontSize: "3.6rem"
+    fontWeight: 800
+    lineHeight: 1.04
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Encode Sans Expanded, Encode Sans, ui-sans-serif, sans-serif"
+    fontSize: "2.6rem"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Encode Sans Expanded, Encode Sans, ui-sans-serif, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "-0.02em"
+  figure:
+    fontFamily: "Encode Sans Expanded, Encode Sans, ui-sans-serif, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  body-lg:
+    fontFamily: "Encode Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  body:
+    fontFamily: "Encode Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  small:
+    fontFamily: "Encode Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.95rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: "Encode Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1.33
+rounded:
+  boton: "999px"
+  tarjeta: "20px"
+  chico: "12px"
+spacing:
+  gutter-mobile: "20px"
+  gutter-desktop: "32px"
+  section-mobile: "80px"
+  section-desktop: "112px"
+  container: "72rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.pobit-700}"
+    textColor: "{colors.blanco}"
+    rounded: "{rounded.boton}"
+    padding: "0 28px"
+    height: "3.25rem"
+  button-primary-hover:
+    backgroundColor: "{colors.pobit-800}"
+  button-secondary:
+    backgroundColor: "{colors.blanco}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.boton}"
+    padding: "0 28px"
+    height: "3.25rem"
+  button-header:
+    backgroundColor: "{colors.pobit-700}"
+    textColor: "{colors.blanco}"
+    rounded: "{rounded.boton}"
+    padding: "0 20px"
+    height: "2.75rem"
+  button-on-green:
+    backgroundColor: "{colors.blanco}"
+    textColor: "{colors.pobit-900}"
+    rounded: "{rounded.boton}"
+    padding: "0 28px"
+    height: "3.25rem"
+  card:
+    backgroundColor: "{colors.blanco}"
+    rounded: "{rounded.tarjeta}"
+    padding: "32px"
+  callout:
+    backgroundColor: "{colors.pobit-50}"
+    textColor: "{colors.pobit-900}"
+    rounded: "{rounded.chico}"
+    padding: "20px"
+  chip-ejemplo:
+    backgroundColor: "{colors.mostrador}"
+    textColor: "{colors.tinta-suave}"
+    rounded: "{rounded.boton}"
+    padding: "4px 10px"
+  step-number:
+    backgroundColor: "{colors.pobit-700}"
+    textColor: "{colors.blanco}"
+    rounded: "{rounded.boton}"
+    size: "2.75rem"
+---
+
+# Design System: Pobit
+
+## Overview
+
+**Creative North Star: "El mostrador que responde solo"**
+
+Pobit juega la categoría derecho, como la espera el rubro (dirección canon, "Lo habitual", elegida por Pedro), y le pide la terminación de Mercado Pago y Tiendanube. Fondo blanco, superficies de mostrador gris verdoso, un verde profundo que hace de campo de marca y un solo color de acento, el amarillo resaltador, que aparece únicamente donde el bot dejó un resultado. La prueba está a la vista: una charla en un celular y un reporte con números, siempre rotulados "Ejemplo".
+
+El tono es cercano y concreto. Títulos anchos y pesados en Encode Sans Expanded, texto en Encode Sans, botones de píldora y tarjetas blancas con sombra corta sobre fondo de mostrador. No hay ilustración ni fotografía de stock: lo visual es la interfaz del producto dibujada con los tokens del sistema.
+
+Se rechaza la versión de plantilla: tres tarjetas iguales con íconos, azul genérico, métricas infladas y un celular decorativo sin datos.
+
+**Key Characteristics:**
+- Alternancia de secciones blanco / mostrador separadas por una línea de 1px, cierre en banda verde y pie verde oscuro.
+- Un acento único (amarillo resaltador) con una regla de uso estricta.
+- La interfaz del producto (charla, reporte, gráfico de barras) es la imagen del sitio.
+- Todo dato de demostración lleva el rótulo "Ejemplo".
+- Retícula de 12 columnas partida 5/7 o 7/5 en escritorio; una columna en celular.
+
+**Pendientes (no son parte del sistema todavía):**
+- **Logotipo:** hoy es un wordmark provisorio, "Pobit" en Encode Sans Expanded 800 a 1.5rem con -0.03em y el punto en verde hoja. El logo está por diseñar.
+- **Foto de Pedro:** el lugar en Sobre mí es un recuadro punteado provisorio (13rem, borde verde claro); se reemplaza por la foto real y el recuadro no se reutiliza.
+- **WhatsApp y agenda:** `site.ts` todavía no tiene los links; hasta entonces la banda de contacto muestra texto plano y el botón secundario no aparece.
+- **Copy final:** los textos se cierran en T2.2 (copywriting, copy-editing y humanizer).
+- **North Star:** el nombre "El mostrador que responde solo" sale de la dirección elegida; Pedro todavía no lo confirmó.
+
+## Colors
+
+Paleta fría y terrosa: verdes de la misma familia, tinta casi negra con tinte verde y un amarillo de marcador como único contraste cálido.
+
+### Primary
+- **Verde Pobit** (#0e5a47): campo de marca. Botón primario, burbuja del bot, número de paso, barras de "respondidas solas" y la banda de contacto.
+- **Verde Pobit hondo** (#0a4638): hover del botón primario, texto de énfasis verde ("Sin costo y sin compromiso.").
+- **Verde noche** (#08362b): fondo del pie y texto sobre el callout de garantía.
+- **Verde hoja** (#1f8a6c): tildes, punto del wordmark, anillo de foco. Nunca como fondo grande.
+- **Verdes claros** (#eef6f2, #d6ebe1, #a9d3c0): callout de garantía, avatar, barras de "pasadas a una persona", conectores entre pasos y texto sobre la banda verde.
+
+### Tertiary
+- **Resaltador** (#ffd84d): el marcador amarillo. Solo marca lo que el bot resolvió o lo que su reporte destaca (la fila "Cemento 50 kg"), más `::selection`.
+
+### Neutral
+- **Tinta** (#10201b): texto principal, bisel del celular.
+- **Tinta suave** (#44544e): bajadas, texto de apoyo, links del menú en reposo.
+- **Mostrador** (#f3f5f1): fondo de secciones alternas, burbuja del cliente, fondo de barras, chip "Ejemplo".
+- **Línea** (#dde3dc): bordes de 1px, divisores de listas, separación entre secciones.
+- **Alerta** (#b42318): reservado para errores de formulario; hoy no aparece en la home.
+
+### Named Rules
+**The Resaltador Rule.** El amarillo marca el resultado del bot y nada más: nunca en botones, títulos, fondos de sección ni decoración. Si un elemento amarillo no es algo que el bot respondió o midió, está mal.
+
+**The One Green Field Rule.** El verde Pobit cubre superficies grandes una sola vez por página: la banda de cierre. En el resto vive en botones, burbujas y datos.
+
+## Typography
+
+**Display Font:** Encode Sans Expanded (700, 800), con Encode Sans de respaldo. Ancha y pesada, le da voz propia a los títulos sin salir de lo habitual.
+**Body Font:** Encode Sans variable (100–900), con ui-sans-serif y system-ui de respaldo. Ambas autoalojadas en `public/fonts`.
+
+### Hierarchy
+- **Display** (800, 2.35rem en celular, 3rem desde sm, 3.6rem desde lg, interlineado 1.04, -0.02em, máx. 16ch): solo el título del hero. Ocupa tres líneas en la columna de 7/12.
+- **Headline** (800, 1.875rem → 2.6rem desde md, interlineado 1.25, -0.02em, 16–22ch): títulos de sección. La banda de contacto sube a 3rem.
+- **Title** (700, 1.25–1.5rem): pasos, nombre del paquete. Los subtítulos chicos de tarjeta usan display 700 a 1rem–1.125rem.
+- **Figure** (display 800, 3rem, -0.03em): el precio "desde".
+- **Body large** (400, 1.125rem, 1.625, 46–60ch, tinta suave): bajadas.
+- **Body** (400, 1rem, 1.625, 38–62ch): texto de pasos y respuestas.
+- **Small** (0.95rem): menú, garantía, filas del reporte, botón del header.
+- **Label** (600, 0.75rem): hora de los mensajes, rótulos "Ejemplo", días del gráfico.
+
+### Named Rules
+**The Balanced Title Rule.** Todo h1–h3 usa la familia display, `text-wrap: balance` y -0.02em; todo párrafo usa `text-wrap: pretty`.
+
+**The Tabular Count Rule.** Los números que cambian o se comparan (contador, consultas, hora) usan `.tabular` (tabular-nums).
+
+## Layout
+
+- **Contenedor:** 72rem centrado, con 20px de margen en celular y 32px desde md.
+- **Ritmo de sección:** 80px arriba y abajo en celular, 112px desde md (la banda de contacto, 96px).
+- **Retícula:** 12 columnas desde lg (1024px). Partición 7/5 en el hero, 5/7 en Reporte, Preguntas y Sobre mí; Cómo funciona va en 3 columnas desde md.
+- **Breakpoints:** los de Tailwind: sm 640px, md 768px, lg 1024px. El menú de links aparece recién en lg; antes queda solo el wordmark y el botón.
+- **Header:** fijo arriba, 64px (72px desde md), blanco al 95% con desenfoque y línea inferior. `scroll-padding-top: 5rem`.
+- **Densidad:** aire generoso entre bloques (48px del título al contenido), listas compactas con divisores de 1px.
+
+## Elevation & Depth
+
+Profundidad corta y ambiental, teñida con la tinta (rgb 16 32 27). Las superficies suben del mostrador al blanco; la sombra solo acompaña a lo que es "objeto del producto".
+
+**Shadow Vocabulary:**
+- **Tarjeta** (`0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14)`): tarjeta de precio, figura del reporte, botón primario del hero.
+- **Flotante** (`0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28)`): el celular y la tarjeta de reporte solapada del hero.
+
+**The Two Shadows Rule.** No hay una tercera sombra. Lo plano se separa con fondo mostrador y una línea de 1px.
+
+## Shapes
+
+- **Píldora** (999px): todos los botones, chips y números de paso.
+- **Tarjeta** (20px): tarjetas, figura del reporte, marco de foto. La tarjeta solapada del hero usa 1.25rem (el mismo valor).
+- **Chico** (12px): callout de garantía. Las barras del gráfico usan 8px y las marcas de resaltado 6px.
+- **Celular:** bisel de 2.4rem con pantalla interior de 1.95rem (radio concéntrico con 0.625rem de bisel).
+- **Burbujas:** 1.1rem con la esquina del lado del hablante cerrada a 0.35rem.
+- **Bordes:** 1px en línea (#dde3dc); el botón secundario usa tinta al 15%.
+
+## Components
+
+### Buttons
+Píldoras firmes, nunca fantasmas sobre blanco.
+- **Primario:** verde Pobit, texto blanco 600 a 1.05rem, alto mínimo 3.25rem, 28px de lado. Hover a verde hondo. En el hero lleva sombra de tarjeta.
+- **Header:** el mismo primario a 2.75rem de alto, 20px de lado y 0.95rem.
+- **Secundario (WhatsApp):** blanco con borde de tinta al 15% que pasa al 40% en hover, ícono de globo en verde hoja. Se muestra solo cuando hay número cargado.
+- **Sobre verde:** blanco con texto verde noche, hover a #eef6f2; el secundario sobre verde es borde blanco al 50%.
+- **Foco:** anillo de 3px en verde hoja con 3px de separación, global.
+
+### Cards
+Blancas, borde de línea, radio de tarjeta, sombra de tarjeta, 24–40px de relleno. La de precio se parte 5/7 con un divisor de 1px.
+
+### Callout
+Fondo verde claro (#eef6f2), radio chico, 20px, texto verde noche. Hoy lo usa la garantía.
+
+### Chips
+"Ejemplo": píldora mostrador con borde de línea, label 600 en tinta suave. Va en todo dato de demostración.
+
+### Navigation
+Links 500 a 0.95rem en tinta suave, hover a tinta, separados 32px. Ancla a secciones de la misma página.
+
+### Lists
+Listas con divisores de 1px en línea. "Incluye" con tilde verde hoja; "No incluye" con guión en tinta suave al 70%. Preguntas en `<details>` con un "+" que gira 45° (300ms).
+
+### Signature: la charla en el celular
+Bisel tinta con barra de estado (hora, isla, señal, batería), cabecera de contacto con avatar de iniciales y chip "Ejemplo". Cliente a la izquierda en mostrador; bot a la derecha en verde Pobit con texto blanco y la hora con el desenlace ("respondió solo", "pasada a Carlos"). Se reproduce una vez al entrar: los mensajes aparecen con desplazamiento de 10px y desenfoque, aparece "escribiendo…", el contador sube en uno y la fila nueva se pinta de amarillo de izquierda a derecha. Curva `cubic-bezier(0.16, 1, 0.3, 1)`. Con `prefers-reduced-motion`, todo queda en su estado final.
+
+### Signature: el reporte
+Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y números tabulares. En la versión grande, barras apiladas de 7 días (verde Pobit = resueltas solas, verde claro = pasadas a una persona) sobre fondo mostrador.
+
+### Steps
+Número en círculo verde Pobit de 2.75rem, conector de 1px en verde claro, título, texto y una línea de lo que el dueño recibe en verde hondo 600.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** usar el amarillo resaltador (#ffd84d) solo sobre lo que el bot resolvió o lo que su reporte destaca.
+- **Do** rotular "Ejemplo" todo dato, comercio o precio de demostración.
+- **Do** alternar secciones blancas y mostrador (#f3f5f1) separadas por una línea de 1px (#dde3dc).
+- **Do** usar píldoras (999px) para toda acción y radio de 20px para tarjetas.
+- **Do** dibujar los íconos como SVG de trazo 1.8 con puntas redondeadas, en verde hoja (#1f8a6c).
+- **Do** mostrar el botón de WhatsApp solo cuando existe el número; si falta, texto plano.
+- **Do** respetar `prefers-reduced-motion` mostrando el estado final.
+
+### Don't:
+- **Don't** usar el amarillo en botones, títulos, fondos ni decoración.
+- **Don't** armar filas de tres tarjetas iguales con íconos, ni usar azul genérico.
+- **Don't** publicar métricas, testimonios o logos de clientes que no existan.
+- **Don't** usar capturas de WhatsApp ni su marca: la charla se dibuja con burbujas propias.
+- **Don't** agregar una tercera sombra ni sombras duras desplazadas.
+- **Don't** poner textos chiquitos en mayúsculas sobre los títulos (kickers/eyebrows).
+- **Don't** pintar con verde Pobit más de una superficie grande por página.

@@ -1,0 +1,65 @@
+---
+const dias = [
+  { dia: "Lun", solas: 24, personas: 2 },
+  { dia: "Mar", solas: 21, personas: 1 },
+  { dia: "Mié", solas: 27, personas: 3 },
+  { dia: "Jue", solas: 19, personas: 2 },
+  { dia: "Vie", solas: 30, personas: 3 },
+  { dia: "Sáb", solas: 18, personas: 1 },
+  { dia: "Dom", solas: 4, personas: 0 },
+];
+const max = Math.max(...dias.map((d) => d.solas + d.personas));
+const productos = [
+  { nombre: "Cemento 50 kg", consultas: 31 },
+  { nombre: "Hierro del 8", consultas: 22 },
+  { nombre: "Membrana líquida 20 kg", consultas: 14 },
+];
+---
+
+<section class="bg-white" aria-labelledby="titulo-reporte">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-5">
+      <h2 id="titulo-reporte" class="text-3xl font-extrabold leading-tight md:text-[2.6rem]">
+        Cada lunes sabés qué te preguntaron.
+      </h2>
+      <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-tinta-suave">
+        Hoy esas consultas se pierden en el chat. Con el reporte ves cuántas se respondieron solas, cuántas necesitaron
+        a alguien del mostrador y qué productos te piden más, para decidir qué reponer.
+      </p>
+    </div>
+    <figure class="rounded-tarjeta border border-linea bg-white p-6 shadow-tarjeta md:p-8 lg:col-span-7" aria-labelledby="pie-reporte">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <p class="font-display text-lg font-bold">Semana del 14 al 20 de diciembre</p>
+        <figcaption id="pie-reporte" class="text-sm font-medium text-tinta-suave">Ejemplo con datos inventados</figcaption>
+      </div>
+      <div class="mt-6 grid grid-cols-7 items-end gap-2 sm:gap-3" role="img" aria-label="Consultas por día: la mayoría se respondió sola; el viernes fue el día con más consultas.">
+        {
+          dias.map((d) => (
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex h-36 w-full max-w-11 flex-col justify-end overflow-hidden rounded-lg bg-mostrador">
+                <div class="bg-pobit-200" style={`height:${(d.personas / max) * 100}%`} />
+                <div class="bg-pobit-700" style={`height:${(d.solas / max) * 100}%`} />
+              </div>
+              <span class="text-xs font-medium text-tinta-suave">{d.dia}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-tinta-suave">
+        <span class="inline-flex items-center gap-2"><span class="size-3 rounded-sm bg-pobit-700" aria-hidden="true"></span>Respondidas solas: 143</span>
+        <span class="inline-flex items-center gap-2"><span class="size-3 rounded-sm bg-pobit-200" aria-hidden="true"></span>Pasadas a una persona: 12</span>
+      </div>
+      <h3 class="mt-7 text-base font-bold">Lo más consultado</h3>
+      <ol class="mt-3 divide-y divide-linea">
+        {
+          productos.map((p, i) => (
+            <li class="flex items-baseline justify-between gap-4 py-2.5">
+              <span class:list={["rounded-md px-1.5 -mx-1.5", i === 0 && "bg-resaltador font-semibold"]}>{p.nombre}</span>
+              <span class="tabular text-tinta-suave">{p.consultas} consultas</span>
+            </li>
+          ))
+        }
+      </ol>
+    </figure>
+  </div>
+</section>

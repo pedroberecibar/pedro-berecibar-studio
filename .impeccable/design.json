@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: Pobit",
+  "extensions": {
+    "colorMeta": {
+      "pobit-50": { "role": "primary", "displayName": "Verde claro 50", "canonical": "#eef6f2" },
+      "pobit-100": { "role": "primary", "displayName": "Verde claro 100", "canonical": "#d6ebe1" },
+      "pobit-200": { "role": "primary", "displayName": "Verde claro 200", "canonical": "#a9d3c0" },
+      "pobit-500": { "role": "primary", "displayName": "Verde hoja", "canonical": "#1f8a6c" },
+      "pobit-700": { "role": "primary", "displayName": "Verde Pobit", "canonical": "#0e5a47", "tonalRamp": ["#08362b", "#0a4638", "#0e5a47", "#1f8a6c", "#64b296", "#a9d3c0", "#d6ebe1", "#eef6f2"] },
+      "pobit-800": { "role": "primary", "displayName": "Verde Pobit hondo", "canonical": "#0a4638" },
+      "pobit-900": { "role": "primary", "displayName": "Verde noche", "canonical": "#08362b" },
+      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "#10201b", "tonalRamp": ["#10201b", "#2a3a35", "#44544e", "#6b7a74", "#9aa69f", "#dde3dc", "#f3f5f1", "#ffffff"] },
+      "tinta-suave": { "role": "neutral", "displayName": "Tinta suave", "canonical": "#44544e" },
+      "mostrador": { "role": "neutral", "displayName": "Mostrador", "canonical": "#f3f5f1" },
+      "linea": { "role": "neutral", "displayName": "Línea", "canonical": "#dde3dc" },
+      "resaltador": { "role": "tertiary", "displayName": "Resaltador", "canonical": "#ffd84d", "tonalRamp": ["#4a3a00", "#7a6100", "#b38f00", "#e6b800", "#ffd84d", "#ffe27f", "#ffedb0", "#fff8e0"] },
+      "alerta": { "role": "error", "displayName": "Alerta", "canonical": "#b42318" },
+      "blanco": { "role": "neutral", "displayName": "Blanco", "canonical": "#ffffff" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el título del hero: 2.35rem en celular, 3rem desde sm, 3.6rem desde lg, tres líneas en 7/12." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección: 1.875rem en celular, 2.6rem desde md." },
+      "title": { "displayName": "Title", "purpose": "Pasos, nombre del paquete y subtítulos de tarjeta." },
+      "figure": { "displayName": "Figure", "purpose": "El precio desde." },
+      "body-lg": { "displayName": "Body large", "purpose": "Bajadas de sección en tinta suave." },
+      "body": { "displayName": "Body", "purpose": "Texto de pasos, respuestas y listas." },
+      "small": { "displayName": "Small", "purpose": "Menú, garantía, filas del reporte, botón del header." },
+      "label": { "displayName": "Label", "purpose": "Hora de mensajes, rótulos Ejemplo, días del gráfico." }
+    },
+    "shadows": [
+      { "name": "tarjeta", "value": "0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14)", "purpose": "Tarjeta de precio, figura del reporte, botón primario del hero." },
+      { "name": "flotante", "value": "0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28)", "purpose": "El celular y la tarjeta de reporte solapada del hero." }
+    ],
+    "motion": [
+      { "name": "ease-salida", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrada de mensajes, escribiendo y resaltado de la charla del hero." },
+      { "name": "entrar", "value": "0.5s, translateY(10px) scale(0.98) blur(3px) a reposo", "purpose": "Aparición de cada burbuja, escalonada con --d." },
+      { "name": "resaltar", "value": "0.7s, background-size 0% a 100%, delay 2.4s", "purpose": "El amarillo se pinta sobre la fila que el bot resolvió." },
+      { "name": "detalles", "value": "300ms rotate(45deg)", "purpose": "El + de las preguntas al abrir." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: agendar el diagnóstico.",
+      "html": "<a class=\"ds-btn-primario\" href=\"#\">Agendá un diagnóstico gratis</a>",
+      "css": ".ds-btn-primario { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 28px; border-radius: 999px; background: #0e5a47; color: #fff; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14); transition: background-color 150ms; } .ds-btn-primario:hover { background: #0a4638; } .ds-btn-primario:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; } .ds-btn-primario:active { background: #08362b; }"
+    },
+    {
+      "name": "Botón secundario (WhatsApp)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Escribir por WhatsApp; solo cuando hay número cargado.",
+      "html": "<a class=\"ds-btn-secundario\" href=\"#\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#1f8a6c\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l1.3-3.9A8 8 0 1 1 8 18.8z\"/><path d=\"M9.5 9.5c.4 1.8 1.8 3.4 3.8 4.2\"/></svg>Escribime por WhatsApp</a>",
+      "css": ".ds-btn-secundario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 3.25rem; padding: 0 28px; border-radius: 999px; border: 1px solid rgb(16 32 27 / 0.15); background: #fff; color: #10201b; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: border-color 150ms; } .ds-btn-secundario:hover { border-color: rgb(16 32 27 / 0.4); } .ds-btn-secundario:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; } .ds-btn-secundario:active { background: #f3f5f1; }"
+    },
+    {
+      "name": "Botón sobre verde",
+      "kind": "button",
+      "refersTo": "button-on-green",
+      "description": "Acción en la banda de contacto verde.",
+      "html": "<div class=\"ds-banda\"><a class=\"ds-btn-sobre-verde\" href=\"#\">Agendá el diagnóstico</a></div>",
+      "css": ".ds-banda { background: #0e5a47; padding: 32px; } .ds-btn-sobre-verde { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 28px; border-radius: 999px; background: #fff; color: #08362b; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: background-color 150ms; } .ds-btn-sobre-verde:hover { background: #eef6f2; } .ds-btn-sobre-verde:focus-visible { outline: 3px solid #a9d3c0; outline-offset: 3px; } .ds-btn-sobre-verde:active { background: #d6ebe1; }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "Header fijo con wordmark, links de ancla y botón.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Pobit<span class=\"ds-punto\">.</span></span><nav><a class=\"ds-nav-link\" href=\"#\">Cómo funciona</a><a class=\"ds-nav-link\" href=\"#\">Precio</a><a class=\"ds-nav-link\" href=\"#\">Preguntas</a></nav><a class=\"ds-btn-header\" href=\"#\">Agendá el diagnóstico</a></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 32px; background: rgb(255 255 255 / 0.95); border-bottom: 1px solid rgb(221 227 220 / 0.7); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; } .ds-header nav { display: flex; gap: 32px; } .ds-wordmark { font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #10201b; } .ds-punto { color: #1f8a6c; } .ds-nav-link { font-size: 0.95rem; font-weight: 500; color: #44544e; text-decoration: none; padding: 8px 0; transition: color 150ms; } .ds-nav-link:hover { color: #10201b; } .ds-nav-link:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; border-radius: 6px; } .ds-btn-header { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 20px; border-radius: 999px; background: #0e5a47; color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none; } .ds-btn-header:hover { background: #0a4638; } .ds-btn-header:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; } .ds-btn-header:active { background: #08362b; }"
+    },
+    {
+      "name": "Tarjeta con callout de garantía",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta blanca sobre mostrador, con el callout verde claro.",
+      "html": "<div class=\"ds-fondo\"><div class=\"ds-tarjeta\"><h3 class=\"ds-titulo\">Piloto de consultas por WhatsApp</h3><p class=\"ds-precio\"><span>desde</span> USD 400</p><div class=\"ds-callout\"><p><strong>La garantía</strong></p><p>Si no se cumple lo acordado, lo ajusto sin cobrarte.</p></div></div></div>",
+      "css": ".ds-fondo { background: #f3f5f1; padding: 32px; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; color: #10201b; } .ds-tarjeta { background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 32px; box-shadow: 0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14); } .ds-titulo { margin: 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; } .ds-precio { margin: 24px 0 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; } .ds-precio span { font-family: 'Encode Sans', sans-serif; font-size: 1rem; font-weight: 400; color: #44544e; letter-spacing: 0; } .ds-callout { margin-top: 32px; background: #eef6f2; border-radius: 12px; padding: 20px; color: #08362b; font-size: 0.95rem; line-height: 1.6; } .ds-callout p { margin: 0 0 8px; }"
+    },
+    {
+      "name": "Chip Ejemplo",
+      "kind": "chip",
+      "refersTo": "chip-ejemplo",
+      "description": "Rótulo obligatorio sobre todo dato de demostración.",
+      "html": "<span class=\"ds-chip\">Ejemplo</span>",
+      "css": ".ds-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid #dde3dc; background: #f3f5f1; color: #44544e; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; }"
+    },
+    {
+      "name": "La charla en el celular",
+      "kind": "custom",
+      "description": "Firma: celular con bisel tinta, burbujas propias y desenlace en la hora.",
+      "html": "<figure class=\"ds-cel\"><div class=\"ds-pantalla\"><ol class=\"ds-charla\"><li class=\"ds-msg ds-cliente\">¿Tenés cemento de 50 kg?<span class=\"ds-hora\">10:42</span></li><li class=\"ds-msg ds-bot\">Sí, hay 38 bolsas (precio de ejemplo).<span class=\"ds-hora\">10:42 · respondió solo</span></li></ol></div></figure>",
+      "css": ".ds-cel { margin: 0; max-width: 25rem; border-radius: 2.4rem; background: #10201b; padding: 10px; box-shadow: 0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; } .ds-pantalla { border-radius: 1.95rem; background: #fff; overflow: hidden; } .ds-charla { list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; line-height: 1.375; } .ds-msg { max-width: 85%; border-radius: 1.1rem; padding: 0.6rem 0.85rem 0.45rem; animation: ds-entrar 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-cliente { align-self: flex-start; background: #f3f5f1; color: #10201b; border-bottom-left-radius: 0.35rem; } .ds-bot { align-self: flex-end; background: #0e5a47; color: #fff; border-bottom-right-radius: 0.35rem; animation-delay: 0.6s; } .ds-hora { display: block; margin-top: 0.2rem; font-size: 0.75rem; opacity: 0.75; } @keyframes ds-entrar { from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } } @media (prefers-reduced-motion: reduce) { .ds-msg { animation: none; } }"
+    },
+    {
+      "name": "Reporte de la semana",
+      "kind": "card",
+      "description": "Firma: filas con números tabulares y el resaltador sobre lo que el bot resolvió.",
+      "html": "<aside class=\"ds-reporte\"><p class=\"ds-rep-titulo\">Reporte de la semana <span>Ejemplo</span></p><dl><div><dt>Respondidas solas</dt><dd>143</dd></div><div><dt>Pasadas a una persona</dt><dd>12</dd></div><div><dt>Lo más consultado</dt><dd><mark class=\"ds-resaltado\">Cemento 50 kg</mark></dd></div></dl></aside>",
+      "css": ".ds-reporte { max-width: 22rem; background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 20px; box-shadow: 0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; color: #10201b; } .ds-rep-titulo { margin: 0; display: flex; justify-content: space-between; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-weight: 700; } .ds-rep-titulo span { font-family: 'Encode Sans', sans-serif; font-size: 0.75rem; font-weight: 500; color: #44544e; } .ds-reporte dl { margin: 12px 0 0; } .ds-reporte dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #dde3dc; } .ds-reporte dl div:first-child { border-top: 0; } .ds-reporte dt { color: #44544e; } .ds-reporte dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-resaltado { background: #ffd84d; color: #10201b; border-radius: 6px; padding: 0 6px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El mostrador que responde solo",
+    "overview": "Pobit juega la categoría derecho, como la espera el rubro (dirección canon, \"Lo habitual\", elegida por Pedro), y le pide la terminación de Mercado Pago y Tiendanube. Fondo blanco, superficies de mostrador gris verdoso, un verde profundo que hace de campo de marca y un solo color de acento, el amarillo resaltador, que aparece únicamente donde el bot dejó un resultado. La prueba está a la vista: una charla en un celular y un reporte con números, siempre rotulados \"Ejemplo\".\n\nEl tono es cercano y concreto. Títulos anchos y pesados en Encode Sans Expanded, texto en Encode Sans, botones de píldora y tarjetas blancas con sombra corta sobre fondo de mostrador. No hay ilustración ni fotografía de stock: lo visual es la interfaz del producto dibujada con los tokens del sistema.\n\nSe rechaza la versión de plantilla: tres tarjetas iguales con íconos, azul genérico, métricas infladas y un celular decorativo sin datos.",
+    "keyCharacteristics": [
+      "Alternancia de secciones blanco / mostrador separadas por una línea de 1px, cierre en banda verde y pie verde oscuro.",
+      "Un acento único (amarillo resaltador) con una regla de uso estricta.",
+      "La interfaz del producto (charla, reporte, gráfico de barras) es la imagen del sitio.",
+      "Todo dato de demostración lleva el rótulo \"Ejemplo\".",
+      "Retícula de 12 columnas partida 5/7 o 7/5 en escritorio; una columna en celular."
+    ],
+    "rules": [
+      { "name": "The Resaltador Rule", "body": "El amarillo marca el resultado del bot y nada más: nunca en botones, títulos, fondos de sección ni decoración. Si un elemento amarillo no es algo que el bot respondió o midió, está mal.", "section": "colors" },
+      { "name": "The One Green Field Rule", "body": "El verde Pobit cubre superficies grandes una sola vez por página: la banda de cierre. En el resto vive en botones, burbujas y datos.", "section": "colors" },
+      { "name": "The Balanced Title Rule", "body": "Todo h1–h3 usa la familia display, `text-wrap: balance` y -0.02em; todo párrafo usa `text-wrap: pretty`.", "section": "typography" },
+      { "name": "The Tabular Count Rule", "body": "Los números que cambian o se comparan (contador, consultas, hora) usan `.tabular` (tabular-nums).", "section": "typography" },
+      { "name": "The Two Shadows Rule", "body": "No hay una tercera sombra. Lo plano se separa con fondo mostrador y una línea de 1px.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar el amarillo resaltador (#ffd84d) solo sobre lo que el bot resolvió o lo que su reporte destaca.",
+      "Do rotular \"Ejemplo\" todo dato, comercio o precio de demostración.",
+      "Do alternar secciones blancas y mostrador (#f3f5f1) separadas por una línea de 1px (#dde3dc).",
+      "Do usar píldoras (999px) para toda acción y radio de 20px para tarjetas.",
+      "Do dibujar los íconos como SVG de trazo 1.8 con puntas redondeadas, en verde hoja (#1f8a6c).",
+      "Do mostrar el botón de WhatsApp solo cuando existe el número; si falta, texto plano.",
+      "Do respetar `prefers-reduced-motion` mostrando el estado final."
+    ],
+    "donts": [
+      "Don't usar el amarillo en botones, títulos, fondos ni decoración.",
+      "Don't armar filas de tres tarjetas iguales con íconos, ni usar azul genérico.",
+      "Don't publicar métricas, testimonios o logos de clientes que no existan.",
+      "Don't usar capturas de WhatsApp ni su marca: la charla se dibuja con burbujas propias.",
+      "Don't agregar una tercera sombra ni sombras duras desplazadas.",
+      "Don't poner textos chiquitos en mayúsculas sobre los títulos (kickers/eyebrows).",
+      "Don't pintar con verde Pobit más de una superficie grande por página."
+    ]
+  }
+}

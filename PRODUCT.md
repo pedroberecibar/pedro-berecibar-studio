@@ -61,6 +61,7 @@ El agente de IA que trae WhatsApp Business y los chatbots por suscripción no pu
 - **Voz:** directa, rioplatense, concreta y honesta sobre los límites. Ver `.agents/product-marketing.md`.
 - **Palabras prohibidas:** "IT", "Studio", "soluciones innovadoras", "transformación digital", "líder" e "IA" como argumento principal.
 - **Referencias de Pedro:** le gustan docker.com y stripe.com. El análisis de referencias está en el repo privado (`diseno/referencias.md`).
+- **Dirección elegida (21/12/2026):** el estándar de la categoría, jugado derecho, con la terminación de Mercado Pago y Tiendanube. Pedro eligió "Lo habitual" en la ronda de dirección; el sistema está en `DESIGN.md`.
 - **Restricción explícita de Pedro:** el diseño no puede parecer hecho con IA. El primer canvas fue rechazado por eso: fondo crema, etiquetas en monoespaciada, píldora sobre el título y título en dos tonos.
 
 ## Evidence on Hand

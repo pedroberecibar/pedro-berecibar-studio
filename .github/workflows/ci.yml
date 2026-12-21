@@ -43,13 +43,19 @@ jobs:
         if: steps.node.outputs.present == 'true'
         run: npm run build
 
-      - name: Detector de diseño genérico (Impeccable)
-        if: steps.node.outputs.present == 'true'
-        run: npx -y impeccable detect src/ $(find .cloudflare/output -name '*.html' 2>/dev/null)
-
       - name: Instalar chromium de Playwright
         if: steps.node.outputs.present == 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Detector de diseño genérico (Impeccable)
+        if: steps.node.outputs.present == 'true'
+        # Se escanea la página servida: el HTML compilado no resuelve el
+        # calc(var(--spacing) * N) de Tailwind v4 y da falsos positivos de padding.
+        run: |
+          npx astro preview --port 4330 > /tmp/preview.log 2>&1 &
+          timeout 60 bash -c 'until curl -s -o /dev/null http://localhost:4330/; do sleep 2; done'
+          npx -y impeccable detect src/ http://localhost:4330/
+          npx astro preview stop
 
       - name: E2E y accesibilidad (axe a 360 y 1280 px)
         if: steps.node.outputs.present == 'true'
