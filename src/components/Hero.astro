@@ -2,8 +2,12 @@
 import { site } from "../data/site";
 import { oferta } from "../data/oferta";
 import { linkWhatsApp } from "../lib/whatsapp";
+import { mensajeConOrigen } from "../lib/origen";
 
-const whatsapp = linkWhatsApp(site.whatsapp, "Hola Pedro, quiero saber más del bot de consultas para mi comercio.");
+const whatsapp = linkWhatsApp(
+  site.whatsapp,
+  mensajeConOrigen("Hola Pedro, quiero saber más del bot de consultas para mi comercio.", Astro.url.pathname),
+);
 ---
 
 <section class="relative overflow-hidden bg-white" aria-labelledby="titulo-hero">
