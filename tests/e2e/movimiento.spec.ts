@@ -62,6 +62,20 @@ test.describe("con movimiento reducido", () => {
         document.querySelectorAll("[data-marcar]").forEach((el) => {
           if (getComputedStyle(el).backgroundSize.split(" ")[0] !== "100%") fuera.push("marcar: sin pintar");
         });
+        document.querySelectorAll("[data-mov=paso] [data-texto]").forEach((el) => {
+          const c = getComputedStyle(el).clipPath;
+          if (c !== "none" && !/^inset\(0(px)?( 0(px)?){0,3}\)$/.test(c)) fuera.push(`paso texto: clip-path ${c}`);
+        });
+        // El resaltador de las firmas y de la charla está pintado desde el primer cuadro.
+        document.querySelectorAll(".anima, .fila-nueva").forEach((el) => {
+          if (getComputedStyle(el).backgroundSize.split(" ")[0] !== "100%") fuera.push("resaltador sin pintar");
+        });
+        // Nada parte de un estado inicial: ni títulos borrosos ni escenas vacías.
+        const h1 = document.querySelector("main h1");
+        if (h1 && getComputedStyle(h1).filter !== "none") fuera.push("h1 borroso");
+        document.querySelectorAll(".msg, .paso, .rotulo, .chat, .reporte, .entra").forEach((el) => {
+          if (getComputedStyle(el).opacity === "0") fuera.push(`${el.className}: opacity 0`);
+        });
         document.querySelectorAll(".contando, .conteo-capa").forEach(() => fuera.push("conteo en curso"));
         return fuera;
       });
@@ -152,11 +166,14 @@ test.describe("con movimiento", () => {
     await page.waitForTimeout(150);
     await page.locator("#precio").scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);
+    // El encabezado se compacta y se expande con el scroll: es un estado, no una aparición, y se descarta.
     const enCurso = await page.evaluate(() =>
       document
         .getAnimations()
         .filter((a) => a.playState === "running")
-        .map((a) => (a.effect?.target as Element | null)?.tagName ?? "?"),
+        .map((a) => (a.effect as KeyframeEffect | null)?.target as Element | null)
+        .filter((el) => el && !el.closest("#encabezado"))
+        .map((el) => el?.tagName ?? "?"),
     );
     expect(enCurso).toEqual([]);
   });

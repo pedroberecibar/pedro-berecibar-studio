@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { oferta } from "../data/oferta";
-import { formatearEntero, numeroEnTexto, retrasoEscalonado, salidaExponencial, valorDeConteo } from "./movimiento";
+import { formatearEntero, numeroEnTexto, retrasoEscalonado, salidaCubica, salidaExponencial, valorDeConteo } from "./movimiento";
 
 describe("salidaExponencial", () => {
   it("va de 0 a 1 y no baja nunca", () => {
@@ -21,6 +21,16 @@ describe("salidaExponencial", () => {
   it("acota lo que se sale de rango", () => {
     expect(salidaExponencial(-3)).toBe(0);
     expect(salidaExponencial(7)).toBe(1);
+  });
+});
+
+describe("salidaCubica", () => {
+  it("va de 0 a 1 y es más pareja que la exponencial", () => {
+    expect(salidaCubica(0)).toBe(0);
+    expect(salidaCubica(1)).toBe(1);
+    expect(salidaCubica(0.25)).toBeLessThan(salidaExponencial(0.25));
+    expect(salidaCubica(-1)).toBe(0);
+    expect(salidaCubica(2)).toBe(1);
   });
 });
 

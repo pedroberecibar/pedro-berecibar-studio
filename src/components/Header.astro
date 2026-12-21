@@ -280,8 +280,8 @@ const actual = (seccion?: string) => {
     transform-box: fill-box;
     transform-origin: center;
     transition:
-      opacity var(--duration-media) var(--ease-salida),
-      transform var(--duration-media) var(--ease-salida);
+      opacity var(--duration-corta) var(--ease-suave),
+      transform var(--duration-media) var(--ease-suave);
   }
   .icono-cerrar {
     opacity: 0;
@@ -304,19 +304,19 @@ const actual = (seccion?: string) => {
     }
     #menu-principal[data-cerrado] {
       visibility: hidden;
-      transform: translateY(-0.5rem);
+      transform: translateY(-0.75rem);
       clip-path: inset(0 -3rem 100% -3rem);
     }
     #encabezado[data-listo] #menu-principal {
       transition:
-        transform var(--duration-media) var(--ease-salida),
-        clip-path var(--duration-media) var(--ease-salida);
+        transform 420ms var(--ease-suave),
+        clip-path 420ms var(--ease-suave);
     }
     #encabezado[data-listo] #menu-principal[data-cerrado] {
       transition:
-        transform var(--duration-corta) var(--ease-entrada),
-        clip-path var(--duration-corta) var(--ease-entrada),
-        visibility 0s linear var(--duration-corta);
+        transform 220ms var(--ease-cierre),
+        clip-path 220ms var(--ease-cierre),
+        visibility 0s linear 220ms;
     }
     #menu-principal li,
     #menu-principal > a {
@@ -324,11 +324,11 @@ const actual = (seccion?: string) => {
     }
     #encabezado[data-listo] #menu-principal li,
     #encabezado[data-listo] #menu-principal > a {
-      transition: transform var(--duration-media) var(--ease-salida) calc(60ms + var(--i, 0) * 45ms);
+      transition: transform 420ms var(--ease-suave) calc(120ms + var(--i, 0) * 60ms);
     }
     #menu-principal[data-cerrado] li,
     #menu-principal[data-cerrado] > a {
-      transform: translateY(0.5rem);
+      transform: translateY(1.25rem);
       transition-delay: 0ms;
     }
   }

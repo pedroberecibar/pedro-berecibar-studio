@@ -41,7 +41,13 @@ export function formatearEntero(valor: number): string {
     .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
-/** Valor del conteo a un progreso de 0 a 1: sube con salida exponencial y termina justo en `final`. */
+/** Salida cúbica: frena más de a poco que la exponencial, así el conteo no es un salto seguido de un arrastre. */
+export function salidaCubica(t: number): number {
+  const x = Math.min(1, Math.max(0, t));
+  return 1 - Math.pow(1 - x, 3);
+}
+
+/** Valor del conteo a un progreso de 0 a 1: sube con salida cúbica y termina justo en `final`. */
 export function valorDeConteo(final: number, progreso: number): number {
-  return Math.round(final * salidaExponencial(progreso));
+  return Math.round(final * salidaCubica(progreso));
 }

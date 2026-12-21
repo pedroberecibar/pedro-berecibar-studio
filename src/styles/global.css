@@ -81,13 +81,18 @@
 
 /* Movimiento: tokens del sistema. Están en un bloque static para que salgan siempre, también los que solo usa el CSS de los componentes. */
 @theme static {
-  /* Duraciones: corta = feedback inmediato, media = cambio de estado o capa, larga = aparición al entrar. */
+  /* Duraciones: corta = feedback inmediato, media = cambio de estado o capa, larga = aparición al entrar (550ms). */
   --duration-corta: 150ms;
   --duration-media: 350ms;
-  --duration-larga: 700ms;
+  --duration-larga: 550ms;
 
   /* Curvas: salida exponencial para todo lo que llega, entrada acelerada para lo que se va. */
   --ease-entrada: cubic-bezier(0.7, 0, 0.84, 0);
+  /* Para capas que se abren o cierran a la vista (menú): más suave que la salida exponencial, que termina en 100ms. */
+  --ease-suave: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-cierre: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Para lo que cambia de tamaño entre páginas (la firma): simétrica, así no llega a su tamaño en el primer tramo. */
+  --ease-morph: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Distancias de desplazamiento y desenfoque inicial de las apariciones. */
   --distancia-corta: 6px;
@@ -140,33 +145,34 @@
   from { outline-offset: 0; outline-color: transparent; }
 }
 
-/* Titulares de página: al cargar pasan de borrosos a nítidos. */
+/* Titulares de página: al cargar pasan de borrosos a nítidos. El desenfoque es corto porque la transición de página ya difumina. */
 @keyframes titulo-carga {
-  from { filter: blur(var(--desenfoque-titulo)); transform: translateY(var(--distancia-corta)); }
-}
-main h1 {
-  animation: titulo-carga var(--duration-larga) var(--ease-salida) backwards;
+  from { filter: blur(var(--desenfoque-suave)); }
 }
 
-/* Entrada escalonada del texto del hero: es un solo grupo y no se repite en el resto del sitio. */
+/* Entrada escalonada del texto del hero: es un solo grupo y no se repite en el resto del sitio. Sube y se aclara, sin desenfoque. */
 @keyframes entra {
-  from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-corta)); }
-}
-.entra {
-  animation: entra var(--duration-larga) var(--ease-salida) backwards;
-  animation-delay: calc(80ms + var(--e, 0) * 90ms);
+  from { opacity: 0; transform: translateY(var(--distancia-media)); }
 }
 
 /* Contador del reporte: el dígito nuevo sube desde abajo. */
 @keyframes sube {
-  from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(70%); }
-}
-.sube {
-  display: inline-block;
-  animation: sube var(--duration-media) var(--ease-salida) backwards;
+  from { opacity: 0; transform: translateY(70%); }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  main h1 {
+    animation: titulo-carga var(--duration-larga) var(--ease-salida) backwards;
+  }
+  .entra {
+    animation: entra var(--duration-larga) var(--ease-salida) backwards;
+    animation-delay: calc(80ms + var(--e, 0) * 90ms);
+  }
+  .sube {
+    display: inline-block;
+    animation: sube var(--duration-media) var(--ease-salida) backwards;
+  }
+
   /* Las escenas (la charla del hero, las firmas grandes, las firmas de las filas) esperan a estar a la vista. */
   .mov-listo :is([data-escena], [data-mov="fila"]):not(.visto) * {
     animation-play-state: paused;
@@ -216,14 +222,12 @@ main h1 {
   [data-mov="fila"] > a {
     transition:
       opacity var(--duration-larga) var(--ease-salida),
-      filter var(--duration-larga) var(--ease-salida),
       transform var(--duration-larga) var(--ease-salida),
       background-color var(--duration-media) var(--ease-salida);
-    transition-delay: var(--r, 0ms), var(--r, 0ms), var(--r, 0ms), 0ms;
+    transition-delay: var(--r, 0ms), var(--r, 0ms), 0ms;
   }
   .mov-listo [data-mov="fila"]:not(.visto) > a {
     opacity: 0;
-    filter: blur(var(--desenfoque-suave));
     transform: translateX(calc(var(--distancia-larga) * -1));
   }
 
@@ -235,13 +239,11 @@ main h1 {
   }
   [data-mov="paso"] [data-linea] {
     transform-origin: top;
-    transition: transform 520ms var(--ease-salida) 150ms;
+    transition: transform 400ms var(--ease-salida) 100ms;
   }
+  /* El texto se descubre de arriba hacia abajo, como si se corriera una tapa. */
   [data-mov="paso"] [data-texto] {
-    transition:
-      opacity var(--duration-larga) var(--ease-salida) 120ms,
-      filter var(--duration-larga) var(--ease-salida) 120ms,
-      transform var(--duration-larga) var(--ease-salida) 120ms;
+    transition: clip-path var(--duration-larga) var(--ease-salida) 100ms;
   }
   .mov-listo [data-mov="paso"]:not(.visto) [data-num] {
     transform: scale(0.6);
@@ -250,10 +252,11 @@ main h1 {
   .mov-listo [data-mov="paso"]:not(.visto) [data-linea] {
     transform: scaleY(0);
   }
+  [data-mov="paso"] [data-texto] {
+    clip-path: inset(0 0 0 0);
+  }
   .mov-listo [data-mov="paso"]:not(.visto) [data-texto] {
-    opacity: 0;
-    filter: blur(var(--desenfoque-suave));
-    transform: translateY(var(--distancia-corta));
+    clip-path: inset(0 0 100% 0);
   }
   @media (min-width: 64rem) {
     [data-mov="paso"] [data-linea] {
@@ -264,8 +267,8 @@ main h1 {
     }
     /* En escritorio los cuatro pasos están a la vista juntos y se encadenan. */
     [data-mov="paso"] [data-num] { transition-delay: var(--r, 0ms); }
-    [data-mov="paso"] [data-linea] { transition-delay: calc(var(--r, 0ms) + 150ms); }
-    [data-mov="paso"] [data-texto] { transition-delay: calc(var(--r, 0ms) + 120ms); }
+    [data-mov="paso"] [data-linea] { transition-delay: calc(var(--r, 0ms) + 100ms); }
+    [data-mov="paso"] [data-texto] { transition-delay: calc(var(--r, 0ms) + 100ms); }
   }
 
   /* Antes y después: el "después" llega desde la derecha cuando el "antes" ya se leyó. */
@@ -353,14 +356,17 @@ a:is(:hover, :focus-visible) [data-flecha] {
 .acordeon summary:hover {
   color: var(--color-pobit-700);
 }
+.acordeon summary svg {
+  transition: transform var(--duration-media) var(--ease-salida);
+}
 .acordeon details::details-content {
   block-size: 0;
   opacity: 0;
   overflow: clip;
   transition:
-    block-size var(--duration-corta) var(--ease-entrada),
-    opacity var(--duration-corta) var(--ease-entrada),
-    content-visibility var(--duration-corta) allow-discrete;
+    block-size 200ms var(--ease-cierre),
+    opacity 200ms var(--ease-cierre),
+    content-visibility 200ms allow-discrete;
 }
 .acordeon details[open]::details-content {
   block-size: auto;
@@ -412,11 +418,41 @@ a:is(:hover, :focus-visible) [data-flecha] {
   animation-duration: 320ms;
 }
 
+/* La firma de la fila se transforma en la de la subpágina: la caja crece con una curva simétrica y las dos imágenes
+   se funden con la misma duración y curva, así suman 1 de opacidad. El grupo recorta lo que se pase de su caja. */
+[data-firma] {
+  view-transition-class: firma;
+}
+::view-transition-group(*.firma) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-morph);
+  overflow: clip;
+}
+::view-transition-old(*.firma),
+::view-transition-new(*.firma) {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-morph);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Sin animaciones: no existe ni un primer cuadro con el estado inicial. Lo que partía de "vacío" se deja pintado. */
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .anima,
+  .fila-nueva {
+    background-size: 100% 100% !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  /* Sin animación solo se ve la página que entra: la que sale no queda pintada debajo. */
+  ::view-transition-old(*) {
+    display: none;
   }
 }

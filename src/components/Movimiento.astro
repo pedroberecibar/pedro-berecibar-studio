@@ -50,7 +50,7 @@
     el.append(capa);
     el.classList.add("contando");
 
-    const duracion = 900;
+    const duracion = 1000;
     const inicio = performance.now();
     const paso = (ahora: number) => {
       const progreso = Math.min(1, (ahora - inicio) / duracion);

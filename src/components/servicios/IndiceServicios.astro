@@ -43,7 +43,7 @@ const servicios = (await getCollection("servicios"))
                 </span>
                 <span class="mt-3 block max-w-[52ch] text-lg leading-relaxed text-tinta-suave">{s.data.resultado}</span>
               </span>
-              <span class="area-firma" transition:name={`firma-${s.id}`}>
+              <span class="area-firma" data-firma transition:name={`firma-${s.id}`}>
                 <Firma firma={s.data.firma} tamano="mini" />
               </span>
               <span class="area-ver inline-flex items-center gap-2 font-semibold text-pobit-700">

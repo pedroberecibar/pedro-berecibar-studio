@@ -41,7 +41,7 @@ const jsonLd = nodosDeServicio(Astro.site?.origin ?? "https://pobit.com.ar", ser
             >
           </div>
         </div>
-        <div class="lg:col-span-5" transition:name={`firma-${servicio.id}`}>
+        <div class="lg:col-span-5" data-firma transition:name={`firma-${servicio.id}`}>
           <Firma firma={s.firma} tamano="grande" />
         </div>
       </div>
