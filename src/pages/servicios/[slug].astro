@@ -198,7 +198,7 @@ const resumen = ligar(s.resumen);
     </section>
 
     <IndiceServicios titulo="Otros servicios" excluir={[servicio.id]} fondo="mostrador" />
-    <Contacto />
+    <Contacto servicio={servicio.id === "consultas-por-whatsapp" ? undefined : s.titulo} />
   </main>
   <Footer />
 </Base>
