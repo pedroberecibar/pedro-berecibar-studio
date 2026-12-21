@@ -5,6 +5,7 @@ import Hero from "../components/Hero.astro";
 import ComoFunciona from "../components/ComoFunciona.astro";
 import Reporte from "../components/Reporte.astro";
 import Precio from "../components/Precio.astro";
+import IndiceServicios from "../components/servicios/IndiceServicios.astro";
 import Preguntas from "../components/Preguntas.astro";
 import SobreMi from "../components/SobreMi.astro";
 import Contacto from "../components/Contacto.astro";
@@ -22,6 +23,7 @@ import { site } from "../data/site";
     <ComoFunciona />
     <Reporte />
     <Precio />
+    <IndiceServicios titulo="¿Tu problema es otro?" excluir={["consultas-por-whatsapp"]} todos />
     <Preguntas />
     <SobreMi />
     <Contacto />

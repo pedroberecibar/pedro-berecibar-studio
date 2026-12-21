@@ -1,0 +1,32 @@
+---
+// El resaltador: marca lo que el sistema hizo solo. Nada más lleva este color.
+interface Props {
+  /** Si es verdadero, el marcador se pasa de izquierda a derecha una vez al entrar. */
+  anima?: boolean;
+  /** Retraso de la animación, en segundos. */
+  retraso?: number;
+}
+
+const { anima = false, retraso = 0 } = Astro.props;
+---
+
+<mark class:list={["marca", { anima }]} style={`--r:${retraso}s`}><slot /></mark>
+
+<style>
+  .marca {
+    background: linear-gradient(var(--color-resaltador), var(--color-resaltador)) no-repeat 0 0 / 100% 100%;
+    color: var(--color-tinta);
+    border-radius: 0.375rem;
+    padding-inline: 0.375rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .anima {
+    background-size: 0% 100%;
+    animation: marcar 0.7s var(--ease-salida) both;
+    animation-delay: var(--r);
+  }
+  @keyframes marcar {
+    to { background-size: 100% 100%; }
+  }
+</style>

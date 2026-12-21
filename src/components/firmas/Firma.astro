@@ -1,0 +1,16 @@
+---
+import Celular from "./Celular.astro";
+import Planilla from "./Planilla.astro";
+import Pantalla from "./Pantalla.astro";
+
+interface Props {
+  firma: "celular" | "planilla" | "pantalla";
+  tamano: "grande" | "mini";
+}
+
+const { firma, tamano } = Astro.props;
+---
+
+{firma === "celular" && <Celular tamano={tamano} />}
+{firma === "planilla" && <Planilla tamano={tamano} />}
+{firma === "pantalla" && <Pantalla tamano={tamano} />}

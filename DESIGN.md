@@ -157,7 +157,7 @@ Paleta fría y terrosa: verdes de la misma familia, tinta casi negra con tinte v
 - **Verdes claros** (#eef6f2, #d6ebe1, #a9d3c0): callout de garantía, avatar, barras de "pasadas a una persona", conectores entre pasos y texto sobre la banda verde.
 
 ### Tertiary
-- **Resaltador** (#ffd84d): el marcador amarillo. Solo marca lo que el bot resolvió o lo que su reporte destaca (la fila "Cemento 50 kg"), más `::selection`.
+- **Resaltador** (#ffd84d): el marcador amarillo. Marca lo que el sistema hizo solo: lo que el bot resolvió, lo que su reporte destaca (la fila "Cemento 50 kg"), los precios que la planilla actualizó sola y el paso que el sistema cumplió sin intervención. Además, `::selection`.
 
 ### Neutral
 - **Tinta** (#10201b): texto principal, bisel del celular.
@@ -167,7 +167,7 @@ Paleta fría y terrosa: verdes de la misma familia, tinta casi negra con tinte v
 - **Alerta** (#b42318): reservado para errores de formulario; hoy no aparece en la home.
 
 ### Named Rules
-**The Resaltador Rule.** El amarillo marca el resultado del bot y nada más: nunca en botones, títulos, fondos de sección ni decoración. Si un elemento amarillo no es algo que el bot respondió o midió, está mal.
+**The Resaltador Rule.** El amarillo marca lo que el sistema hizo solo y nada más: nunca en botones, títulos, fondos de sección ni decoración. Si un elemento amarillo no es algo que el sistema respondió, actualizó o descontó sin que nadie lo hiciera a mano, está mal. En las firmas lo pinta el componente `Marca`; no se escribe a mano.
 
 **The One Green Field Rule.** El verde Pobit cubre superficies grandes una sola vez por página: la banda de cierre. En el resto vive en botones, burbujas y datos.
 
@@ -241,6 +241,9 @@ Fondo verde claro (#eef6f2), radio chico, 20px, texto verde noche. Hoy lo usa la
 ### Navigation
 Links 500 a 0.95rem en tinta suave, hover a tinta, separados 32px. Ancla a secciones de la misma página.
 
+### Fila de servicio
+Lista con divisores de 1px y sin tarjetas (`IndiceServicios`). Cada fila es un solo link y muestra el problema entre comillas en display 700 (1.5rem, 1.75rem desde md), el resultado en tinta suave, la firma mini y "Ver el servicio" en verde Pobit 600 con flecha que se corre 4px en hover. 7/5 desde md; en celular se apila (texto, firma, link) con 2rem de relleno vertical, así que el objetivo táctil ocupa todo el ancho. Hover: fondo de tinta al 3%. Se excluyen ids con `excluir` (el bot en la home, el servicio actual en su subpágina). Con `titulo` abre con un h2 y sube un borde superior; sin `titulo` se rotula "Servicios" y sigue a un hero.
+
 ### Lists
 Listas con divisores de 1px en línea. "Incluye" con tilde verde hoja; "No incluye" con guión en tinta suave al 70%. Preguntas en `<details>` con un "+" que gira 45° (300ms).
 
@@ -250,13 +253,22 @@ Bisel tinta con barra de estado (hora, isla, señal, batería), cabecera de cont
 ### Signature: el reporte
 Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y números tabulares. En la versión grande, barras apiladas de 7 días (verde Pobit = resueltas solas, verde claro = pasadas a una persona) sobre fondo mostrador.
 
+### Signature: la planilla
+Tarjeta con título display 700 ("Lista de precios, 07:00") y chip "Ejemplo". Dos columnas: "Lista del proveedor" a la izquierda y "Tu lista" a la derecha, con filas de 5rem alineadas, divisores de 1px y precios tabulares. Las celdas que cambiaron se pintan con el resaltador y llevan debajo el rótulo "actualizado solo, 07:00" en label. En la versión grande el marcador se pasa de izquierda a derecha celda por celda y el rótulo aparece después; con `prefers-reduced-motion` queda todo en su estado final.
+
+### Signature: la pantalla
+Ventana de aplicación sin marca, con barra mostrador, título "Pedidos" y chip "Ejemplo". Arriba, la lista de pedidos con número tabular y estado en texto (el pedido abierto va sobre fondo verde claro); abajo, la ficha abierta con cliente, artículos y un historial con hora. El paso que el sistema cumplió solo ("Stock descontado solo") es lo único amarillo. El historial entra en secuencia una vez; la versión mini es estática.
+
+### Firmas: tamaños
+Las tres firmas (celular, planilla, pantalla) comparten la prop `tamano`. **Grande** (máx. 25–26rem) va en el hero de cada subpágina y tiene un único momento animado. **Mini** (máx. 17rem) va en la fila de servicio: es estática, lleva `aria-hidden` y su texto equivalente es el de la fila. Las dos llevan el chip "Ejemplo" y están dibujadas con HTML, SVG y tokens, sin imágenes.
+
 ### Steps
 Número en círculo verde Pobit de 2.75rem, conector de 1px en verde claro, título, texto y una línea de lo que el dueño recibe en verde hondo 600.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar el amarillo resaltador (#ffd84d) solo sobre lo que el bot resolvió o lo que su reporte destaca.
+- **Do** usar el amarillo resaltador (#ffd84d) solo sobre lo que el sistema hizo solo.
 - **Do** rotular "Ejemplo" todo dato, comercio o precio de demostración.
 - **Do** alternar secciones blancas y mostrador (#f3f5f1) separadas por una línea de 1px (#dde3dc).
 - **Do** usar píldoras (999px) para toda acción y radio de 20px para tarjetas.

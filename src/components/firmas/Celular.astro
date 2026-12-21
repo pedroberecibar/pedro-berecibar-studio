@@ -1,0 +1,120 @@
+---
+import ChipEjemplo from "./ChipEjemplo.astro";
+import Marca from "./Marca.astro";
+
+interface Props {
+  tamano: "grande" | "mini";
+}
+
+const { tamano } = Astro.props;
+const grande = tamano === "grande";
+---
+
+{
+  grande ? (
+    <figure class="celular mx-auto w-full max-w-[25rem] rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante" aria-label="Ejemplo de una consulta respondida por el bot">
+      <div class="overflow-hidden rounded-[1.95rem] bg-white">
+        <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
+          <span class="tabular">10:43</span>
+          <span class="h-5 w-20 rounded-full bg-tinta"></span>
+          <span class="flex items-center gap-1.5">
+            <svg viewBox="0 0 16 12" class="h-2.5 w-3.5" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8" /><rect x="4.3" y="5.5" width="3" height="6.5" rx="0.8" /><rect x="8.6" y="3" width="3" height="9" rx="0.8" /><rect x="12.9" y="0" width="3" height="12" rx="0.8" /></svg>
+            <svg viewBox="0 0 24 12" class="h-2.5 w-5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="0.7" y="0.7" width="19.6" height="10.6" rx="3" /><rect x="2.6" y="2.6" width="13" height="6.8" rx="1.4" fill="currentColor" stroke="none" /><path d="M22.4 4.2v3.6" stroke-linecap="round" /></svg>
+          </span>
+        </div>
+        <div class="flex items-center gap-3 border-b border-linea px-4 py-3">
+          <span class="grid size-9 place-items-center rounded-full bg-pobit-100 font-display text-sm font-extrabold text-pobit-800" aria-hidden="true">CS</span>
+          <div class="flex-1 leading-tight">
+            <p class="text-[0.95rem] font-semibold">Corralón San Martín</p>
+            <p class="text-xs text-tinta-suave">Comercio y precios de ejemplo</p>
+          </div>
+          <ChipEjemplo />
+        </div>
+        <ol class="flex min-h-[19rem] flex-col gap-2.5 px-4 pb-10 pt-4 text-[0.95rem] leading-snug">
+          <li class="msg msg-cliente" style="--d:.3s">
+            Hola! ¿Tenés cemento de 50 kg? ¿A cuánto está?
+            <span class="hora">10:42</span>
+          </li>
+          <li class="msg msg-bot" style="--d:1.3s">
+            Sí, hay 38 bolsas a $ 9.850 cada una (precio de ejemplo). ¿Te reservo?
+            <span class="hora">10:42 · <Marca anima retraso={2}>respondió solo</Marca></span>
+          </li>
+          <li class="msg msg-cliente" style="--d:2.8s">
+            Dale, 6. ¿Llegan a Villa Allende?
+            <span class="hora">10:43</span>
+          </li>
+          <li class="msg msg-bot" style="--d:3.8s">
+            Eso lo confirma Carlos del mostrador. Ya le pasé tu consulta.
+            <span class="hora">10:43 · pasada a Carlos</span>
+          </li>
+        </ol>
+      </div>
+    </figure>
+  ) : (
+    <div class="mini mx-auto w-full max-w-[17rem] overflow-hidden rounded-t-[1.5rem] bg-tinta px-1.5 pt-1.5" aria-hidden="true">
+      <div class="h-[9.25rem] overflow-hidden rounded-t-[1.15rem] bg-white">
+        <div class="flex items-center gap-2 border-b border-linea px-3 py-2">
+          <span class="grid size-6 place-items-center rounded-full bg-pobit-100 font-display text-[0.65rem] font-extrabold text-pobit-800">CS</span>
+          <p class="flex-1 truncate text-xs font-semibold">Corralón San Martín</p>
+          <ChipEjemplo />
+        </div>
+        <div class="flex flex-col gap-1.5 px-3 pt-2.5 text-[0.8rem] leading-snug">
+          <p class="burbuja burbuja-cliente">¿Tenés cemento de 50 kg?</p>
+          <p class="burbuja burbuja-bot">
+            Sí, 38 bolsas a $ 9.850.
+            <span class="block text-xs text-pobit-100"><Marca>respondió solo</Marca></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .msg {
+    position: relative;
+    max-width: 85%;
+    border-radius: 1.1rem;
+    padding: 0.6rem 0.85rem 0.45rem;
+    animation: entrar 0.5s var(--ease-salida) both;
+    animation-delay: var(--d);
+  }
+  .msg-cliente {
+    align-self: flex-start;
+    background: var(--color-mostrador);
+    border-bottom-left-radius: 0.35rem;
+  }
+  .msg-bot {
+    align-self: flex-end;
+    background: var(--color-pobit-700);
+    color: #fff;
+    border-bottom-right-radius: 0.35rem;
+  }
+  .hora {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+  }
+  .msg-cliente .hora { color: var(--color-tinta-suave); }
+  .msg-bot .hora { color: var(--color-pobit-100); }
+  .burbuja {
+    max-width: 88%;
+    border-radius: 0.9rem;
+    padding: 0.4rem 0.65rem;
+  }
+  .burbuja-cliente {
+    align-self: flex-start;
+    background: var(--color-mostrador);
+    border-bottom-left-radius: 0.3rem;
+  }
+  .burbuja-bot {
+    align-self: flex-end;
+    background: var(--color-pobit-700);
+    color: #fff;
+    border-bottom-right-radius: 0.3rem;
+  }
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(3px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+</style>
