@@ -1,6 +1,7 @@
 ---
 import { site } from "../data/site";
 import { linkWhatsApp } from "../lib/whatsapp";
+import { mensajeConOrigen } from "../lib/origen";
 
 interface Props {
   /** Servicio desde el que se pide el diagnóstico: cambia la bajada y precarga el mensaje de WhatsApp. */
@@ -11,7 +12,8 @@ const { servicio } = Astro.props;
 const mensaje = servicio
   ? `Hola Pedro, quiero agendar el diagnóstico de 20 minutos por ${servicio.toLowerCase()}.`
   : "Hola Pedro, quiero agendar el diagnóstico de 20 minutos.";
-const whatsapp = linkWhatsApp(site.whatsapp, mensaje);
+// El mensaje lleva la página de origen, para que Pedro sepa desde dónde llega cada consulta.
+const whatsapp = linkWhatsApp(site.whatsapp, mensajeConOrigen(mensaje, Astro.url.pathname));
 const bajada = servicio
   ? "Me contás cómo lo hacés hoy y te digo si lo puedo resolver y cómo. Si no es para vos, también te lo digo."
   : "Me contás cómo atendés hoy y te digo si el bot te sirve. Si no es para vos, también te lo digo.";

@@ -7,6 +7,7 @@ import IndiceServicios from "../../components/servicios/IndiceServicios.astro";
 import Contacto from "../../components/Contacto.astro";
 import Footer from "../../components/Footer.astro";
 import { oferta } from "../../data/oferta";
+import { nodosDeServicio } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const servicios = await getCollection("servicios");
@@ -19,9 +20,10 @@ const publicado = s.precio === "publicado";
 // Une las dos últimas palabras para que un texto no termine en una palabra sola.
 const ligar = (texto: string) => texto.replace(/ (\S+)$/, "\u00a0$1");
 const resumen = ligar(s.resumen);
+const jsonLd = nodosDeServicio(Astro.site?.origin ?? "https://pobit.com.ar", servicio.id, s, oferta.piloto.desde);
 ---
 
-<Base titulo={s.tituloSeo} descripcion={s.descripcion}>
+<Base titulo={s.tituloSeo} descripcion={s.descripcion} jsonLd={jsonLd}>
   <Header />
   <main id="contenido">
     <section class="bg-white" aria-labelledby="titulo-servicio">

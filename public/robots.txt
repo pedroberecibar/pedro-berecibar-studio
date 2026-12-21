@@ -1,0 +1,14 @@
+# Se permite todo el sitio, incluidos los buscadores de asistentes de IA.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://pobit.com.ar/sitemap-index.xml

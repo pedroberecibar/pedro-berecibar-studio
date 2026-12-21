@@ -3,14 +3,20 @@ import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import { site } from "../data/site";
 import Movimiento from "../components/Movimiento.astro";
+import { grafo, nodosDelSitio, serializarJsonLd, urlDe, type NodoJsonLd } from "../lib/schema";
 
 interface Props {
   titulo: string;
   descripcion: string;
+  /** Nodos de JSON-LD propios de la página. Los del sitio (WebSite, negocio y persona) se agregan siempre. */
+  jsonLd?: NodoJsonLd[];
 }
 
-const { titulo, descripcion } = Astro.props;
-const canonica = new URL(Astro.url.pathname, Astro.site);
+const { titulo, descripcion, jsonLd = [] } = Astro.props;
+const base = Astro.site?.origin ?? "https://pobit.com.ar";
+// Con barra final, igual que las urls del sitemap.
+const canonica = urlDe(base, Astro.url.pathname);
+const datosEstructurados = serializarJsonLd(grafo([...nodosDelSitio(base, site), ...jsonLd]));
 ---
 
 <!doctype html>
@@ -26,9 +32,13 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <link rel="preload" href="/fonts/encode-sans-expanded-800-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:site_name" content={site.nombre} />
+    <meta name="twitter:card" content="summary" />
     <title>{titulo}</title>
+    <script type="application/ld+json" set:html={datosEstructurados} />
     <ClientRouter />
     <!--
       Estado inicial de las apariciones: solo con JS y sin movimiento reducido. Astro reemplaza los atributos de <html> en cada
