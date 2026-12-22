@@ -75,11 +75,10 @@ const pedidos = [
 
 <style>
   .paso {
-    animation: entrar 0.5s var(--ease-salida) both;
+    animation: entrar var(--duration-larga) var(--ease-salida) both;
     animation-delay: var(--d);
   }
   @keyframes entrar {
-    from { opacity: 0; transform: translateY(6px); filter: blur(2px); }
-    to { opacity: 1; transform: none; filter: none; }
+    from { opacity: 0; transform: translateY(var(--distancia-corta)); }
   }
 </style>
