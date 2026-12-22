@@ -3,175 +3,217 @@ import { site } from "../data/site";
 import { oferta } from "../data/oferta";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { mensajeConOrigen } from "../lib/origen";
+import ChipEjemplo from "./firmas/ChipEjemplo.astro";
+import Marca from "./firmas/Marca.astro";
 
 const whatsapp = linkWhatsApp(
   site.whatsapp,
-  mensajeConOrigen("Hola Pedro, quiero saber más del bot de consultas para mi comercio.", Astro.url.pathname),
+  mensajeConOrigen("Hola Pedro, quiero consultar por el bot de WhatsApp para mi comercio.", Astro.url.pathname),
 );
+
+const charla = [
+  { de: "cliente", texto: "Hola, ¿tenés cemento de 50\u00a0kg? ¿A\u00a0cuánto está?", hora: "10:42" },
+  {
+    de: "bot",
+    texto: "Sí, hay stock. La bolsa está a $\u00a09.850 (precio de ejemplo). ¿Cuántas necesitás?",
+    hora: "10:42 · respondió el bot",
+  },
+  { de: "cliente", texto: "Necesito 6. ¿Llegan a Villa Allende?", hora: "10:43" },
+  {
+    de: "bot",
+    texto: "Anoto las 6 bolsas para Villa Allende. Carlos te confirma el envío y el total.",
+    hora: "10:43 · pedido anotado y pasado a Carlos",
+  },
+];
+
+// Tiempos de la charla, en milisegundos desde que la escena se ve. "Escribiendo…" dura según el largo de la respuesta.
+// La charla completa tiene que terminar antes de los 5 s (WCAG 2.2.2): lo mide movimiento.spec.ts.
+const ESPERA_CLIENTE = 1000;
+const ESPERA_BOT = 400;
+let reloj = 200;
+const mensajes = charla.map((m, i) => {
+  const escribe = m.de === "bot" ? 500 + m.texto.length * 9 : 0;
+  if (m.de === "bot") reloj += ESPERA_BOT;
+  else if (i > 0) reloj += ESPERA_CLIENTE;
+  const empieza = reloj;
+  reloj += escribe;
+  return { ...m, escribe, empieza, llega: reloj };
+});
+// La primera respuesta y el contador comparten el instante: la causa y el efecto se ven juntos.
+const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
 ---
 
 <section class="relative overflow-hidden bg-white" aria-labelledby="titulo-hero">
-  <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-16 pt-6 md:gap-12 md:px-8 md:pb-24 md:pt-16 lg:grid-cols-12 lg:gap-10">
+  <div class="mx-auto grid max-w-6xl items-center px-5 pb-12 pt-7 md:px-8 md:pt-12 lg:grid-cols-12 lg:gap-10 lg:pb-26 lg:pt-18">
     <div class="lg:col-span-7">
-      <h1
-        id="titulo-hero"
-        class="max-w-[16ch] text-[2.35rem] font-extrabold leading-[1.04] sm:text-5xl lg:text-[3.6rem]"
-      >
-        Tu WhatsApp responde precio y stock solo.
-      </h1>
-      <p class="entra mt-4 max-w-[54ch] text-lg md:mt-6 leading-relaxed text-tinta-suave md:text-xl" style="--e:1">
-        Lo conecto con tu lista de precios y tu stock. Lo que no sabe responder te lo pasa a vos, y cada lunes ves
-        cuántas consultas atendió.
+      <h1 id="titulo-hero" class="display titulo">Tu WhatsApp responde precio y stock automáticamente</h1>
+      <p class="bajada mt-4 max-w-[48ch] text-tinta-suave md:mt-6">
+        El bot de Pobit lee tu lista de precios y tu stock. Lo que no puede resolver pasa a una persona, con aviso, y cada
+        lunes recibís un reporte.
       </p>
-      <div class="entra mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style="--e:2">
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-8">
         <a
           id="cta-hero"
           href="#contacto"
-          class="boton inline-flex min-h-13 items-center justify-center rounded-boton bg-pobit-700 px-7 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta hover:bg-pobit-800"
-          >Agendá un diagnóstico gratis</a
+          class="boton inline-flex min-h-13 items-center justify-center whitespace-nowrap rounded-boton bg-pobit-700 px-7 lg:max-xl:px-5 text-[1.05rem] font-semibold text-white no-underline shadow-tarjeta hover:bg-pobit-800"
+          >Agendá una reunión sin costo</a
         >
         {
           whatsapp && (
             <a
               href={whatsapp}
-              class="boton inline-flex min-h-13 items-center justify-center gap-2 rounded-boton border border-tinta/15 bg-white px-7 text-[1.05rem] font-semibold text-tinta no-underline hover:border-tinta/40"
+              class="boton inline-flex min-h-13 items-center justify-center gap-2 whitespace-nowrap rounded-boton border border-tinta/15 bg-white px-7 lg:max-xl:px-5 text-[1.05rem] font-semibold text-tinta no-underline hover:border-tinta/40"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z" /><path d="M9.5 9.5c.4 1.8 1.8 3.4 3.8 4.2" /></svg>
-              Escribime por WhatsApp
+              Consultá por WhatsApp
             </a>
           )
         }
       </div>
-      <p class="entra mt-4 flex items-start gap-2 md:mt-6 text-[0.95rem] text-tinta-suave" style="--e:3">
-        <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg>
-        <span>
-          Piloto de {oferta.piloto.plazo} desde <strong class="font-semibold text-tinta">{oferta.piloto.desde}</strong>. Si no
-          cumple lo que acordamos, lo ajusto sin cobrarte.
-        </span>
+      <p class="mt-4 text-[0.9375rem] md:mt-6">
+        <a href="#precio" class="group inline-flex items-start gap-2 py-1 text-tinta-suave no-underline">
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg>
+          <span class="underline decoration-pobit-500/60 decoration-1 underline-offset-4 transition-colors group-hover:decoration-pobit-500">
+            Piloto de {oferta.piloto.plazo} desde <strong class="font-semibold text-tinta">{oferta.piloto.desde}</strong>, con
+            garantía por escrito<svg aria-hidden="true" viewBox="0 0 20 20" data-flecha class="ml-1.5 inline-block size-4 align-[-0.15em] text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path></svg>
+          </span>
+        </a>
       </p>
-      <p class="entra mt-3 text-[0.95rem] leading-relaxed" style="--e:4">
+      <p class="mt-1 text-[0.9375rem]">
         <a
           href="/servicios"
-          class="py-3 text-tinta-suave underline decoration-tinta/30 decoration-1 underline-offset-4 transition-colors hover:text-tinta hover:decoration-pobit-500"
+          class="inline-block py-1 text-tinta-suave underline decoration-tinta/30 decoration-1 underline-offset-4 transition-colors hover:text-tinta hover:decoration-pobit-500"
           >Otros servicios: automatización de planillas y sistemas de gestión a medida<svg aria-hidden="true" viewBox="0 0 20 20" data-flecha class="ml-1.5 inline-block size-4 align-[-0.15em] text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"></path></svg></a
         >
       </p>
     </div>
 
-    <div class="relative mx-auto w-full max-w-[25rem] lg:col-span-5 lg:mr-0" data-escena>
-      <figure class="chat relative rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante" aria-label="Ejemplo de una consulta respondida por el bot">
-        <div class="overflow-hidden rounded-[1.95rem] bg-white">
-          <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
-            <span class="tabular">10:43</span>
-            <span class="h-5 w-20 rounded-full bg-tinta"></span>
-            <span class="flex items-center gap-1.5">
-              <svg viewBox="0 0 16 12" class="h-2.5 w-3.5" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8" /><rect x="4.3" y="5.5" width="3" height="6.5" rx="0.8" /><rect x="8.6" y="3" width="3" height="9" rx="0.8" /><rect x="12.9" y="0" width="3" height="12" rx="0.8" /></svg>
-              <svg viewBox="0 0 24 12" class="h-2.5 w-5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="0.7" y="0.7" width="19.6" height="10.6" rx="3" /><rect x="2.6" y="2.6" width="13" height="6.8" rx="1.4" fill="currentColor" stroke="none" /><path d="M22.4 4.2v3.6" stroke-linecap="round" /></svg>
-            </span>
-          </div>
-          <div class="flex items-center gap-3 border-b border-linea px-4 py-3">
-            <span class="grid size-9 place-items-center rounded-full bg-pobit-100 font-display text-sm font-extrabold text-pobit-800" aria-hidden="true">CS</span>
-            <div class="flex-1 leading-tight">
-              <p class="text-[0.95rem] font-semibold">Corralón San Martín</p>
-              <p class="text-xs text-tinta-suave">Comercio y precios de ejemplo</p>
+    <div class="relative -mx-5 mt-7 pt-7 md:-mx-8 lg:col-span-5 lg:mx-0 lg:mt-0 lg:pt-0" data-escena data-umbral="0.4">
+      <div class="placa" aria-hidden="true"></div>
+      {/* En celular se ve la parte de arriba del teléfono: la placa lo corta y la ficha tapa el borde. */}
+      <div class="relative h-98 overflow-hidden lg:h-auto lg:overflow-visible">
+        <figure class="mx-auto w-[calc(100%-2rem)] max-w-[21rem] rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante sm:max-w-[25rem] lg:w-full" aria-label="Ejemplo de una consulta respondida por el bot">
+          <div class="overflow-hidden rounded-[1.95rem] bg-white">
+            <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
+              <span class="tabular">10:43</span>
+              <span class="h-5 w-20 rounded-full bg-tinta"></span>
+              <span class="flex items-center gap-1.5">
+                <svg viewBox="0 0 16 12" class="h-2.5 w-3.5" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8" /><rect x="4.3" y="5.5" width="3" height="6.5" rx="0.8" /><rect x="8.6" y="3" width="3" height="9" rx="0.8" /><rect x="12.9" y="0" width="3" height="12" rx="0.8" /></svg>
+                <svg viewBox="0 0 24 12" class="h-2.5 w-5" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="0.7" y="0.7" width="19.6" height="10.6" rx="3" /><rect x="2.6" y="2.6" width="13" height="6.8" rx="1.4" fill="currentColor" stroke="none" /><path d="M22.4 4.2v3.6" stroke-linecap="round" /></svg>
+              </span>
             </div>
-            <span class="rounded-full border border-linea bg-mostrador px-2.5 py-1 text-xs font-semibold text-tinta-suave">Ejemplo</span>
+            <div class="flex items-center gap-2.5 border-b border-linea px-3.5 py-3 sm:gap-3 sm:px-4">
+              <span class="grid size-9 place-items-center rounded-full bg-pobit-100 font-display text-sm font-extrabold text-pobit-800" aria-hidden="true">CS</span>
+              <div class="flex-1 leading-tight">
+                <p class="text-[0.95rem] font-semibold">Corralón San Martín</p>
+                <p class="text-xs text-tinta-suave">Comercio y precios de ejemplo</p>
+              </div>
+              <ChipEjemplo />
+            </div>
+            <ol class="chat-lista flex flex-col gap-2.5 px-4 pb-16 pt-4 text-[0.9375rem] leading-snug">
+              {
+                mensajes.map((m) => (
+                  <>
+                    {m.escribe > 0 && (
+                      <li class="escribiendo" aria-hidden="true" style={`--d:${m.empieza}ms;--t:${m.escribe}ms;--n:${Math.floor(m.escribe / 500)}`}>
+                        <span class="burbuja-escribe"><span></span><span></span><span></span></span>
+                      </li>
+                    )}
+                    <li class={`msg msg-${m.de}`} style={`--d:${m.llega}ms`}>
+                      {m.texto}
+                      <span class="hora">{m.hora}</span>
+                    </li>
+                  </>
+                ))
+              }
+            </ol>
           </div>
-          <ol class="flex min-h-[21rem] flex-col gap-2.5 px-4 pb-16 pt-4 text-[0.95rem] leading-snug">
-            <li class="msg msg-cliente" style="--d:.3s">
-              Hola! ¿Tenés cemento de 50 kg? ¿A cuánto está?
-              <span class="hora">10:42</span>
-            </li>
-            <li class="escribiendo" aria-hidden="true" style="--d:1s"><span class="burbuja-escribe"><span></span><span></span><span></span></span></li>
-            <li class="msg msg-bot" style="--d:2s">
-              Sí, hay 38 bolsas a $ 9.850 cada una (precio de ejemplo). ¿Te reservo?
-              <span class="hora">10:42 · respondió solo</span>
-            </li>
-            <li class="msg msg-cliente" style="--d:3.2s">
-              Dale, 6. ¿Llegan a Villa Allende?
-              <span class="hora">10:43</span>
-            </li>
-            <li class="msg msg-bot" style="--d:4.2s">
-              Eso lo confirma Carlos del mostrador. Ya le pasé tu consulta.
-              <span class="hora">10:43 · pasada a Carlos</span>
-            </li>
-          </ol>
-        </div>
-      </figure>
+        </figure>
+      </div>
 
       <aside
-        class="reporte relative -mt-10 ml-6 rounded-[1.25rem] border border-linea bg-white p-5 shadow-flotante sm:-mr-6 lg:-ml-14 lg:mr-10"
+        class="ficha relative mx-5 -mt-8 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 rounded-tarjeta border border-linea bg-white px-4.5 py-3.5 text-[0.9375rem] shadow-flotante sm:mx-auto sm:w-max sm:max-lg:grid-cols-[auto_auto_auto] lg:-mt-9 xl:grid-cols-[auto_auto_auto]"
         aria-label="Ejemplo de reporte semanal"
       >
-        <div class="flex items-baseline justify-between gap-4">
-          <p class="font-display text-[0.95rem] font-bold">Reporte de la semana</p>
-          <p class="text-xs font-medium text-tinta-suave">Ejemplo</p>
-        </div>
-        <dl class="mt-3 divide-y divide-linea text-[0.95rem]">
-          <div class="flex items-baseline justify-between gap-4 py-2">
-            <dt class="text-tinta-suave">Respondidas solas</dt>
-            <dd class="tabular font-semibold"><span class="contador" data-final="143" data-despues="2200">142</span></dd>
-          </div>
-          <div class="flex items-baseline justify-between gap-4 py-2">
-            <dt class="text-tinta-suave">Pasadas a una persona</dt>
-            <dd class="tabular font-semibold">12</dd>
-          </div>
-          <div class="flex items-baseline justify-between gap-4 py-2">
-            <dt class="text-tinta-suave">Lo más consultado</dt>
-            <dd class="fila-nueva rounded-md px-1.5 font-semibold">Cemento 50 kg</dd>
-          </div>
-        </dl>
+        <p class="text-tinta-suave">Esta semana</p>
+        <p class="col-span-2 row-start-2 flex items-center gap-2.5 font-semibold sm:max-lg:col-span-1 sm:max-lg:row-start-auto xl:col-span-1 xl:row-start-auto">
+          <span class="contador" style={`--d:${respuesta}ms`}>14<span class="digito">3</span></span>
+          <Marca anima retraso={(respuesta + 300) / 1000}>respondidas por el bot</Marca>
+        </p>
+        <ChipEjemplo />
       </aside>
     </div>
   </div>
 </section>
 
 <style>
-  /* El celular sube y se asienta; el reporte llega después, ya con la charla en marcha. */
-  .chat {
-    animation: subir-celular var(--duration-escena) var(--ease-salida) backwards;
+  /* "automáticamente" mide 9,4 veces el cuerpo de letra: en un celular angosto el título baja un punto para que entre entera. */
+  @media (max-width: 27rem) {
+    .titulo {
+      font-size: 9.2vw;
+    }
   }
-  .reporte {
-    animation: llegar-reporte var(--duration-escena) var(--ease-salida) 500ms backwards;
+
+  /* La placa: el plano de color del que sale el celular. En escritorio se va por el borde derecho de la pantalla. */
+  .placa {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26.25rem;
+    background: var(--color-brote);
+    border-radius: 2rem 2rem 0 0;
   }
-  @keyframes subir-celular {
-    from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-larga)); }
+  @media (min-width: 64rem) {
+    .placa {
+      inset: 3.75rem auto -2.5rem 30%;
+      width: 100vw;
+      height: auto;
+      border-radius: 2rem 0 0 2rem;
+    }
   }
-  @keyframes llegar-reporte {
-    from { opacity: 0; transform: translate(var(--distancia-media), var(--distancia-larga)); }
-  }
+
+  /* El momento de autor: solo se mueve la charla. El texto, el celular y la ficha están quietos desde la carga.
+     Cada burbuja nace desde la esquina de quien habla. */
   .msg {
-    position: relative;
     max-width: 85%;
     border-radius: 1.1rem;
     padding: 0.6rem 0.85rem 0.45rem;
-    animation: entrar var(--duration-charla) var(--ease-charla) both;
+    animation: nacer var(--duration-charla) var(--ease-charla) backwards;
     animation-delay: var(--d);
   }
   .msg-cliente {
     align-self: flex-start;
     background: var(--color-mostrador);
     border-bottom-left-radius: 0.35rem;
+    transform-origin: 0 100%;
   }
   .msg-bot {
     align-self: flex-end;
     background: var(--color-pobit-700);
     color: #fff;
     border-bottom-right-radius: 0.35rem;
+    transform-origin: 100% 100%;
   }
   .hora {
     display: block;
     margin-top: 0.2rem;
     font-size: 0.75rem;
-    opacity: 0.75;
   }
-  /* "Escribiendo…": ocupa 0 de alto y la burbuja se dibuja sobre el lugar de la respuesta, así que animarla no mueve nada. */
+  .msg-cliente .hora { color: var(--color-tinta-suave); }
+  .msg-bot .hora { color: var(--color-pobit-100); }
+  @keyframes nacer {
+    from { opacity: 0; transform: scale(var(--escala-desde)); }
+  }
+
+  /* "Escribiendo…": ocupa 0 de alto y la burbuja se dibuja sobre el lugar de la respuesta, así que animarla no mueve nada.
+     Se va en el cuadro en que llega la respuesta. */
   .escribiendo {
     position: relative;
     align-self: flex-end;
     height: 0;
     margin-block: -0.3125rem;
-    animation: escribiendo 1s var(--ease-salida) both;
+    transform-origin: 100% 100%;
+    opacity: 0;
+    animation: escribiendo var(--t) linear;
     animation-delay: var(--d);
   }
   .burbuja-escribe {
@@ -183,35 +225,53 @@ const whatsapp = linkWhatsApp(
     padding: 0.7rem 0.85rem;
     border-radius: 1rem;
     border-bottom-right-radius: 0.35rem;
-    background: var(--color-pobit-50);
+    background: var(--color-pobit-100);
   }
   .burbuja-escribe span {
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
-    background: var(--color-pobit-500);
-    animation: punto 0.5s ease-in-out 2;
+    background: var(--color-pobit-700);
+    opacity: 0.4;
+    animation: punto 500ms ease-in-out var(--n);
     animation-delay: var(--d);
   }
-  .burbuja-escribe span:nth-child(2) { animation-delay: calc(var(--d) + 0.15s); }
-  .burbuja-escribe span:nth-child(3) { animation-delay: calc(var(--d) + 0.3s); }
-  .fila-nueva {
-    background: linear-gradient(var(--color-resaltador), var(--color-resaltador)) no-repeat 0 0 / 0% 100%;
-    animation: resaltar var(--duration-barrido) var(--ease-morph) both;
-    animation-delay: 2.4s;
-  }
-  @keyframes entrar {
-    from { opacity: 0; transform: translateY(var(--distancia-corta)) scale(var(--escala-desde)); }
-  }
+  .burbuja-escribe span:nth-child(2) { animation-delay: calc(var(--d) + 120ms); }
+  .burbuja-escribe span:nth-child(3) { animation-delay: calc(var(--d) + 240ms); }
   @keyframes escribiendo {
-    0%, 100% { opacity: 0; transform: scale(var(--escala-desde)); }
-    20%, 80% { opacity: 1; transform: scale(1); }
+    0% { opacity: 0; transform: scale(var(--escala-desde)); }
+    15%, 100% { opacity: 1; transform: scale(1); }
   }
   @keyframes punto {
-    0%, 100% { transform: translateY(0); opacity: 0.5; }
-    50% { transform: translateY(calc(var(--distancia-corta) * -0.5)); opacity: 1; }
+    50% { opacity: 1; transform: translateY(calc(var(--distancia-corta) * -0.5)); }
   }
-  @keyframes resaltar {
-    to { background-size: 100% 100%; }
+
+  /* El contador pasa de 142 a 143 cuando llega la respuesta. El texto real es siempre 143: el 2 es un pseudo-elemento
+     que rueda hacia arriba y se va. Con movimiento reducido no hay 2 ni conteo. */
+  .contador {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    overflow: clip;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .digito {
+      position: relative;
+      display: inline-block;
+      animation: rueda-entra var(--duration-media) var(--ease-salida) backwards;
+      animation-delay: var(--d);
+    }
+    .digito::before {
+      content: "2" / "";
+      position: absolute;
+      inset: 0;
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes rueda-entra {
+    from { transform: translateY(100%); }
   }
 </style>

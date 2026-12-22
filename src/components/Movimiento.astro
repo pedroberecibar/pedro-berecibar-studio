@@ -74,25 +74,6 @@
     requestAnimationFrame(paso);
   }
 
-  // Cambios que hace el sistema solo en una escena: el contador del hero sube en uno cuando llega la respuesta.
-  function programarCambio(el: HTMLElement): void {
-    const final = el.dataset.final;
-    if (final === undefined) return;
-    const despues = Number(el.dataset.despues ?? 0);
-    window.setTimeout(() => {
-      if (el.textContent === final) return;
-      el.textContent = final;
-      el.classList.add("sube");
-    }, despues);
-  }
-
-  // Con movimiento reducido los números no cambian a la vista: muestran su valor final desde el principio.
-  function mostrarFinales(): void {
-    document.querySelectorAll<HTMLElement>("[data-final]").forEach((el) => {
-      if (el.dataset.final !== undefined) el.textContent = el.dataset.final;
-    });
-  }
-
   // Parte visible de la pieza, de 0 a 1. Una pieza más alta que la pantalla se mide contra la pantalla.
   function parteVisible(entrada: IntersectionObserverEntry): number {
     const alto = Math.min(entrada.boundingClientRect.height, entrada.rootBounds?.height ?? Infinity);
@@ -103,7 +84,6 @@
     if (el.hasAttribute("data-escena")) await esperarTransicion();
     el.classList.add("visto");
     if (el.hasAttribute("data-contar") && !quieto()) contar(el);
-    el.querySelectorAll<HTMLElement>("[data-final]").forEach(programarCambio);
   }
 
   // Los hijos de un contenedor con data-escalonar reciben un retraso creciente en --r, con un tope total.
@@ -123,7 +103,6 @@
     observador = null;
 
     document.documentElement.classList.add("mov-listo");
-    if (quieto()) mostrarFinales();
     escalonar();
 
     const objetivos = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR_APARICIONES));
@@ -148,10 +127,6 @@
   }
 
   document.addEventListener("astro:page-load", iniciar);
-  // La preferencia puede cambiar con la página abierta. El CSS cambia solo; acá se cierran los números pendientes.
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
-    if (e.matches) mostrarFinales();
-  });
   document.addEventListener("astro:before-swap", () => {
     observador?.disconnect();
     observador = null;

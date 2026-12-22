@@ -242,22 +242,7 @@
   from { outline-offset: 0; outline-color: transparent; }
 }
 
-/* Entrada escalonada del texto del hero: es un solo grupo y no se repite en el resto del sitio. Sube y se aclara. */
-@keyframes entra {
-  from { opacity: 0; transform: translateY(var(--distancia-media)); }
-}
-
-/* Contador del reporte: el dígito nuevo sube desde abajo. */
-@keyframes sube {
-  from { opacity: 0; transform: translateY(70%); }
-}
-
 @media screen {
-  .entra {
-    animation: entra var(--duration-larga) var(--ease-salida) backwards;
-    animation-delay: calc(80ms + var(--e, 0) * 90ms);
-  }
-
   /* Las escenas (la charla del hero, las firmas grandes, las firmas de las filas) esperan a estar a la vista. */
   .mov-listo :is([data-escena], [data-mov="fila"]):not(.visto) * {
     animation-play-state: paused;
@@ -342,11 +327,6 @@
 
 /* Movimiento pleno: lo que no se puede reducir con tokens. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .sube {
-    display: inline-block;
-    animation: sube var(--duration-media) var(--ease-salida) backwards;
-  }
-
   /* Pasos: el texto se descubre de arriba hacia abajo, como si se corriera una tapa. */
   [data-mov="paso"] [data-texto] {
     clip-path: inset(0 0 0 0);

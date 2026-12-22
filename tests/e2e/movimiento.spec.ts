@@ -145,6 +145,49 @@ test.describe("con movimiento", () => {
     expect(enCurso).toEqual([]);
   });
 
+  test("el hero está quieto salvo la charla, que termina en menos de 5 segundos", async ({ page }) => {
+    await page.goto("/");
+    const escena = page.locator("[data-escena]").first();
+    await expect(escena).toHaveClass(/visto/);
+    const { quienes, fin, respuesta, contador } = await page.evaluate(() => {
+      const hero = document.querySelector("#titulo-hero")!.closest("section")!;
+      const anims = document.getAnimations().filter((a) => {
+        const el = (a.effect as KeyframeEffect).target;
+        return el && hero.contains(el);
+      });
+      const llegada = (selector: string) => {
+        const a = anims.find((x) => (x.effect as KeyframeEffect).target?.matches(selector));
+        return a?.effect?.getTiming().delay;
+      };
+      return {
+        quienes: [...new Set(anims.map((a) => (a.effect as KeyframeEffect).target!.closest(".chat-lista, .ficha") !== null))],
+        fin: Math.max(...anims.map((a) => Number(a.effect!.getComputedTiming().endTime))),
+        respuesta: llegada(".msg-bot"),
+        contador: llegada(".digito"),
+      };
+    });
+    // Nada fuera de la charla y la ficha se anima.
+    expect(quienes).toEqual([true]);
+    expect(fin).toBeGreaterThan(3000);
+    expect(fin).toBeLessThanOrEqual(5000);
+    // La respuesta y el 142 → 143 comparten el instante.
+    expect(contador).toBe(respuesta);
+    await expect(page.locator(".ficha .contador")).toHaveText("143");
+  });
+
+  test("en el celular la charla espera a que se vea el 40 % del teléfono", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const escena = page.locator("[data-escena]").first();
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    await page.waitForTimeout(400);
+    await expect(escena).not.toHaveClass(/visto/);
+    // Mientras espera, el teléfono y la ficha ya se ven.
+    await expect(escena.locator("figure")).toHaveCSS("opacity", "1");
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+    await expect(escena).toHaveClass(/visto/);
+  });
+
   test("el precio no cuenta: aparece con su valor", async ({ page }) => {
     await page.goto("/");
     const precio = page.locator('#precio [data-mov="precio"]');
