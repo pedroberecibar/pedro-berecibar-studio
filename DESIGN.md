@@ -299,7 +299,10 @@ La prop `variante` cambia la densidad. `lista` (por defecto) es la de arriba. `c
 Listas con divisores de 1px en línea. "Incluye" con tilde verde hoja; "No incluye" con guión en tinta suave al 70%. Preguntas en `<details>` con un "+" que gira 45° (300ms).
 
 ### Signature: la charla en el celular
-Bisel tinta con barra de estado (hora, isla, señal, batería), cabecera de contacto con avatar de iniciales y chip "Ejemplo". Cliente a la izquierda en mostrador; bot a la derecha en verde Pobit con texto blanco y la hora con el desenlace ("respondió solo", "pasada a Carlos"). Se reproduce una vez al entrar: los mensajes aparecen con 6px y escala 0,92, aparece "escribiendo…", el contador sube en uno y la fila nueva se pinta de amarillo de izquierda a derecha. Curva `--ease-charla`. Con `prefers-reduced-motion` la secuencia se mantiene, solo con opacidad, y el contador muestra el número final.
+Bisel tinta con barra de estado (hora, isla, señal, batería), cabecera de contacto con avatar de iniciales y chip "Ejemplo". Cliente a la izquierda en mostrador; bot a la derecha en verde Pobit con texto blanco y la hora con el desenlace ("respondió el bot", "pedido anotado y pasado a Carlos"). En el hero sale de una placa brote de radio 2rem, que en escritorio se va por el borde derecho y en celular ocupa todo el ancho y corta el teléfono. Se reproduce una vez, en menos de 5 segundos: cada burbuja nace desde la esquina de quien habla (escala 0,92) y "escribiendo…" dura según el largo de la respuesta. El texto, el celular y la ficha están quietos. Arranca con el 40% de la pieza visible, y debajo de 1024px la respuesta espera a que también se vea la ficha. Debajo de 640px se ve solo la primera consulta. Curva `--ease-charla`. Con `prefers-reduced-motion` la secuencia se mantiene, solo con opacidad.
+
+### Signature: la ficha del hero
+Tarjeta de una fila, solapada al pie del celular: "Esta semana", la cifra en display 800 a 1.5rem, "respondidas por el bot" con el resaltador y el chip "Ejemplo". Donde no entra en una fila (celular, y 1024–1279px) la cifra baja a un segundo renglón. El 142 rueda a 143 (`--duration-media`, `--ease-suave`) en el instante en que llega la primera respuesta, y después pasa el resaltador. El texto real es siempre 143.
 
 ### Signature: el reporte
 Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y números tabulares. En la versión grande, barras apiladas de 7 días (verde Pobit = resueltas solas, verde claro = pasadas a una persona) sobre fondo mostrador.
@@ -337,13 +340,13 @@ Están en `@theme static` de `src/styles/global.css`.
 
 | Material | Curva | Duración | Dónde |
 |---|---|---|---|
-| Llegada | `--ease-salida` | `--duration-larga` 550ms | Filas, "después", texto del hero |
+| Llegada | `--ease-salida` | `--duration-larga` 550ms | Filas, "después" |
 | Charla | `--ease-charla` `cubic-bezier(0.2, 0.9, 0.3, 1)` | `--duration-charla` 220ms | Burbujas. Las pausas largas van entre mensaje y mensaje |
 | Medición | `--ease-medicion` `cubic-bezier(0.22, 1, 0.36, 1)` | `--duration-medicion` 900ms | Barras. El conteo dura 1200ms |
 | Profundidad | `--ease-salida` | `--duration-profundidad` 700ms | La tarjeta de precio, de plana a flotante |
 | Dibujo | `--ease-morph` `cubic-bezier(0.65, 0, 0.35, 1)` | `--duration-dibujo` 520ms | Tildes y líneas |
 | Barrido | `--ease-morph` | `--duration-barrido` 700ms | Resaltador |
-| Escena | `--ease-salida` | `--duration-escena` 900ms | Celular del hero, banda de cierre |
+| Escena | `--ease-salida` | `--duration-escena` 900ms | Banda de cierre |
 | Cruce de páginas | `--ease-salida` | `--duration-cruce` 280ms | Solo opacidad |
 
 - **Generales:** `--duration-corta` 150ms (feedback y salidas) y `--duration-media` 350ms (estado, capa). `--ease-entrada` para lo que se va; `--ease-suave` y `--ease-cierre` para capas que se abren y cierran a la vista. Sin rebote ni elástico.

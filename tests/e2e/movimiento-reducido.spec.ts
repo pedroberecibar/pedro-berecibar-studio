@@ -207,7 +207,13 @@ test("el conteo no corre: el contador del hero ya muestra el número final", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".contador")).toHaveText("143");
-  await expect(page.locator(".sube, .conteo-capa")).toHaveCount(0);
+  await expect(page.locator(".conteo-capa")).toHaveCount(0);
+  // El dígito no rueda: no tiene animación ni el 2 de antes.
+  const digito = await page.locator(".contador .digito").evaluate((el) => [
+    getComputedStyle(el).animationName,
+    getComputedStyle(el, "::before").content,
+  ]);
+  expect(digito).toEqual(["none", "none"]);
 });
 
 test("cambiar la preferencia del sistema con la página abierta cambia el modo", async ({ page }) => {

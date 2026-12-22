@@ -242,25 +242,19 @@
   from { outline-offset: 0; outline-color: transparent; }
 }
 
-/* Entrada escalonada del texto del hero: es un solo grupo y no se repite en el resto del sitio. Sube y se aclara. */
-@keyframes entra {
-  from { opacity: 0; transform: translateY(var(--distancia-media)); }
-}
-
-/* Contador del reporte: el dígito nuevo sube desde abajo. */
-@keyframes sube {
-  from { opacity: 0; transform: translateY(70%); }
-}
-
 @media screen {
-  .entra {
-    animation: entra var(--duration-larga) var(--ease-salida) backwards;
-    animation-delay: calc(80ms + var(--e, 0) * 90ms);
-  }
-
   /* Las escenas (la charla del hero, las firmas grandes, las firmas de las filas) esperan a estar a la vista. */
   .mov-listo :is([data-escena], [data-mov="fila"]):not(.visto) * {
     animation-play-state: paused;
+  }
+
+  /* La charla del hero arranca cuando se ve el celular. Con el celular debajo del texto, la respuesta espera a que también
+     se vea la ficha: si no, el 142 → 143 pasa donde nadie lo mira. Todo lo que espera comparte el mismo reloj.
+     En escritorio no espera: en una ventana baja la primera pantalla mostraría una consulta sin responder. */
+  @media (max-width: 63.99rem) {
+    .mov-listo [data-escena]:has([data-mov="ficha"]:not(.visto)) :is(.escribiendo, .escribiendo *, .msg ~ .msg, [data-mov="ficha"] *) {
+      animation-play-state: paused;
+    }
   }
 
   /* Reporte: las barras crecen desde la base, una tras otra. */
@@ -380,11 +374,6 @@
 
 /* Movimiento pleno: lo que no se puede reducir con tokens. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .sube {
-    display: inline-block;
-    animation: sube var(--duration-media) var(--ease-salida) backwards;
-  }
-
   /* Banda de cierre: el verde se abre desde adentro hasta tomar todo el ancho. El recorte lateral es menor que el margen
      del contenido, así nunca corta el título. */
   [data-mov="banda"] {
