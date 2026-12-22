@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Firma from "../firmas/Firma.astro";
+import { oferta } from "../../data/oferta";
 
 interface Props {
   /** Título de la sección. Sin título, la lista se rotula como "Servicios". */
@@ -10,9 +11,11 @@ interface Props {
   fondo?: "blanco" | "mostrador";
   /** Agrega un link a /servicios debajo de la lista. */
   todos?: boolean;
+  /** Agrega a cada fila la línea de plazo y precio. Solo la usa /servicios. */
+  datos?: boolean;
 }
 
-const { titulo, excluir = [], fondo = "blanco", todos = false } = Astro.props;
+const { titulo, excluir = [], fondo = "blanco", todos = false, datos = false } = Astro.props;
 
 const servicios = (await getCollection("servicios"))
   .filter((s) => !excluir.includes(s.id))
@@ -43,6 +46,15 @@ const servicios = (await getCollection("servicios"))
                 </span>
                 <span class="mt-3 block max-w-[52ch] text-lg leading-relaxed">{s.data.resultado}</span>
                 <span class="mt-2 block max-w-[52ch] leading-relaxed text-tinta-suave">{s.data.problema}</span>
+                {
+                  datos && (
+                    <span class="tabular mt-4 block text-[0.95rem] font-semibold">
+                      {s.data.precio === "publicado"
+                        ? `Piloto de ${s.data.plazo} · desde ${oferta.piloto.desde}`
+                        : "Por etapas · se cotiza en la propuesta"}
+                    </span>
+                  )
+                }
               </span>
               <span class="area-firma" data-firma transition:name={`firma-${s.id}`}>
                 <Firma firma={s.data.firma} tamano="mini" />

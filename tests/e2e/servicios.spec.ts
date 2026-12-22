@@ -53,6 +53,8 @@ for (const { nombre, width, height } of viewports) {
       const indice = page.getByRole("region", { name: "¿Tu problema es otro?" });
       const filas = indice.getByRole("listitem");
       await expect(filas).toHaveCount(2);
+      // La línea de plazo y precio es solo de /servicios.
+      await expect(indice).not.toContainText("se cotiza en la propuesta");
       await expect(indice.getByRole("link", { name: /Ver el servicio\s*: Automatización de planillas y reportes/ })).toHaveAttribute(
         "href",
         "/servicios/automatizacion-y-tableros",
@@ -78,6 +80,9 @@ for (const { nombre, width, height } of viewports) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Servicios de automatización y software para pymes");
       const filas = page.getByRole("region", { name: "Servicios" }).getByRole("listitem");
       await expect(filas).toHaveCount(3);
+      await expect(filas.nth(0)).toContainText("Piloto de 3 semanas · desde USD 400");
+      await expect(filas.nth(1)).toContainText("Por etapas · se cotiza en la propuesta");
+      await expect(filas.nth(2)).toContainText("Por etapas · se cotiza en la propuesta");
       await expect(filas.first().getByRole("link")).toHaveAttribute("href", "/servicios/consultas-por-whatsapp");
       await expect(page.getByRole("region", { name: "¿Cuál corresponde a tu caso?" })).toContainText(
         "Los servicios se pueden combinar",

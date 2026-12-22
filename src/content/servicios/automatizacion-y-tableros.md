@@ -13,6 +13,7 @@ paraQuien: >-
 entregables:
   - La tarea automatizada, con aviso cuando un dato no coincide
   - "Un historial de cada actualización: qué cambió y cuándo"
+  - Un reporte o un tablero con los números que se definan en la propuesta
   - Documentación de cómo funciona y a quién avisar si algo falla
 noIncluye:
   - Cargar datos de meses anteriores que hoy no están registrados

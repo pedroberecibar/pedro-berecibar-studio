@@ -18,6 +18,7 @@ entregables:
 noIncluye:
   - Computadoras u otros equipos
   - Funciones que no figuran en la propuesta aprobada
+  - El alojamiento del sistema, que se paga aparte
 comoSeMide: >-
   Cada etapa tiene por escrito qué tiene que cumplir para darse por terminada. Por ejemplo: los pedidos se cargan en
   el sistema y la planilla anterior deja de usarse en la segunda semana de uso.
