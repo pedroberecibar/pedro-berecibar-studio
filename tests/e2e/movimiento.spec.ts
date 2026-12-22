@@ -20,9 +20,12 @@ async function recorrer(page: Page) {
   await page.waitForTimeout(150);
 }
 
+// El riel del método, en celular, va atado al scroll: esa animación no termina nunca y se descarta.
 async function esperarAnimaciones(page: Page) {
-  await page.waitForFunction(
-    () => document.getAnimations().every((a) => a.playState !== "running" && a.playState !== "paused"),
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.timeline !== document.timeline || (a.playState !== "running" && a.playState !== "paused")),
   );
 }
 
@@ -54,12 +57,13 @@ test.describe("con movimiento", () => {
       return {
         reporteVisto: reporte?.classList.contains("visto"),
         barra: barra && getComputedStyle(barra).transform,
-        paso: paso && getComputedStyle(paso).opacity,
+        paso: paso && getComputedStyle(paso).backgroundColor,
       };
     });
     expect(antes.reporteVisto).toBe(false);
     expect(antes.barra).toBe("matrix(1, 0, 0, 0, 0, 0)");
-    expect(antes.paso).toBe("0");
+    // El nodo del riel arranca como un anillo vacío.
+    expect(antes.paso).toBe("rgba(0, 0, 0, 0)");
 
     await recorrer(page);
     await esperarAnimaciones(page);
@@ -89,9 +93,8 @@ test.describe("con movimiento", () => {
     // Un estilo propio del componente puede pisar la transición global y la pieza aparece sin movimiento, sin que se note
     // en el estado final. Por eso se anotan las transiciones que de verdad corren.
     const piezas: Record<string, string> = {
-      "[data-mov=paso] [data-num]": "opacity,transform",
+      "[data-mov=paso] [data-num]": "background-color,color",
       "[data-mov=paso] [data-linea]": "background-size",
-      "[data-mov=paso] [data-texto]": "clip-path",
       "[data-mov=barras] [data-barra]": "transform",
       "[data-mov=barras] [data-marcar]": "background-size",
       "[data-mov=tildes] svg path": "stroke-dashoffset",
@@ -207,6 +210,102 @@ test.describe("con movimiento", () => {
       expect(f.transform).toBe("none");
     }
   });
+
+  test("las filas bajas del índice entran con la mitad del recorrido", async ({ page }) => {
+    // Al pie del método y en el cierre de las subpáginas, la lista lleva data-variante. La regla es la misma en cualquier página.
+    await page.goto("/servicios");
+    const lista = page.locator("ul:has(> [data-mov=fila])");
+    const recorrido = () =>
+      lista.evaluate((ul) => {
+        const fila = ul.lastElementChild as HTMLElement;
+        fila.classList.remove("visto");
+        const a = fila.querySelector("a") as HTMLElement;
+        a.style.transition = "none";
+        return new DOMMatrix(getComputedStyle(a).transform).e;
+      });
+    await expect(lista).toHaveAttribute("data-variante", "lista");
+    expect(await recorrido()).toBe(-32);
+    for (const variante of ["en-banda", "compacta"]) {
+      await lista.evaluate((ul, v) => ul.setAttribute("data-variante", v), variante);
+      expect(await recorrido()).toBe(-16);
+    }
+  });
+
+  test("el riel del método se llena en secuencia y el texto está a la vista desde el principio", async ({ page }) => {
+    await page.goto("/");
+    const nodos = page.locator("#como-funciona [data-num]");
+    await expect(nodos).toHaveCount(4);
+    // Los cuatro pasos llegan juntos a la pantalla y se encadenan: cada uno espera al anterior.
+    await nodos.first().evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator("[data-mov=paso].visto")).toHaveCount(4);
+    const retrasos = await nodos.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).transitionDelay)));
+    retrasos.forEach((r, i) => expect(Math.abs(r - i * 0.48), `paso ${i + 1}: ${r}s`).toBeLessThan(0.05));
+    const textos = await page
+      .locator("#como-funciona h3, #como-funciona li p")
+      .evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === "1" && getComputedStyle(el).clipPath === "none"));
+    expect(textos).toBe(true);
+    // En escritorio no hay nada atado al scroll.
+    expect(await page.evaluate(() => document.getAnimations().filter((a) => a.timeline !== document.timeline).length)).toBe(0);
+  });
+});
+
+test.describe("el riel del método en el celular", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // Deja la mitad del tramo `i` sobre la línea de llenado, al 60% del alto de la pantalla, y mide cuánto está lleno cada tramo.
+  async function llenadoEnLaMitadDe(page: Page, i: number) {
+    await page.evaluate((n) => {
+      const r = document.querySelectorAll("[data-linea]")[n].getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight * 0.6, behavior: "instant" });
+    }, i);
+    await page.evaluate(() => new Promise((listo) => requestAnimationFrame(() => requestAnimationFrame(listo))));
+    return page.evaluate(() =>
+      Array.from(document.querySelectorAll("[data-linea]")).map((el) => parseFloat(getComputedStyle(el).backgroundSize.split(" ")[1])),
+    );
+  }
+
+  test("avanza con el scroll y vuelve atrás", async ({ page }) => {
+    await page.goto("/");
+    const mitad = async (i: number, esperado: number[]) => {
+      const llenado = await llenadoEnLaMitadDe(page, i);
+      llenado.forEach((v, n) => expect(Math.abs(v - esperado[n]), `tramo ${n + 1}: ${v}%`).toBeLessThan(3));
+    };
+    await mitad(1, [100, 50, 0]);
+    await expect(page.locator("[data-num]").nth(1)).toHaveCSS("background-color", "rgb(214, 235, 225)");
+    await expect(page.locator("[data-num]").nth(2)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await mitad(2, [100, 100, 50]);
+    await mitad(0, [50, 0, 0]);
+  });
+
+  for (const modo of ["con movimiento reducido", "sin animation-timeline"]) {
+    test(`${modo} se llena por tiempo, en cola, no con el scroll`, async ({ page }) => {
+      if (modo === "con movimiento reducido") await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
+      // Un navegador sin animation-timeline ignora el bloque @supports entero.
+      if (modo === "sin animation-timeline") {
+        const sacados = await page.evaluate(() => {
+          let n = 0;
+          for (const hoja of document.styleSheets) {
+            for (let i = hoja.cssRules.length - 1; i >= 0; i--) {
+              const regla = hoja.cssRules[i];
+              if (regla instanceof CSSSupportsRule && regla.conditionText.includes("animation-timeline")) {
+                hoja.deleteRule(i);
+                n++;
+              }
+            }
+          }
+          return n;
+        });
+        expect(sacados).toBe(1);
+      }
+      await expect(page.locator("[data-linea]").first()).toHaveCSS("background-size", "100% 0%");
+      await recorrer(page);
+      await esperarAnimaciones(page);
+      expect(await page.evaluate(() => document.getAnimations().filter((a) => a.timeline !== document.timeline).length)).toBe(0);
+      for (const tramo of await page.locator("[data-linea]").all()) await expect(tramo).toHaveCSS("background-size", "100% 100%");
+      for (const nodo of await page.locator("[data-num]").all()) await expect(nodo).toHaveCSS("background-color", "rgb(214, 235, 225)");
+    });
+  }
 });
 
 test.describe("transiciones entre páginas", () => {
