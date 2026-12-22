@@ -26,8 +26,8 @@ async function esperarAnimaciones(page: Page) {
   );
 }
 
-// Sin animaciones pendientes adentro ni un conteo en curso. Espera larga a propósito: con la máquina cargada, 3 s de animación pueden tardar más de 5 s de reloj. Lo que dura la
-// charla se mide aparte, con los tiempos declarados.
+// Sin animaciones pendientes adentro ni un conteo en curso. Espera larga a propósito: con la máquina cargada, 3 s de
+// animación pueden tardar más de 5 s de reloj. Lo que dura la charla se mide aparte, con los tiempos declarados.
 async function esperarAnimacionesDe(pieza: Locator) {
   await expect
     .poll(
@@ -109,7 +109,8 @@ test.describe("con movimiento", () => {
       "[data-mov=paso] [data-linea]": "background-size",
       "[data-mov=paso] [data-texto]": "clip-path",
       "[data-mov=barras] [data-barra]": "transform",
-      "[data-mov=barras] [data-marcar]": "background-size",
+      "[data-mov=cifra] [data-marcar]": "background-size",
+      "[data-mov=lista] [data-marcar]": "background-size",
       "[data-mov=tildes] svg path": "stroke-dashoffset",
       "[data-mov=fila] > a": "opacity,transform",
       "[data-mov=banda]": "clip-path",
@@ -230,15 +231,17 @@ test.describe("con movimiento", () => {
 
   test("el reporte se mide: la cifra cuenta hasta 143 y después pasa el resaltador", async ({ page }) => {
     await page.goto("/");
-    const hoja = page.locator('[data-mov="barras"]');
+    const hoja = page.locator("figure[aria-labelledby=pie-reporte]");
     const cifra = hoja.locator("[data-contar]");
     await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    // Antes de contar no se ve el valor final: si no, pasaría de 143 a 0.
+    await expect(cifra).toHaveCSS("opacity", "0");
     // Anota lo que muestra la cifra mientras cuenta y cuándo arranca cada pieza.
     await page.evaluate(() => {
       const w = window as unknown as { __conteo: number[]; __orden: string[] };
       w.__conteo = [];
       w.__orden = [];
-      const el = document.querySelector("[data-mov=barras]")!;
+      const el = document.querySelector("figure[aria-labelledby=pie-reporte]")!;
       new MutationObserver(() => {
         const capa = el.querySelector(".conteo-capa");
         if (capa) w.__conteo.push(Number(capa.textContent));
@@ -249,7 +252,14 @@ test.describe("con movimiento", () => {
       });
     });
     await hoja.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await expect(hoja).toHaveClass(/visto/);
+    await expect(hoja.locator("[data-mov]:not(.visto)")).toHaveCount(0);
+    // Mientras cuenta, la capa que cuenta está justo encima del número final: al terminar no hay un salto.
+    const salto = await cifra.evaluate((el) => {
+      const capa = el.querySelector(".conteo-capa")!.getBoundingClientRect();
+      const final = el.getBoundingClientRect();
+      return [Math.abs(capa.top - final.top), Math.abs(capa.left - final.left), Math.abs(capa.height - final.height)];
+    });
+    for (const d of salto) expect(d).toBeLessThan(1);
     await esperarAnimacionesDe(hoja);
 
     const { conteo, orden } = await page.evaluate(() => {
@@ -262,8 +272,31 @@ test.describe("con movimiento", () => {
     expect(conteo[0]).toBeLessThan(143);
     expect(conteo.at(-1)).toBe(143);
     await expect(cifra).toHaveText("143");
+    await expect(cifra).toHaveCSS("opacity", "1");
     await expect(page.locator(".conteo-capa")).toHaveCount(0);
+    // En escritorio las tres partes entran juntas y los resaltadores esperan a la medición.
     expect(orden).toEqual([...Array(7).fill("barra"), "respondidas por el bot", "Cemento 50 kg"]);
+  });
+
+  test("en el celular cada parte del reporte espera a que se vea", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    const parte = (nombre: string) => page.locator(`[data-mov="${nombre}"]`);
+    // La parte queda apenas arriba del borde de abajo de la pantalla: las que siguen todavía no se ven.
+    const asomar = (nombre: string) =>
+      parte(nombre).evaluate((el) => {
+        const abajo = el.getBoundingClientRect().bottom + window.scrollY;
+        window.scrollTo({ top: abajo - window.innerHeight * 0.9, behavior: "instant" });
+      });
+    await asomar("cifra");
+    await expect(parte("cifra")).toHaveClass(/visto/);
+    await expect(parte("barras")).not.toHaveClass(/visto/);
+    await asomar("barras");
+    await expect(parte("barras")).toHaveClass(/visto/);
+    await expect(parte("lista")).not.toHaveClass(/visto/);
+    await asomar("lista");
+    await expect(parte("lista")).toHaveClass(/visto/);
   });
 
   test("el precio no cuenta: aparece con su valor", async ({ page }) => {

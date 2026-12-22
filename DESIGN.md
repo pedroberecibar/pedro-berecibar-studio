@@ -353,7 +353,7 @@ Están en `@theme static` de `src/styles/global.css`.
 
 ### Una aparición por tipo de contenido
 Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con el 10% visible; las piezas grandes llevan `data-umbral="0.4"` y arrancan con el 40%.
-- **El reporte:** se mide de una vez, con el 40% visible. La cifra cuenta hasta 143 (1200ms) mientras las barras crecen desde la base con `scaleY`, cada 60ms; después el resaltador marca "respondidas por el bot" y, por último, "Cemento 50 kg". `--m` dice cuándo le toca a cada marca.
+- **El reporte:** cifra, barras y lista tienen cada una su disparo, con el 40% visible: en escritorio entran juntas y en celular, una por una. La cifra cuenta hasta 143 (1200ms) mientras las barras crecen desde la base con `scaleY`, cada 60ms; después el resaltador marca "respondidas por el bot" y, por último, "Cemento 50 kg". `--m` dice cuándo le toca a cada marca.
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
 - **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve.
 - **Pasos del método:** el número aparece, su línea se llena hacia el paso siguiente (`background-size`) y el texto se descubre con `clip-path`. En escritorio se encadenan; en celular cada paso se dispara al llegar.

@@ -270,7 +270,7 @@
   [data-marcar] {
     transition: background-size var(--duration-barrido) var(--ease-morph) var(--m, 1100ms);
   }
-  .mov-listo [data-mov="barras"]:not(.visto) [data-marcar] {
+  .mov-listo [data-mov]:not(.visto) [data-marcar] {
     background-size: 0% 100%;
   }
 
@@ -336,6 +336,11 @@
 
 /* Movimiento pleno: lo que no se puede reducir con tokens. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Un número que va a contar espera sin pintarse: si no, se lee el valor final y después vuelve a 0. */
+  .mov-listo [data-mov]:not(.visto) [data-contar] {
+    opacity: 0;
+  }
+
   /* Pasos: el texto se descubre de arriba hacia abajo, como si se corriera una tapa. */
   [data-mov="paso"] [data-texto] {
     clip-path: inset(0 0 0 0);
