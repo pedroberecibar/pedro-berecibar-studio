@@ -18,7 +18,7 @@ const [moneda, monto] = oferta.piloto.desde.split(" ");
 ---
 
 <section id="precio" class="bg-white" aria-labelledby="titulo-precio">
-  <div class="mx-auto max-w-[60rem] px-4 py-16 md:px-8 lg:py-26">
+  <div class="mx-auto max-w-[60rem] px-4 py-12 md:px-8 md:py-16 lg:py-26">
     <div class="px-1 text-center">
       <h2 id="titulo-precio" class="h2-compacto">Precio y garantía</h2>
       <p class="bajada mx-auto mt-4 max-w-[52ch] text-tinta-suave">
@@ -26,9 +26,9 @@ const [moneda, monto] = oferta.piloto.desde.split(" ");
         de empezar.
       </p>
     </div>
-    <div class="relative mt-8 rounded-tarjeta border border-pobit-200 bg-white lg:mt-12" data-mov="tarjeta" data-umbral="0.4">
+    <div class="relative mt-7 rounded-tarjeta border border-pobit-200 md:mt-8 bg-white lg:mt-12" data-mov="tarjeta" data-umbral="0.4">
       <div class="grid lg:grid-cols-[1.12fr_1fr]">
-        <div class="px-5 py-7 sm:p-10">
+        <div class="px-5 py-6 sm:p-10">
           <h3 class="text-[1.375rem] font-bold leading-snug">Piloto del bot de WhatsApp</h3>
           <p class="mt-5 flex items-baseline gap-2.5">
             <span class="text-lg text-tinta-suave">desde</span>
@@ -44,7 +44,7 @@ const [moneda, monto] = oferta.piloto.desde.split(" ");
           </p>
           <a
             href="#contacto"
-            class="boton mt-7 flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-center text-[1.0625rem] font-semibold text-white no-underline hover:bg-pobit-800"
+            class="boton mt-6 flex min-h-13 sm:mt-7 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-center text-[1.0625rem] font-semibold text-white no-underline hover:bg-pobit-800"
             >Agendá una reunión sin costo</a
           >
           <div class="mt-6 rounded-chico bg-brote p-5 text-pobit-900">
@@ -56,7 +56,7 @@ const [moneda, monto] = oferta.piloto.desde.split(" ");
             </p>
           </div>
         </div>
-        <div class="border-t border-linea px-5 py-7 sm:p-10 lg:border-l lg:border-t-0">
+        <div class="border-t border-linea px-5 py-6 sm:p-10 lg:border-l lg:border-t-0">
           <h4 class="font-display text-base font-bold">Incluye</h4>
           <ul class="mt-4 space-y-3" data-mov="tildes" data-umbral="0.5" data-escalonar data-paso="130" data-tope="650">
             {

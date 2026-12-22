@@ -338,10 +338,11 @@
      el riel va atado al scroll, más abajo; con movimiento reducido o sin animation-timeline también corre esto. */
   [data-mov="paso"] [data-num] {
     box-shadow: inset 0 0 0 2px var(--color-pobit-200);
+    /* El número cambia de claro a oscuro de una vez, cuando el fondo cruza la mitad (al 7% del tiempo, con esta curva).
+       Si se fundiera a la par, por un momento tendría el mismo color que el fondo. */
     transition:
-      background-color var(--duration-media) var(--ease-salida),
-      color var(--duration-media) var(--ease-salida);
-    transition-delay: var(--r, 0ms);
+      background-color var(--duration-media) var(--ease-salida) var(--r, 0ms),
+      color 0s linear calc(var(--r, 0ms) + var(--duration-media) * 0.07);
   }
   .mov-listo [data-mov="paso"]:not(.visto) [data-num] {
     background-color: transparent;

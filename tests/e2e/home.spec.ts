@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const viewports = [
   { nombre: "360 px", width: 360, height: 740 },
@@ -66,3 +66,55 @@ test("en el celular el teléfono asoma en la primera pantalla y nada se desborda
     }
   }
 });
+
+// Los bloques de la página en orden, cada uno con el fondo que de verdad se ve: si no pinta uno propio, vale el de atrás.
+const bloquesConFondo = (page: Page) =>
+  page.evaluate(() => {
+    const fondoVisible = (el: Element | null): string => {
+      if (!el) return "rgb(255, 255, 255)";
+      const { backgroundColor } = getComputedStyle(el);
+      return /^rgba\(.*, 0\)$/.test(backgroundColor) ? fondoVisible(el.parentElement) : backgroundColor;
+    };
+    return Array.from(document.querySelectorAll("main > *, main + footer")).map((el) => ({
+      nombre: document.getElementById(el.getAttribute("aria-labelledby") ?? "")?.textContent?.trim() ?? el.tagName.toLowerCase(),
+      fondo: fondoVisible(el),
+    }));
+  });
+
+test("los bloques van en el orden de la variante B y dos contiguos nunca comparten fondo", async ({ page }) => {
+  await page.goto("/");
+  const bloques = await bloquesConFondo(page);
+  expect(bloques.map((b) => b.nombre)).toEqual([
+    "Tu WhatsApp responde precio y stock automáticamente",
+    "Reporte semanal de consultas",
+    "Método de trabajo en cuatro etapas",
+    "Precio y garantía",
+    "Preguntas antes de empezar",
+    "Una reunión de 20 minutos, sin costo",
+    "footer",
+  ]);
+  const pegados = bloques
+    .slice(1)
+    .flatMap((b, i) => (b.fondo === bloques[i].fondo ? [`${bloques[i].nombre} / ${b.nombre}: ${b.fondo}`] : []));
+  expect(pegados).toEqual([]);
+});
+
+for (const { nombre, width, height } of viewports) {
+  test(`las anclas del menú llevan a su bloque a ${nombre}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    // Con movimiento reducido el scroll no es suave: se mide dónde queda, sin esperar el viaje.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const id of ["como-funciona", "precio", "preguntas", "sobre-mi", "contacto"]) {
+      // Se entra por la URL, como desde una subpágina. El bloque queda debajo del encabezado, no tapado ni lejos.
+      await page.goto("about:blank");
+      await page.goto(`/#${id}`);
+      await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+      const distancia = () =>
+        page.locator(`#${id}`).evaluate(
+          (el) =>
+            el.closest("section")!.getBoundingClientRect().top - document.querySelector("#encabezado")!.getBoundingClientRect().bottom,
+        );
+      await expect.poll(async () => Math.abs((await distancia()) - 8), { message: `#${id}` }).toBeLessThan(12);
+    }
+  });
+}

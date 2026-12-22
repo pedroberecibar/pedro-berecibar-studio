@@ -2,31 +2,27 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import ComoFunciona from "../components/ComoFunciona.astro";
 import Reporte from "../components/Reporte.astro";
+import ComoFunciona from "../components/ComoFunciona.astro";
 import Precio from "../components/Precio.astro";
-import IndiceServicios from "../components/servicios/IndiceServicios.astro";
 import Preguntas from "../components/Preguntas.astro";
-import SobreMi from "../components/SobreMi.astro";
 import Contacto from "../components/Contacto.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../data/site";
 ---
 
 <Base
-  titulo={`${site.nombre} · Tu WhatsApp responde precio y stock solo`}
-  descripcion="Conecto el WhatsApp de tu comercio con tu lista de precios y tu stock. Piloto de 3 semanas con precio cerrado y garantía. Córdoba, Argentina."
+  titulo={`Tu WhatsApp responde precio y stock automáticamente | ${site.nombre}`}
+  descripcion="El bot de Pobit lee tu lista de precios y tu stock y deriva a una persona lo que no puede resolver. Piloto de 3 semanas desde USD 400, con garantía por escrito."
 >
   <Header />
   <main id="contenido">
     <Hero />
-    <ComoFunciona />
     <Reporte />
+    <ComoFunciona otrosServicios />
     <Precio />
-    <IndiceServicios titulo="¿Tu problema es otro?" excluir={["consultas-por-whatsapp"]} todos />
     <Preguntas />
-    <SobreMi />
-    <Contacto />
+    <Contacto conPersona />
   </main>
   <Footer />
 </Base>

@@ -53,7 +53,11 @@ for (const { nombre, width, height } of viewports) {
 
     test("la home muestra el índice con 2 filas que llevan a sus subpáginas", async ({ page }) => {
       await page.goto("/");
-      const indice = page.getByRole("region", { name: "¿Tu problema es otro?" });
+      // Va al pie de la banda del método, sin fondo propio y con un h3: no abre un bloque nuevo.
+      const indice = page.locator("#como-funciona").getByRole("region", { name: "Otros servicios" });
+      await expect(indice.getByRole("heading", { level: 3, name: "Otros servicios" })).toBeVisible();
+      await expect(indice).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(indice.getByRole("list").first()).toHaveAttribute("data-variante", "en-banda");
       const filas = indice.getByRole("listitem");
       await expect(filas).toHaveCount(2);
       // La línea de plazo y precio es solo de /servicios.

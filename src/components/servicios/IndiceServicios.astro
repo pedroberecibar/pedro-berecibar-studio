@@ -62,7 +62,7 @@ const servicios = (await getCollection("servicios"))
       class:list={[
         "divide-y border-y",
         enBanda ? "divide-pobit-800 border-pobit-800" : "divide-linea border-linea",
-        titulo && (variante === "lista" ? "mt-12" : "mt-8"),
+        titulo && { "mt-12": variante === "lista", "mt-8": variante === "compacta", "mt-6 md:mt-8": enBanda },
       ]}
       data-variante={variante}
       data-escalonar
@@ -112,7 +112,7 @@ const servicios = (await getCollection("servicios"))
       todos && (
         <a
           href="/servicios"
-          class:list={["mt-8 inline-flex min-h-11 items-center gap-2 font-semibold", enBanda ? "text-pobit-100" : "text-pobit-700"]}
+          class:list={[enBanda ? "mt-4 md:mt-8" : "mt-8", "inline-flex min-h-11 items-center gap-2 font-semibold", enBanda ? "text-pobit-100" : "text-pobit-700"]}
         >
           Ver los tres servicios
           <svg aria-hidden="true" viewBox="0 0 20 20" data-flecha class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
@@ -166,6 +166,9 @@ const servicios = (await getCollection("servicios"))
   [data-variante="en-banda"] .fila { padding-block: 1.75rem; }
   [data-variante="en-banda"] .fila:hover { background-color: rgb(255 255 255 / 0.05); }
   [data-variante="en-banda"] .fila:active { background-color: rgb(255 255 255 / 0.09); }
+  @media (max-width: 767.98px) {
+    [data-variante="en-banda"] .fila { gap: 1.125rem; padding-block: 1.5rem; }
+  }
   @media (min-width: 1024px) {
     [data-variante="compacta"] .fila,
     [data-variante="en-banda"] .fila {
