@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const viewports = [
   { nombre: "360 px", width: 360, height: 740 },
@@ -27,6 +27,22 @@ async function esperarAnimaciones(page: Page) {
       .getAnimations()
       .every((a) => a.timeline !== document.timeline || (a.playState !== "running" && a.playState !== "paused")),
   );
+}
+
+// Sin animaciones pendientes adentro ni un conteo en curso. Espera larga a propósito: con la máquina cargada, 3 s de
+// animación pueden tardar más de 5 s de reloj. Lo que dura la charla se mide aparte, con los tiempos declarados.
+async function esperarAnimacionesDe(pieza: Locator) {
+  await expect
+    .poll(
+      () =>
+        pieza.evaluate(
+          (el) =>
+            el.querySelector(".conteo-capa") === null &&
+            el.getAnimations({ subtree: true }).every((a) => a.playState === "finished"),
+        ),
+      { timeout: 15_000 },
+    )
+    .toBe(true);
 }
 
 // El movimiento reducido tiene su propio archivo: movimiento-reducido.spec.ts.
@@ -96,7 +112,8 @@ test.describe("con movimiento", () => {
       "[data-mov=paso] [data-num]": "background-color,color",
       "[data-mov=paso] [data-linea]": "background-size",
       "[data-mov=barras] [data-barra]": "transform",
-      "[data-mov=barras] [data-marcar]": "background-size",
+      "[data-mov=cifra] [data-marcar]": "background-size",
+      "[data-mov=lista] [data-marcar]": "background-size",
       "[data-mov=tarjeta]": "opacity,transform",
       "[data-mov=tildes] svg path": "stroke-dashoffset",
       "[data-mov=fila] > a": "opacity,transform",
@@ -147,6 +164,143 @@ test.describe("con movimiento", () => {
         .map((el) => el?.tagName ?? "?"),
     );
     expect(enCurso).toEqual([]);
+  });
+
+  test("el hero está quieto salvo la charla, que termina en menos de 5 segundos", async ({ page }) => {
+    await page.goto("/");
+    const escena = page.locator("[data-escena]").first();
+    await expect(escena).toHaveClass(/visto/);
+    const { quienes, fin, respuesta, contador } = await page.evaluate(() => {
+      const hero = document.querySelector("#titulo-hero")!.closest("section")!;
+      const anims = document.getAnimations().filter((a) => {
+        const el = (a.effect as KeyframeEffect).target;
+        return el && hero.contains(el);
+      });
+      const llegada = (selector: string) => {
+        const a = anims.find((x) => (x.effect as KeyframeEffect).target?.matches(selector));
+        return a?.effect?.getTiming().delay;
+      };
+      return {
+        quienes: [...new Set(anims.map((a) => (a.effect as KeyframeEffect).target!.closest(".chat-lista, .ficha") !== null))],
+        fin: Math.max(...anims.map((a) => Number(a.effect!.getComputedTiming().endTime))),
+        respuesta: llegada(".msg-bot"),
+        contador: llegada(".digito"),
+      };
+    });
+    // Nada fuera de la charla y la ficha se anima.
+    expect(quienes).toEqual([true]);
+    expect(fin).toBeGreaterThan(3000);
+    expect(fin).toBeLessThanOrEqual(5000);
+    // La respuesta y el 142 → 143 comparten el instante.
+    expect(contador).toBe(respuesta);
+    await expect(page.locator(".ficha .contador")).toHaveText("143");
+  });
+
+  test("en el celular la charla arranca con el 40 % y la respuesta espera a que se vea la ficha", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const escena = page.locator("[data-escena]").first();
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    await page.waitForTimeout(400);
+    await expect(escena).not.toHaveClass(/visto/);
+    // Mientras espera, el teléfono y la ficha ya se ven.
+    await expect(escena.locator("figure")).toHaveCSS("opacity", "1");
+    const estado = (selector: string) =>
+      escena.locator(selector).first().evaluate((el) => el.getAnimations().map((a) => a.playState));
+
+    // Con el 40 % a la vista llega la consulta del cliente. La respuesta y el contador esperan a que se vea la ficha.
+    await page.evaluate(() => window.scrollTo({ top: 120, behavior: "instant" }));
+    await expect(escena).toHaveClass(/visto/);
+    await expect(escena.locator(".msg-cliente").first()).toHaveCSS("opacity", "1");
+    await expect(escena.locator(".ficha")).not.toHaveClass(/visto/);
+    expect(await estado(".msg-bot")).toEqual(["paused"]);
+    expect(await estado(".digito")).toEqual(["paused"]);
+    expect(await estado(".marca")).toEqual(["paused"]);
+
+    await page.evaluate(() => window.scrollTo({ top: 420, behavior: "instant" }));
+    await expect(escena.locator(".ficha")).toHaveClass(/visto/);
+    await esperarAnimacionesDe(escena);
+    await expect(escena.locator(".msg-bot").first()).toHaveCSS("opacity", "1");
+    // El recorte termina en la primera respuesta: no queda una burbuja cortada por la ficha.
+    await expect(escena.locator(".msg:visible")).toHaveCount(2);
+  });
+
+  test("en una laptop baja la charla no se queda sin respuesta", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 650 });
+    await page.goto("/");
+    // Sin bajar: la ficha todavía no se ve entera, pero la respuesta llega igual.
+    await expect(page.locator(".ficha")).not.toHaveClass(/visto/);
+    await expect(page.locator("[data-escena] .msg-bot").first()).toHaveCSS("opacity", "1");
+  });
+
+  test("el reporte se mide: la cifra cuenta hasta 143 y después pasa el resaltador", async ({ page }) => {
+    await page.goto("/");
+    const hoja = page.locator("figure[aria-labelledby=pie-reporte]");
+    const cifra = hoja.locator("[data-contar]");
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    // Antes de contar no se ve el valor final: si no, pasaría de 143 a 0.
+    await expect(cifra).toHaveCSS("opacity", "0");
+    // Anota lo que muestra la cifra mientras cuenta y cuándo arranca cada pieza.
+    await page.evaluate(() => {
+      const w = window as unknown as { __conteo: number[]; __orden: string[] };
+      w.__conteo = [];
+      w.__orden = [];
+      const el = document.querySelector("figure[aria-labelledby=pie-reporte]")!;
+      new MutationObserver(() => {
+        const capa = el.querySelector(".conteo-capa");
+        if (capa) w.__conteo.push(Number(capa.textContent));
+      }).observe(el, { subtree: true, childList: true, characterData: true });
+      el.addEventListener("transitionstart", (e) => {
+        const t = e.target as Element;
+        w.__orden.push(t.matches("[data-barra]") ? "barra" : (t.textContent ?? "").trim());
+      });
+    });
+    await hoja.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(hoja.locator("[data-mov]:not(.visto)")).toHaveCount(0);
+    // Mientras cuenta, la capa que cuenta está justo encima del número final: al terminar no hay un salto.
+    const salto = await cifra.evaluate((el) => {
+      const capa = el.querySelector(".conteo-capa")!.getBoundingClientRect();
+      const final = el.getBoundingClientRect();
+      return [Math.abs(capa.top - final.top), Math.abs(capa.left - final.left), Math.abs(capa.height - final.height)];
+    });
+    for (const d of salto) expect(d).toBeLessThan(1);
+    await esperarAnimacionesDe(hoja);
+
+    const { conteo, orden } = await page.evaluate(() => {
+      const w = window as unknown as { __conteo: number[]; __orden: string[] };
+      return { conteo: w.__conteo, orden: w.__orden };
+    });
+    // Cuenta de menor a mayor, pasa por valores intermedios y termina justo en 143.
+    expect(conteo.length).toBeGreaterThan(3);
+    expect(conteo).toEqual([...conteo].sort((a, b) => a - b));
+    expect(conteo[0]).toBeLessThan(143);
+    expect(conteo.at(-1)).toBe(143);
+    await expect(cifra).toHaveText("143");
+    await expect(cifra).toHaveCSS("opacity", "1");
+    await expect(page.locator(".conteo-capa")).toHaveCount(0);
+    // En escritorio las tres partes entran juntas y los resaltadores esperan a la medición.
+    expect(orden).toEqual([...Array(7).fill("barra"), "respondidas por el bot", "Cemento 50 kg"]);
+  });
+
+  test("en el celular cada parte del reporte espera a que se vea", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    const parte = (nombre: string) => page.locator(`[data-mov="${nombre}"]`);
+    // La parte queda apenas arriba del borde de abajo de la pantalla: las que siguen todavía no se ven.
+    const asomar = (nombre: string) =>
+      parte(nombre).evaluate((el) => {
+        const abajo = el.getBoundingClientRect().bottom + window.scrollY;
+        window.scrollTo({ top: abajo - window.innerHeight * 0.9, behavior: "instant" });
+      });
+    await asomar("cifra");
+    await expect(parte("cifra")).toHaveClass(/visto/);
+    await expect(parte("barras")).not.toHaveClass(/visto/);
+    await asomar("barras");
+    await expect(parte("barras")).toHaveClass(/visto/);
+    await expect(parte("lista")).not.toHaveClass(/visto/);
+    await asomar("lista");
+    await expect(parte("lista")).toHaveClass(/visto/);
   });
 
   test("el precio no cuenta: aparece con su valor", async ({ page }) => {
