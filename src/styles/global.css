@@ -248,6 +248,15 @@
     animation-play-state: paused;
   }
 
+  /* La charla del hero arranca cuando se ve el celular. Con el celular debajo del texto, la respuesta espera a que también
+     se vea la ficha: si no, el 142 → 143 pasa donde nadie lo mira. Todo lo que espera comparte el mismo reloj.
+     En escritorio no espera: en una ventana baja la primera pantalla mostraría una consulta sin responder. */
+  @media (max-width: 63.99rem) {
+    .mov-listo [data-escena]:has([data-mov="ficha"]:not(.visto)) :is(.escribiendo, .escribiendo *, .msg ~ .msg, [data-mov="ficha"] *) {
+      animation-play-state: paused;
+    }
+  }
+
   /* Reporte: las barras crecen desde la base, una tras otra. */
   [data-barra] {
     transform-origin: bottom;

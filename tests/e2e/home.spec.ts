@@ -23,6 +23,7 @@ for (const { nombre, width, height } of viewports) {
       const escena = page.locator("[data-escena]").first();
       await escena.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await expect(escena).toHaveClass(/visto/);
+      await expect(escena.locator(".ficha")).toHaveClass(/visto/);
       await page.waitForFunction(() =>
         document.getAnimations().every((a) => a.playState !== "running"),
       );

@@ -90,8 +90,8 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
 
     <div class="relative -mx-5 mt-7 pt-7 md:-mx-8 lg:col-span-5 lg:mx-0 lg:mt-0 lg:pt-0" data-escena data-umbral="0.4">
       <div class="placa" aria-hidden="true"></div>
-      {/* En celular se ve la parte de arriba del teléfono: la placa lo corta y la ficha tapa el borde. */}
-      <div class="relative h-98 overflow-hidden lg:h-auto lg:overflow-visible">
+      {/* En celular se ve solo la primera consulta: la placa corta el teléfono y la ficha tapa el borde. */}
+      <div class="relative h-98 overflow-hidden sm:h-auto sm:overflow-visible">
         <figure class="mx-auto w-[calc(100%-2rem)] max-w-[21rem] rounded-[2.4rem] bg-tinta p-2.5 shadow-flotante sm:max-w-[25rem] lg:w-full" aria-label="Ejemplo de una consulta respondida por el bot">
           <div class="overflow-hidden rounded-[1.95rem] bg-white">
             <div class="flex items-center justify-between px-6 pb-1 pt-3 text-xs font-semibold text-tinta" aria-hidden="true">
@@ -110,7 +110,7 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
               </div>
               <ChipEjemplo />
             </div>
-            <ol class="chat-lista flex flex-col gap-2.5 px-4 pb-16 pt-4 text-[0.9375rem] leading-snug">
+            <ol class="chat-lista flex min-h-84 flex-col gap-2.5 px-4 pb-16 pt-4 text-[0.9375rem] leading-snug">
               {
                 mensajes.map((m) => (
                   <>
@@ -134,6 +134,8 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
       <aside
         class="ficha relative mx-5 -mt-8 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 rounded-tarjeta border border-linea bg-white px-4.5 py-3.5 text-[0.9375rem] shadow-flotante sm:mx-auto sm:w-max sm:max-lg:grid-cols-[auto_auto_auto] lg:-mt-9 xl:grid-cols-[auto_auto_auto]"
         aria-label="Ejemplo de reporte semanal"
+        data-mov="ficha"
+        data-umbral="0.9"
       >
         <p class="text-tinta-suave">Esta semana</p>
         <p class="col-span-2 row-start-2 flex items-center gap-2.5 font-semibold sm:max-lg:col-span-1 sm:max-lg:row-start-auto xl:col-span-1 xl:row-start-auto">
@@ -147,14 +149,14 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
 </section>
 
 <style>
-  /* "automáticamente" mide 9,4 veces el cuerpo de letra: en un celular angosto el título baja un punto para que entre entera. */
+  /* "automáticamente" mide unas 9,5 veces el cuerpo de letra: en un celular angosto el título baja un punto para que entre entera. */
   @media (max-width: 27rem) {
     .titulo {
-      font-size: 9.2vw;
+      font-size: 9vw;
     }
   }
 
-  /* La placa: el plano de color del que sale el celular. En escritorio se va por el borde derecho de la pantalla. */
+  /* La placa: el plano de color del que sale el celular. En una tablet lo contiene entero y en escritorio se va por el borde derecho de la pantalla. */
   .placa {
     position: absolute;
     inset: 0 0 auto;
@@ -162,11 +164,16 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
     background: var(--color-brote);
     border-radius: 2rem 2rem 0 0;
   }
+  @media (min-width: 40rem) {
+    .placa {
+      bottom: 2.25rem;
+      height: auto;
+    }
+  }
   @media (min-width: 64rem) {
     .placa {
       inset: 3.75rem auto -2.5rem 30%;
       width: 100vw;
-      height: auto;
       border-radius: 2rem 0 0 2rem;
     }
   }
@@ -202,6 +209,13 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
   .msg-bot .hora { color: var(--color-pobit-100); }
   @keyframes nacer {
     from { opacity: 0; transform: scale(var(--escala-desde)); }
+  }
+
+  /* En el celular el recorte llega hasta la primera respuesta: la escena termina en el resaltador. */
+  @media (max-width: 39.99rem) {
+    .msg-bot ~ li {
+      display: none;
+    }
   }
 
   /* "Escribiendo…": ocupa 0 de alto y la burbuja se dibuja sobre el lugar de la respuesta, así que animarla no mueve nada.
@@ -247,7 +261,7 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
   }
 
   /* El contador pasa de 142 a 143 cuando llega la respuesta. El texto real es siempre 143: el 2 es un pseudo-elemento
-     que rueda hacia arriba y se va. Con movimiento reducido no hay 2 ni conteo. */
+     que rueda hacia arriba y se va. La curva es la suave para que el giro se note cuando la burbuja ya llegó. Con movimiento reducido no hay 2 ni conteo. */
   .contador {
     font-family: var(--font-display);
     font-size: 1.5rem;
@@ -261,7 +275,7 @@ const respuesta = mensajes.find((m) => m.de === "bot")!.llega;
     .digito {
       position: relative;
       display: inline-block;
-      animation: rueda-entra var(--duration-media) var(--ease-salida) backwards;
+      animation: rueda-entra var(--duration-media) var(--ease-suave) backwards;
       animation-delay: var(--d);
     }
     .digito::before {
