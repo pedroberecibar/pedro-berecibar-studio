@@ -13,8 +13,9 @@ export interface DatosSitio {
   github: string;
 }
 
-/** El campo de `src/lib/esquemas.ts` que usa el JSON-LD de un servicio. */
+/** Los campos de `src/lib/esquemas.ts` que usa el JSON-LD de un servicio. */
 export interface DatosServicio {
+  nombre: string;
   titulo: string;
   resumen: string;
   precio: "publicado" | "tras-diagnostico";
@@ -128,8 +129,8 @@ export function nodosDeServicio(
   const nodo: NodoJsonLd = {
     "@type": "Service",
     "@id": `${url}#servicio`,
-    name: servicio.titulo,
-    serviceType: servicio.titulo,
+    name: servicio.nombre,
+    serviceType: servicio.nombre,
     description: servicio.resumen,
     url,
     provider: { "@id": idNegocio(base) },

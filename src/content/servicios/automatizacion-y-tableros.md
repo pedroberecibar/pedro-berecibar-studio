@@ -1,47 +1,53 @@
 ---
-titulo: Automatización y tableros
-problema: "Me paso la tarde pasando datos de una planilla a otra."
-resultado: Las planillas se actualizan solas y ves en un tablero qué está pasando.
+nombre: Automatización de planillas y reportes
+titulo: Automatización de planillas
+problema: Para cuando la lista del proveedor se copia a mano y el resumen del mes sale de varias planillas.
+resultado: Actualiza tus planillas automáticamente, marca lo que no coincide para que alguien lo revise y arma el reporte del mes.
 resumen: >-
-  Automatizo tareas repetidas con planillas y datos, como actualizar la lista de precios con la del proveedor, cargar
-  pedidos o juntar información de varias fuentes. Te queda un tablero con lo que pasó y con los números que te
-  sirven para decidir. Para pymes de Córdoba; se cotiza después del diagnóstico.
+  Automatización de planillas para pymes de Córdoba. Resuelve tareas como pasar la lista del proveedor a la tuya,
+  cargar pedidos o juntar datos de varias planillas. Lo que no coincide queda marcado para que alguien lo revise. Los
+  números del mes quedan en un reporte. Se cotiza por etapas.
 paraQuien: >-
-  Para pymes que reciben listas, pedidos o reportes en Excel y los pasan a mano, o que tienen los datos repartidos y
-  no pueden ver el negocio de un vistazo. No reemplaza a tu contador ni a tu sistema de gestión: trabaja con ellos.
+  Para pymes que reciben listas de precios o pedidos y los pasan a mano. También, para las que arman el resumen del
+  mes juntando varias planillas. No reemplaza a tu contador ni a tu sistema de gestión: trabaja con ellos.
 entregables:
-  - La tarea automatizada, con control de errores
-  - Un registro de cada actualización, para ver qué cambió y cuándo
-  - Un tablero con los números que elegimos juntos
-  - La documentación de cómo funciona y a quién avisar si algo falla
+  - La tarea automatizada, con aviso cuando un dato no coincide
+  - "Un historial de cada actualización: qué cambió y cuándo"
+  - Documentación de cómo funciona y a quién avisar si algo falla
 noIncluye:
-  - Cargar datos históricos que hoy no existen
-  - Licencias de herramientas pagas, que se pagan aparte y al costo
+  - Cargar datos de meses anteriores que hoy no están registrados
+  - Licencias de programas pagos, que se pagan aparte y sin recargo
 comoSeMide: >-
-  Antes de empezar acordamos qué tarea deja de hacerse a mano y cómo lo comprobamos. Por ejemplo: la lista de precios
-  se actualiza sola cada mañana y los errores de carga quedan marcados para revisar.
+  Antes de empezar se define por escrito qué tarea deja de hacerse a mano y cómo se comprueba. Por ejemplo: la lista
+  de precios se actualiza cada mañana y las diferencias quedan marcadas para revisar.
 antes: >-
-  Llega la lista del proveedor y alguien copia precios celda por celda. Los números del mes salen de tres planillas
+  Llega la lista del proveedor y alguien copia los precios celda por celda. El resumen del mes sale de tres planillas
   distintas y nadie sabe cuál es la última.
 despues: >-
-  La actualización corre sola y marca lo que cambió. Los números salen de un solo lugar y los ves en un tablero, sin
-  armar nada a mano.
-plazo: Por etapas; el plazo de cada una se define en el diagnóstico
+  La lista se actualiza automáticamente y marca qué cambió. La persona que antes cargaba los datos ahora los controla,
+  con aviso cuando algo no coincide. El resumen del mes sale de un solo lugar.
+plazo: Por etapas. El plazo de cada una figura en la propuesta
 precio: tras-diagnostico
 firma: planilla
 orden: 2
 preguntas:
   - pregunta: ¿Tengo que dejar de usar Excel?
     respuesta: >-
-      No. Si la planilla te sirve, la automatización trabaja con ella. Solo proponemos cambiarla cuando ya no alcanza.
+      No. Si tu planilla funciona, la automatización trabaja sobre ella. Cambiarla se propone únicamente cuando ya no
+      alcanza.
   - pregunta: ¿Qué pasa si el proveedor cambia el formato de la lista?
     respuesta: >-
-      La automatización lo detecta y avisa en lugar de cargar datos mal. Ajustar el formato nuevo es parte del soporte.
+      La automatización detecta el cambio y avisa, en lugar de cargar datos incorrectos. Adaptarla al formato nuevo
+      forma parte del soporte.
+  - pregunta: ¿Se pueden cargar los pedidos que llegan por WhatsApp o por mail?
+    respuesta: >-
+      Sí. Qué se carga, desde dónde y con qué controles se define en la propuesta.
   - pregunta: ¿Quién ve mis datos?
     respuesta: >-
-      Vos y quien vos digas. Las cuentas y los datos quedan a tu nombre, y yo accedo solo mientras trabajamos.
-tituloSeo: Automatización de planillas y tableros para pymes | Pobit
+      Vos y las personas que autorices. Las cuentas y los datos quedan a tu nombre, y Pobit accede únicamente mientras
+      dura el proyecto o el soporte.
+tituloSeo: Automatización de planillas y reportes | Pobit
 descripcion: >-
-  Las planillas se actualizan solas y ves en un tablero qué pasa en tu negocio. Para pymes de Córdoba, por etapas y
-  con un resultado acordado.
+  Automatización de planillas para pymes de Córdoba: listas de proveedores, carga de pedidos y el resumen del mes. Se
+  cotiza por etapas.
 ---

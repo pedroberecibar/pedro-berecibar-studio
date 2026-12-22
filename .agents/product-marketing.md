@@ -1,7 +1,7 @@
 # Contexto de marketing: Pobit
 
-**Versión del documento:** v1
-**Última actualización:** 2026-12-16
+**Versión del documento:** v2
+**Última actualización:** 2026-12-22
 
 > **Repo público.** Este documento no lleva precios, nombres de competidores ni datos de clientes. Los montos, la investigación de competidores y el inventario de proyectos están en el repo privado. Las frases marcadas como *hipótesis* se confirman o se corrigen con las charlas de validación con comercios.
 
@@ -141,10 +141,15 @@ En el sitio se publica el "desde" del piloto y del soporte.
 | Término | Qué significa |
 |---|---|
 | Piloto | El paquete de entrada: un proceso, plazo y precio cerrados |
-| Criterio de aceptación | El número que se acuerda antes de empezar para decir que funcionó |
+| Criterio de aceptación | Término interno: el número que se acuerda antes de empezar para decir que funcionó. En el texto visible se dice "resultado acordado por escrito" |
 | Derivar | Pasarle la consulta a una persona, con aviso |
 | Reporte semanal | Consultas atendidas, derivadas y productos más consultados |
-| Diagnóstico | Una charla gratuita de 20 minutos para ver si hay un caso |
+| Diagnóstico | Nombre interno de la reunión inicial |
+| Reunión inicial | 20 minutos sin costo para ver si hay un caso. El botón dice "Agendá una reunión sin costo" |
+| Relevamiento | Revisar las planillas o el sistema con la persona que hace la tarea |
+| Propuesta | Una página con alcance, plazo y precio |
+| Alcance | Qué se resuelve y qué queda afuera |
+| Resultado acordado | Lo que el sistema tiene que cumplir, escrito antes de empezar |
 
 ## Valores de marca (*propuestos*, a confirmar por Pedro)
 
@@ -172,23 +177,16 @@ En el sitio se publica el "desde" del piloto y del soporte.
 
 ## Voz
 
-| Atributo | Qué significa | Qué no significa | Línea de ejemplo (propuesta) |
-|---|---|---|---|
-| Directo | Frases cortas, se dice primero qué hacés y cuánto sale | Seco o cortante | "Tu WhatsApp contesta precio y stock solo. Cada lunes ves cuántas consultas atendió." |
-| Rioplatense y cercano | Voseo, palabras de mostrador, sin anglicismos | Chabacano ni con chistes forzados | "Si no cumple lo que acordamos, lo arreglo sin cobrarte." |
-| Concreto | Números, ejemplos del rubro, el antes y el después | Lleno de datos técnicos | "Antes: [las horas que medimos en tu negocio] contestando a mano. Después: se contesta solo y vos ves qué te preguntaron." (el número sale siempre de una medición real) |
-| Honesto sobre los límites | Dice qué no hace y cuándo no conviene | Inseguro o lleno de peros | "Si no tenés una lista de precios, primero armamos eso. El bot viene después." |
-
-**Tono según el contexto:**
-- **Soporte:** primero la respuesta; si fue culpa nuestra, se dice en la primera línea.
-- **Lanzamiento:** qué hay de nuevo, para quién y un dato.
-- **Errores:** qué pasó y qué hacer, en dos frases.
-- **Ventas y prospección:** como un comerciante que le escribe a otro. Corto y con un solo pedido.
-- **Redes:** la voz de Pedro, con opiniones y casos.
-
-**Términos propios:** "piloto", "criterio de aceptación", "reporte semanal".
-
-**Nunca usar:** las palabras de la sección "Lenguaje del cliente", porque son las que hacen sonar a humo y a texto de IA.
+1. **Atributos:** claro, preciso, profesional y cercano, honesto sobre los límites.
+2. **Registro:** voseo y oraciones completas, con el tono de un proveedor que firma un compromiso. Como un estudio contable serio que tutea; sin "usted" y sin modismos de mostrador.
+3. **Persona:** el servicio y el método van en impersonal o con "Pobit" como sujeto. "Yo" solo en la presentación, el contacto y quién responde. Nunca "nosotros" ni "equipo".
+4. **Títulos:** sustantivos o afirmaciones informativas, sin punto final, con un dato propio cuando se pueda. Una pregunta por página como máximo. En los servicios, el título es el nombre del servicio.
+5. **Bajadas y cuerpo:** hasta dos oraciones de 20 palabras o menos, con sujeto explícito. Primero el dato (precio, plazo, garantía, Córdoba), después el adjetivo, si hace falta.
+6. **Promesas:** "automáticamente" va siempre con la derivación a una persona en la misma oración o en la siguiente. Precio, garantía y alcance se escriben como condición escrita, con cifras exactas.
+7. **CTA:** imperativo + lo que se obtiene: "Agendá una reunión sin costo", "Consultá por WhatsApp".
+8. **Términos del método que se quedan, explicados al lado:** reunión inicial, relevamiento, propuesta, alcance, resultado acordado, documentación, piloto, a tu nombre.
+9. **Palabras a usar:** consultas, precio y stock, lista de precios, planilla, sistema de gestión, reporte semanal, derivar, plazo, precio cerrado, garantía, por escrito, comercio, pyme, Córdoba.
+10. **Palabras a evitar:** coloquiales (arrancar, que ande, te come tiempo, armo, dale, charla, sin cobrarte, escribime). De categoría (soluciones, innovador, potenciar, transformación digital, 24/7). Técnicas en texto al cliente (criterio de aceptación, monitoreo, control de errores, datos históricos, agentes de IA, dashboard). "Solo" como sinónimo de "automáticamente".
 
 ## Pruebas
 
@@ -212,7 +210,7 @@ En el sitio se publica el "desde" del piloto y del soporte.
 
 **Objetivo del negocio:** cerrar los 3 primeros pilotos en los 90 días siguientes al lanzamiento.
 
-**Acción de conversión:** agendar el diagnóstico gratuito de 20 minutos (por formulario, WhatsApp o agenda).
+**Acción de conversión:** agendar la reunión inicial de 20 minutos (internamente, el diagnóstico), por formulario, WhatsApp o agenda.
 
 **Métricas:** diagnósticos agendados por mes, tasa de visita a contacto y tiempo de contacto a propuesta. Todavía no hay datos: el sitio no se lanzó.
 
@@ -228,4 +226,5 @@ En el sitio se publica el "desde" del piloto y del soporte.
 ## Historial de cambios
 
 *Del más nuevo al más viejo.*
+- v2 (2026-12-22): voz más profesional (reemplaza la sección Voz), glosario y acción de conversión con "reunión inicial", y "diagnóstico" como nombre interno.
 - v1 (2026-12-16): contexto inicial, armado a partir del posicionamiento (T2.1), el ERS y la investigación de competidores.

@@ -40,6 +40,18 @@ describe("contenido de servicios", () => {
     });
   });
 
+  it.each(archivos)("%s falla sin el nombre completo", (archivo) => {
+    const datos = frontmatter(readFileSync(join(carpeta, archivo), "utf-8")) as Record<string, unknown>;
+    const sinNombre = { ...datos };
+    delete sinNombre.nombre;
+    const r = esquemaServicio.safeParse(sinNombre);
+    expect(r.success ? [] : r.error.issues.map((i) => i.path.join("."))).toEqual(["nombre"]);
+  });
+
+  it.each(archivos)("%s no publica datos pendientes", (archivo) => {
+    expect(readFileSync(join(carpeta, archivo), "utf-8")).not.toContain("[FALTA");
+  });
+
   it("los órdenes no se repiten", () => {
     const ordenes = archivos.map((a) => esquemaServicio.parse(frontmatter(readFileSync(join(carpeta, a), "utf-8"))).orden);
     expect(new Set(ordenes).size).toBe(ordenes.length);
@@ -48,7 +60,7 @@ describe("contenido de servicios", () => {
 
 describe("esquema de servicio", () => {
   const minimo = {
-    titulo: "x", problema: "x", entregables: ["x"], orden: 1, resultado: "x", resumen: "x",
+    nombre: "x", titulo: "x", problema: "x", entregables: ["x"], orden: 1, resultado: "x", resumen: "x",
     paraQuien: "x", comoSeMide: "x", antes: "x", despues: "x", plazo: "x",
     precio: "tras-diagnostico", firma: "planilla", tituloSeo: "x", descripcion: "x",
   };
@@ -56,6 +68,9 @@ describe("esquema de servicio", () => {
     const d = esquemaServicio.parse(minimo);
     expect(d.noIncluye).toEqual([]);
     expect(d.preguntas).toEqual([]);
+  });
+  it("rechaza un nombre vacío", () => {
+    expect(esquemaServicio.safeParse({ ...minimo, nombre: "" }).success).toBe(false);
   });
   it("rechaza un título SEO de más de 60 caracteres", () => {
     expect(esquemaServicio.safeParse({ ...minimo, tituloSeo: "a".repeat(61) }).success).toBe(false);

@@ -38,7 +38,7 @@ test.describe("JSON-LD", () => {
     expect(tipos(grafo)).toEqual(["WebSite", "ProfessionalService", "Person", "Service", "BreadcrumbList"]);
 
     const servicio = grafo.find((n) => n["@type"] === "Service")!;
-    expect(servicio.serviceType).toBe("Consultas por WhatsApp");
+    expect(servicio.serviceType).toBe("Bot de WhatsApp para consultas de precio y stock");
     expect(servicio.provider).toEqual({ "@id": "https://pobit.com.ar/#negocio" });
     expect(servicio.offers).toMatchObject({ "@type": "Offer", priceSpecification: { priceCurrency: "USD" } });
 

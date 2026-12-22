@@ -1,52 +1,54 @@
 ---
-titulo: Consultas por WhatsApp
-problema: "Me paso el día contestando lo mismo por WhatsApp."
-resultado: Tu WhatsApp responde precio y stock solo, y te pasa lo que no sabe.
+nombre: Bot de WhatsApp para consultas de precio y stock
+titulo: Bot de WhatsApp
+problema: Para cuando las mismas preguntas de precio y stock ocupan el día y algunas quedan sin respuesta.
+resultado: Responde las consultas de precio y stock con tu lista y deriva a una persona lo que no puede resolver.
 resumen: >-
-  Conecto el WhatsApp de tu comercio con tu lista de precios y tu stock, en la planilla o el sistema que ya usás.
-  Las consultas de precio y disponibilidad se responden solas, lo demás pasa a una persona con aviso y cada lunes
-  recibís un reporte. Es un piloto de 3 semanas en Córdoba, con un número acordado para decir que funciona.
+  Bot de WhatsApp para comercios y distribuidoras de Córdoba. Responde las consultas de precio y stock con los datos
+  de tu planilla o tu sistema de gestión. Lo que no puede resolver lo deriva a una persona, con aviso. Cada lunes
+  recibís un reporte. Piloto de 3 semanas con garantía.
 paraQuien: >-
-  Para comercios y distribuidoras que venden por WhatsApp y tienen los precios y el stock en una planilla o en un
-  sistema de gestión. No es para mensajes masivos ni para campañas de publicidad.
+  Para comercios y distribuidoras que venden por WhatsApp, con precios y stock en una planilla o un sistema de
+  gestión. No está pensado para mensajes masivos ni campañas de publicidad.
 entregables:
   - El bot conectado al WhatsApp de tu comercio
-  - Precios y stock leídos de tu planilla o tu sistema
-  - Pase a una persona, con aviso, cuando el bot no sabe
-  - El reporte de cada lunes
+  - Precios y stock leídos de tu planilla o tu sistema de gestión
+  - Derivación a una persona, con aviso, cuando el bot no puede responder
+  - Un reporte de consultas cada lunes
   - Una hora de capacitación para vos o tu encargado
+  - "Toma de pedidos: el bot anota el pedido y lo pasa a una persona para confirmar. Si querés que quede cargado en tu planilla o tu sistema, se suma al alcance."
 noIncluye:
   - Armar la lista de productos si todavía no existe
   - Mensajes masivos o campañas
-  - El costo de WhatsApp Business y de la IA, que se paga aparte y al costo
+  - El costo de WhatsApp Business y del servicio de IA, que se paga aparte y sin recargo
 comoSeMide: >-
-  Antes de empezar acordamos un número. Por ejemplo: en la tercera semana, al menos 6 de cada 10 consultas de precio
-  y stock se responden sin que intervenga nadie, y el resto pasa a una persona en menos de 5 minutos.
+  Antes de empezar se fija un resultado por escrito. Por ejemplo: en la tercera semana, el bot responde al menos 6 de
+  cada 10 consultas de precio y stock. El resto llega a una persona en menos de 5 minutos.
 antes: >-
-  Las consultas llegan todo el día. Alguien deja lo que está haciendo, busca el precio en la planilla y contesta.
-  Las que entran de noche o en un día cargado esperan, y algunas no se contestan.
+  Las consultas llegan todo el día. Alguien deja lo que está haciendo, busca el precio en la planilla y responde. Las
+  que entran de noche o en un día cargado esperan, y algunas no se responden.
 despues: >-
-  Las preguntas de precio y stock se responden en el momento, con tu lista. Lo que el bot no sabe, como un envío o un
-  reclamo, le llega a una persona con aviso. El lunes ves qué se consultó y qué se respondió solo.
+  Las consultas de precio y stock se responden en el momento, con tu lista. Un envío, un reclamo o una consulta que no
+  está en la lista le llega a una persona, con aviso. Cada lunes ves qué se consultó.
 plazo: 3 semanas
 precio: publicado
 firma: celular
 orden: 1
 preguntas:
-  - pregunta: WhatsApp ya trae un bot. ¿Para qué necesito esto?
+  - pregunta: ¿Y si el bot le contesta cualquier cosa a un cliente?
     respuesta: >-
-      El de WhatsApp contesta en general, pero no sabe si tenés un producto ni cuánto sale. Este lee tu lista de
-      precios y tu stock, te pasa lo que no puede resolver y cada lunes te muestra qué pasó.
-  - pregunta: ¿Y si le contesta cualquier cosa a un cliente?
-    respuesta: >-
-      Responde solo con lo que está en tu lista. Si la consulta no está ahí, o es un reclamo, se la pasa a una persona
-      y te avisa. Antes de prenderlo lo probamos juntos con consultas reales.
+      El bot responde únicamente con lo que figura en tu lista. Si la consulta no está ahí, o es un reclamo, la deriva
+      a una persona y te avisa. Antes de activarlo, se prueba con consultas reales de tu comercio.
   - pregunta: ¿Funciona con mi sistema de gestión?
     respuesta: >-
-      Depende de cómo se puedan leer los precios y el stock. Eso lo vemos en el diagnóstico. Si no se puede leer
-      directo, trabajamos con una planilla que se actualiza desde el sistema.
+      Depende de si el sistema permite leer precios y stock, y eso se revisa en la reunión inicial. Si no lo permite,
+      se usa una planilla que se actualiza desde el sistema.
+  - pregunta: ¿El bot puede tomar pedidos?
+    respuesta: >-
+      El bot anota el pedido y lo pasa a una persona para confirmar. Si querés que quede cargado en tu planilla o tu
+      sistema, se suma al alcance.
 tituloSeo: Bot de WhatsApp para comercios en Córdoba | Pobit
 descripcion: >-
-  Tu WhatsApp responde precio y stock con tu lista y te pasa lo que no sabe. Piloto de 3 semanas con precio cerrado
-  y garantía.
+  Bot de WhatsApp que responde precio y stock con tu lista y deriva el resto a una persona. Piloto de 3 semanas con
+  precio cerrado y garantía.
 ---
