@@ -97,6 +97,7 @@ test.describe("con movimiento", () => {
       "[data-mov=paso] [data-linea]": "background-size",
       "[data-mov=barras] [data-barra]": "transform",
       "[data-mov=barras] [data-marcar]": "background-size",
+      "[data-mov=tarjeta]": "opacity,transform",
       "[data-mov=tildes] svg path": "stroke-dashoffset",
       "[data-mov=fila] > a": "opacity,transform",
       "[data-mov=banda]": "clip-path",
@@ -152,9 +153,41 @@ test.describe("con movimiento", () => {
     await page.goto("/");
     const precio = page.locator('#precio [data-mov="precio"]');
     await precio.scrollIntoViewIfNeeded();
-    await expect(precio).toHaveText("USD 400");
+    await expect(precio).toHaveText(/^\s*USD\s+400\s*$/);
+    // El monto y la garantía salen de src/data/oferta.ts y se arman dentro de la frase.
+    await expect(page.locator("#precio")).toContainText("hasta 2 semanas más. Si aun así no se cumple, se devuelve la mitad del precio del piloto.");
     await expect(page.locator("#precio [data-contar]")).toHaveCount(0);
     await expect(page.locator(".conteo-capa")).toHaveCount(0);
+  });
+
+  test("la tarjeta de precio pasa de plana a flotante, siempre a la vista, y después dibuja sus tildes", async ({ page }) => {
+    await page.goto("/");
+    const tarjeta = page.locator("#precio [data-mov=tarjeta]");
+    const estado = () =>
+      tarjeta.evaluate((el) => ({
+        opacidad: getComputedStyle(el).opacity,
+        corrida: new DOMMatrix(getComputedStyle(el).transform).f,
+        sombra: getComputedStyle(el, "::after").opacity,
+      }));
+    expect(await estado()).toEqual({ opacidad: "1", corrida: 16, sombra: "0" });
+    const espera = await tarjeta
+      .locator("[data-mov=tildes] svg path")
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).transitionDelay));
+    expect(espera).toBeGreaterThan(0.4);
+
+    await recorrer(page);
+    await esperarAnimaciones(page);
+    expect(await estado()).toEqual({ opacidad: "1", corrida: 0, sombra: "1" });
+  });
+
+  test("las preguntas no tienen aparición: solo se mueve el acordeón", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#preguntas details")).toHaveCount(4);
+    await expect(page.locator("#preguntas [data-mov], #preguntas [data-escena]")).toHaveCount(0);
+    for (const s of await page.locator("#preguntas summary").all()) {
+      expect((await s.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(56);
+    }
   });
 
   test("el encabezado se compacta al bajar sin cambiar de alto", async ({ page }) => {
