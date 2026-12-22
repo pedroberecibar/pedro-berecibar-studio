@@ -97,7 +97,7 @@ test.describe("con movimiento", () => {
       "[data-mov=tildes] svg path": "stroke-dashoffset",
       "[data-mov=fila] > a": "opacity,transform",
       "[data-mov=banda]": "clip-path",
-      "[data-mov=contraste] > :last-child > *": "opacity,transform",
+      "[data-mov=contraste] > :last-child": "clip-path",
     };
     await page.addInitScript((selectores) => {
       const w = window as unknown as { __corren: Record<string, string[]> };
@@ -232,7 +232,7 @@ test.describe("transiciones entre páginas", () => {
     await expect(page.locator("html")).toHaveAttribute("data-mov", "pleno");
 
     // La firma de la fila y la de la subpágina llevan el mismo nombre de transición.
-    const nombreFila = await page.locator("[data-mov=fila] .area-firma").first().evaluate((el) => getComputedStyle(el).viewTransitionName);
+    const nombreFila = await page.locator("[data-mov=fila] [data-firma]").first().evaluate((el) => getComputedStyle(el).viewTransitionName);
     expect(nombreFila).toBe("firma-consultas-por-whatsapp");
 
     // Anota qué anima el cruce de la página completa.
@@ -253,6 +253,20 @@ test.describe("transiciones entre páginas", () => {
       };
       requestAnimationFrame(mirar);
     });
+    // Anota qué firmas viajan como pieza propia en el cruce.
+    await page.evaluate(() => {
+      const w = window as unknown as { __firmas: string[] };
+      w.__firmas = [];
+      const mirar = () => {
+        for (const a of document.getAnimations()) {
+          const nombre = /^::view-transition-group\((firma-.+)\)$/.exec((a.effect as KeyframeEffect | null)?.pseudoElement ?? "")?.[1];
+          if (nombre && !w.__firmas.includes(nombre)) w.__firmas.push(nombre);
+        }
+        requestAnimationFrame(mirar);
+      };
+      requestAnimationFrame(mirar);
+    });
+    const firmas = () => page.evaluate(() => (window as unknown as { __firmas: string[] }).__firmas);
     await page.getByRole("link", { name: /Ver el servicio\s*: Bot de WhatsApp para consultas de precio y stock/ }).click();
     await expect(page).toHaveURL(/\/servicios\/consultas-por-whatsapp\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -267,6 +281,9 @@ test.describe("transiciones entre páginas", () => {
     // El cruce es solo opacidad: sin desenfoque de pantalla completa.
     await expect.poll(() => page.evaluate(() => (window as unknown as { __cruce: string[] }).__cruce)).toEqual(["opacity"]);
 
+    // Solo se transforma la firma elegida, no las tres.
+    expect(await firmas()).toEqual(["firma-consultas-por-whatsapp"]);
+
     // Todo ocurrió dentro de la misma página: el marcador sigue ahí.
     expect(await page.evaluate(() => (window as unknown as { __marca?: number }).__marca)).toBe(1);
 
@@ -276,6 +293,37 @@ test.describe("transiciones entre páginas", () => {
     await page.goBack();
     await expect(page).toHaveURL(/\/servicios\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("el encabezado compacto no salta al cambiar de página", async ({ page }) => {
+    await page.goto("/servicios/sistemas-a-medida");
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+    await expect(page.locator("#encabezado")).toHaveAttribute("data-compacto", "");
+    await page.evaluate(() => {
+      document.addEventListener("astro:after-swap", () => {
+        const e = document.getElementById("encabezado")!;
+        (window as unknown as { __llega: boolean }).__llega = e.hasAttribute("data-compacto");
+      });
+    });
+
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
+    await expect(page).toHaveURL(/\/servicios\/?$/);
+    // Llega como estaba y después se abre, porque la página nueva arranca arriba.
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __llega?: boolean }).__llega)).toBe(true);
+    await expect(page.locator("#encabezado")).not.toHaveAttribute("data-compacto", "");
+  });
+
+  test("si su fila queda fuera de la pantalla, la firma no viaja", async ({ page }) => {
+    await page.goto("/servicios/sistemas-a-medida");
+    await page.evaluate(() => {
+      document.addEventListener("astro:after-swap", () => {
+        const fila = document.querySelector<HTMLElement>('[data-firma="sistemas-a-medida"]')!;
+        (window as unknown as { __nombre: string }).__nombre = getComputedStyle(fila).viewTransitionName;
+      });
+    });
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
+    // La fila de sistemas es la tercera: a 1280×800 queda abajo de la primera pantalla.
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __nombre?: string }).__nombre)).toBe("none");
   });
 
   test("el menú del celular abre y cierra con movimiento y no se acumulan listeners al navegar", async ({ page }) => {

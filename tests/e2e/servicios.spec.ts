@@ -21,7 +21,7 @@ const servicios = [
     bajada: "Actualiza tus planillas automáticamente",
     apoyo: "Para cuando la lista del proveedor se copia a mano",
     soporte: /con condiciones que se acuerdan en la propuesta/,
-    precio: /Se cotiza después del diagnóstico/,
+    precio: /Se cotiza después del relevamiento/,
   },
   {
     slug: "sistemas-a-medida",
@@ -29,7 +29,7 @@ const servicios = [
     bajada: "Un sistema para pedidos, stock, turnos u órdenes de trabajo",
     apoyo: "Para cuando cada persona lleva su propia planilla",
     soporte: /con condiciones que se acuerdan en la propuesta/,
-    precio: /Se cotiza después del diagnóstico/,
+    precio: /Se cotiza después del relevamiento/,
   },
 ];
 
@@ -109,6 +109,24 @@ for (const { nombre, width, height } of viewports) {
         await expect(page.getByRole("region", { name: "Otros servicios" }).locator(`a[href="/servicios/${s.slug}"]`)).toHaveCount(0);
 
         await sinViolacionesDeAxe(page);
+      });
+
+      test(`/servicios/${s.slug}: promesa y antes y después`, async ({ page }) => {
+        await page.goto(`/servicios/${s.slug}`);
+        await expect(page.getByRole("main").getByRole("link", { name: "Agendá una reunión sin costo" })).toHaveAttribute(
+          "href",
+          "#contacto",
+        );
+        await expect(page.locator('a[href="#alcance"]')).toContainText(
+          s.slug === "consultas-por-whatsapp" ? "Piloto de 3 semanas desde USD 400" : "Se cotiza por etapas",
+        );
+        await expect(page.locator("#alcance")).toHaveCount(1);
+
+        const contraste = page.getByRole("region", { name: "Antes y después" });
+        await expect(contraste.getByRole("heading", { level: 3 })).toHaveText(["Antes", "Después"]);
+        // El resaltador marca una frase de "después": si el texto del servicio cambia, este test avisa.
+        await expect(contraste.locator("mark")).toHaveCount(1);
+        await expect(page.getByRole("main")).not.toContainText(/diagnóstico|sin cobrarte/);
       });
     }
   });

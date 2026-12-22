@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { oferta } from "../data/oferta";
-import { formatearEntero, numeroEnTexto, retrasoEscalonado, salidaCubica, salidaExponencial, valorDeConteo } from "./movimiento";
+import { formatearEntero, numeroEnTexto, retrasoEscalonado, salidaCubica, salidaExponencial, valorDeConteo, firmaDelCruce } from "./movimiento";
 
 describe("salidaExponencial", () => {
   it("va de 0 a 1 y no baja nunca", () => {
@@ -102,5 +102,26 @@ describe("valorDeConteo", () => {
       expect(v).toBeGreaterThanOrEqual(anterior);
       anterior = v;
     }
+  });
+});
+
+describe("firmaDelCruce", () => {
+  const sistemas = "/servicios/sistemas-a-medida";
+
+  it("al entrar a un servicio, viaja la suya, venga de donde venga", () => {
+    expect(firmaDelCruce("/", sistemas, false)).toBe("sistemas-a-medida");
+    expect(firmaDelCruce("/servicios", `${sistemas}/`, false)).toBe("sistemas-a-medida");
+    expect(firmaDelCruce("/servicios/consultas-por-whatsapp", sistemas, false)).toBe("sistemas-a-medida");
+  });
+
+  it("al volver al índice o con atrás, viaja la de la página que se deja", () => {
+    expect(firmaDelCruce(sistemas, "/servicios/", false)).toBe("sistemas-a-medida");
+    expect(firmaDelCruce(sistemas, "/", true)).toBe("sistemas-a-medida");
+  });
+
+  it("entre páginas sin servicio, o yendo a la home desde un link, no viaja ninguna", () => {
+    expect(firmaDelCruce("/", "/servicios", false)).toBeNull();
+    expect(firmaDelCruce("/servicios", "/", true)).toBeNull();
+    expect(firmaDelCruce(sistemas, "/", false)).toBeNull();
   });
 });
