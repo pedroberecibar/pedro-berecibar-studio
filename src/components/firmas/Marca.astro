@@ -23,7 +23,7 @@ const { anima = false, retraso = 0 } = Astro.props;
   }
   .anima {
     background-size: 0% 100%;
-    animation: marcar 0.7s var(--ease-salida) both;
+    animation: marcar var(--duration-barrido) var(--ease-morph) both;
     animation-delay: var(--r);
   }
   @keyframes marcar {
