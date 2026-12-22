@@ -26,7 +26,9 @@ const { anima = false, retraso = 0 } = Astro.props;
     animation: marcar var(--duration-barrido) var(--ease-morph) both;
     animation-delay: var(--r);
   }
+  /* Hasta que pasa el marcador, el texto lleva el color de lo que lo rodea: sobre la burbuja verde, el oscuro no se lee. */
   @keyframes marcar {
+    from { color: inherit; }
     to { background-size: 100% 100%; }
   }
 </style>

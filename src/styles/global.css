@@ -291,13 +291,14 @@
     clip-path: inset(0 0 100% 0);
   }
 
-  /* Banda de cierre: el verde se abre desde adentro hasta tomar todo el ancho. */
+  /* Banda de cierre: el verde se abre desde adentro hasta tomar todo el ancho. El recorte lateral es menor que el margen
+     del contenido, así nunca corta el título. */
   [data-mov="banda"] {
     clip-path: inset(0 0 0 0);
-    transition: clip-path var(--duration-escena) var(--ease-morph);
+    transition: clip-path var(--duration-escena) var(--ease-salida);
   }
   .mov-listo [data-mov="banda"]:not(.visto) {
-    clip-path: inset(12% 5% 0 5% round 28px);
+    clip-path: inset(12% min(5%, 1rem) 0 min(5%, 1rem) round 28px);
   }
 }
 
