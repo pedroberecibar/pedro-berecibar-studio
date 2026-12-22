@@ -300,7 +300,8 @@
   [data-mov="tarjeta"]::after {
     content: "";
     position: absolute;
-    inset: 0;
+    /* Llega hasta el borde de 1px: con 0, la sombra lo pinta y lo ensucia. */
+    inset: -1px;
     border-radius: inherit;
     box-shadow: var(--shadow-flotante);
     pointer-events: none;

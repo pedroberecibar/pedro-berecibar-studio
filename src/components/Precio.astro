@@ -58,7 +58,7 @@ const [moneda, monto] = oferta.piloto.desde.split(" ");
         </div>
         <div class="border-t border-linea px-5 py-7 sm:p-10 lg:border-l lg:border-t-0">
           <h4 class="font-display text-base font-bold">Incluye</h4>
-          <ul class="mt-4 space-y-3" data-mov="tildes" data-escalonar data-paso="130" data-tope="650">
+          <ul class="mt-4 space-y-3" data-mov="tildes" data-umbral="0.5" data-escalonar data-paso="130" data-tope="650">
             {
               incluye.map((t) => (
                 <li class="flex gap-3 leading-snug">
