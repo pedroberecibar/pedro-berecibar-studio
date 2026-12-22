@@ -26,13 +26,19 @@ async function esperarAnimaciones(page: Page) {
   );
 }
 
-// Espera larga a propósito: con la máquina cargada, 3 s de animación pueden tardar más de 5 s de reloj. Lo que dura la
+// Sin animaciones pendientes adentro ni un conteo en curso. Espera larga a propósito: con la máquina cargada, 3 s de animación pueden tardar más de 5 s de reloj. Lo que dura la
 // charla se mide aparte, con los tiempos declarados.
 async function esperarAnimacionesDe(pieza: Locator) {
   await expect
-    .poll(() => pieza.evaluate((el) => el.getAnimations({ subtree: true }).every((a) => a.playState === "finished")), {
-      timeout: 15_000,
-    })
+    .poll(
+      () =>
+        pieza.evaluate(
+          (el) =>
+            el.querySelector(".conteo-capa") === null &&
+            el.getAnimations({ subtree: true }).every((a) => a.playState === "finished"),
+        ),
+      { timeout: 15_000 },
+    )
     .toBe(true);
 }
 
@@ -220,6 +226,44 @@ test.describe("con movimiento", () => {
     // Sin bajar: la ficha todavía no se ve entera, pero la respuesta llega igual.
     await expect(page.locator(".ficha")).not.toHaveClass(/visto/);
     await expect(page.locator("[data-escena] .msg-bot").first()).toHaveCSS("opacity", "1");
+  });
+
+  test("el reporte se mide: la cifra cuenta hasta 143 y después pasa el resaltador", async ({ page }) => {
+    await page.goto("/");
+    const hoja = page.locator('[data-mov="barras"]');
+    const cifra = hoja.locator("[data-contar]");
+    await expect(page.locator("html")).toHaveClass(/mov-listo/);
+    // Anota lo que muestra la cifra mientras cuenta y cuándo arranca cada pieza.
+    await page.evaluate(() => {
+      const w = window as unknown as { __conteo: number[]; __orden: string[] };
+      w.__conteo = [];
+      w.__orden = [];
+      const el = document.querySelector("[data-mov=barras]")!;
+      new MutationObserver(() => {
+        const capa = el.querySelector(".conteo-capa");
+        if (capa) w.__conteo.push(Number(capa.textContent));
+      }).observe(el, { subtree: true, childList: true, characterData: true });
+      el.addEventListener("transitionstart", (e) => {
+        const t = e.target as Element;
+        w.__orden.push(t.matches("[data-barra]") ? "barra" : (t.textContent ?? "").trim());
+      });
+    });
+    await hoja.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(hoja).toHaveClass(/visto/);
+    await esperarAnimacionesDe(hoja);
+
+    const { conteo, orden } = await page.evaluate(() => {
+      const w = window as unknown as { __conteo: number[]; __orden: string[] };
+      return { conteo: w.__conteo, orden: w.__orden };
+    });
+    // Cuenta de menor a mayor, pasa por valores intermedios y termina justo en 143.
+    expect(conteo.length).toBeGreaterThan(3);
+    expect(conteo).toEqual([...conteo].sort((a, b) => a - b));
+    expect(conteo[0]).toBeLessThan(143);
+    expect(conteo.at(-1)).toBe(143);
+    await expect(cifra).toHaveText("143");
+    await expect(page.locator(".conteo-capa")).toHaveCount(0);
+    expect(orden).toEqual([...Array(7).fill("barra"), "respondidas por el bot", "Cemento 50 kg"]);
   });
 
   test("el precio no cuenta: aparece con su valor", async ({ page }) => {

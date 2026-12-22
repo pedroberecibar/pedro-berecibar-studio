@@ -266,9 +266,9 @@
   .mov-listo [data-mov="barras"]:not(.visto) [data-barra] {
     transform: scaleY(0);
   }
-  /* Lo más consultado se marca con el resaltador cuando las barras terminan de subir. */
+  /* El resaltador pasa cuando la medición terminó; --m dice cuándo le toca a cada marca. */
   [data-marcar] {
-    transition: background-size var(--duration-barrido) var(--ease-morph) 1100ms;
+    transition: background-size var(--duration-barrido) var(--ease-morph) var(--m, 1100ms);
   }
   .mov-listo [data-mov="barras"]:not(.visto) [data-marcar] {
     background-size: 0% 100%;

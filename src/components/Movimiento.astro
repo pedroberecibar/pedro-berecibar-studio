@@ -11,7 +11,7 @@
 // Atributos para los componentes:
 // - data-mov="<tipo>" o data-escena: la pieza que aparece. Recibe .visto una sola vez.
 // - data-umbral="0.4": arranca cuando se ve esa parte de la pieza (para las piezas grandes). Sin el atributo, 0.1.
-// - data-contar: el número cuenta desde 0. Solo para mediciones.
+// - data-contar: el número cuenta desde 0, en la pieza que aparece o adentro de ella. Solo para mediciones.
 ---
 
 <script>
@@ -83,7 +83,10 @@
   async function revelar(el: HTMLElement): Promise<void> {
     if (el.hasAttribute("data-escena")) await esperarTransicion();
     el.classList.add("visto");
-    if (el.hasAttribute("data-contar") && !quieto()) contar(el);
+    if (!quieto()) {
+      if (el.hasAttribute("data-contar")) contar(el);
+      el.querySelectorAll<HTMLElement>("[data-contar]").forEach(contar);
+    }
   }
 
   // Los hijos de un contenedor con data-escalonar reciben un retraso creciente en --r, con un tope total.
