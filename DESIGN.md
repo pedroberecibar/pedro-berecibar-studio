@@ -263,7 +263,7 @@ Profundidad corta y ambiental, teñida con la tinta (rgb 16 32 27). Las superfic
 
 - **Píldora** (999px): todos los botones, chips y números de paso.
 - **Tarjeta** (20px): tarjetas, figura del reporte, marco de foto. La tarjeta solapada del hero usa 1.25rem (el mismo valor).
-- **Chico** (12px): callout de garantía. Las barras del gráfico usan 8px y las marcas de resaltado 6px.
+- **Chico** (12px): recuadro de garantía. Las barras del gráfico usan 8px y las marcas de resaltado 6px.
 - **Celular:** bisel de 2.4rem con pantalla interior de 1.95rem (radio concéntrico con 0.625rem de bisel).
 - **Burbujas:** 1.1rem con la esquina del lado del hablante cerrada a 0.35rem.
 - **Bordes:** 1px en línea (#dde3dc); el botón secundario usa tinta al 15%.
@@ -318,7 +318,7 @@ Bloque noche a todo el ancho, con h2 declaración en blanco. Los cuatro pasos va
 La hoja del signature a las 12 columnas sobre mostrador: la cifra a la izquierda, las barras al centro y "Lo más consultado" a la derecha. "Ejemplo con datos inventados" va dentro de la misma figura que la cifra. Sin fila de cifras de apoyo.
 
 ### La tarjeta de precio
-Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El precio va en `cifra`, la garantía en un recuadro brote, y "No incluye" visible y más chico.
+Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El número va en `cifra` y la moneda a 2rem; la garantía va en un recuadro brote, y "No incluye" visible y más chico.
 
 ### La persona con el contacto
 Bloque verde Pobit de cierre: foto real a la izquierda y, a la derecha, el título, dos líneas de bio y los botones. Sin foto queda solo el texto, sin recuadro provisorio.
@@ -338,6 +338,7 @@ Están en `@theme static` de `src/styles/global.css`.
 | Llegada | `--ease-salida` | `--duration-larga` 550ms | Filas, "después", texto del hero |
 | Charla | `--ease-charla` `cubic-bezier(0.2, 0.9, 0.3, 1)` | `--duration-charla` 220ms | Burbujas. Las pausas largas van entre mensaje y mensaje |
 | Medición | `--ease-medicion` `cubic-bezier(0.22, 1, 0.36, 1)` | `--duration-medicion` 900ms | Barras. El conteo dura 1200ms |
+| Profundidad | `--ease-salida` | `--duration-profundidad` 700ms | La tarjeta de precio, de plana a flotante |
 | Dibujo | `--ease-morph` `cubic-bezier(0.65, 0, 0.35, 1)` | `--duration-dibujo` 520ms | Tildes y líneas |
 | Barrido | `--ease-morph` | `--duration-barrido` 700ms | Resaltador |
 | Escena | `--ease-salida` | `--duration-escena` 900ms | Celular del hero, banda de cierre |
@@ -354,6 +355,7 @@ Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con e
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
 - **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve.
 - **Pasos del método:** el número aparece, su línea se llena hacia el paso siguiente (`background-size`) y el texto se descubre con `clip-path`. En escritorio se encadenan; en celular cada paso se dispara al llegar.
+- **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Precio:** no cuenta. El conteo (`data-contar`) se permite solo en mediciones.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
 - **Antes y después:** el "después" llega 300ms después.

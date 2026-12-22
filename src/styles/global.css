@@ -155,6 +155,7 @@
   --duration-dibujo: 520ms;
   --duration-barrido: 700ms;
   --duration-medicion: 900ms;
+  --duration-profundidad: 700ms;
   --duration-escena: 900ms;
   --duration-cruce: 280ms;
 
@@ -191,6 +192,7 @@
     --duration-media: 250ms;
     --duration-larga: 300ms;
     --duration-escena: 300ms;
+    --duration-profundidad: 300ms;
   }
 }
 
@@ -288,6 +290,36 @@
   }
   .mov-listo [data-mov="tildes"]:not(.visto) svg path[pathLength] {
     stroke-dashoffset: 1.08;
+  }
+
+  /* Precio: la tarjeta pasa de plana a flotante. La sombra es de un pseudo-elemento, así se anima solo su opacidad.
+     La tarjeta está siempre a la vista y el número no cambia. */
+  [data-mov="tarjeta"] {
+    transition: transform var(--duration-profundidad) var(--ease-salida);
+  }
+  [data-mov="tarjeta"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-flotante);
+    pointer-events: none;
+    transition: opacity var(--duration-profundidad) var(--ease-salida);
+  }
+  .mov-listo [data-mov="tarjeta"]:not(.visto) {
+    transform: translateY(var(--distancia-media));
+  }
+  .mov-listo [data-mov="tarjeta"]:not(.visto)::after {
+    opacity: 0;
+  }
+  /* Sus tildes esperan a que la tarjeta termine de subir. En celular la lista queda más abajo y llega después sola. */
+  .mov-listo [data-mov="tarjeta"]:not(.visto) [data-mov="tildes"] svg path[pathLength] {
+    stroke-dashoffset: 1.08;
+  }
+  @media (min-width: 64rem) {
+    [data-mov="tarjeta"] [data-mov="tildes"] svg path[pathLength] {
+      transition-delay: calc(var(--r, 0ms) + 450ms);
+    }
   }
 
   /* Índice de servicios: cada fila entra desde el costado. El divisor no se mueve.
