@@ -5,9 +5,9 @@ export const site = {
   bajada: "Automatización y software para pymes",
   autor: "Pedro Oscar Berecibar",
   email: "", // definir en S2
-  whatsapp: "", // definir en S2
+  whatsapp: "+54 9 351 248-2981",
   agenda: "", // definir en S2
-  linkedin: "", // definir en S2
+  linkedin: "https://www.linkedin.com/in/pedro-berecibar/",
   github: "", // definir en S2
   topicPortfolio: "portfolio",
 } as const;
