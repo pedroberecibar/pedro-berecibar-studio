@@ -14,6 +14,7 @@ const servicios = [
     apoyo: "Para cuando las mismas preguntas de precio y stock",
     soporte: /desde USD 80 por mes/,
     precio: /USD 400/,
+    marca: "se responden en el momento",
   },
   {
     slug: "automatizacion-y-tableros",
@@ -22,6 +23,7 @@ const servicios = [
     apoyo: "Para cuando la lista del proveedor se copia a mano",
     soporte: /con condiciones que se acuerdan en la propuesta/,
     precio: /Se cotiza después del relevamiento/,
+    marca: "se actualiza automáticamente y marca qué cambió",
   },
   {
     slug: "sistemas-a-medida",
@@ -30,6 +32,7 @@ const servicios = [
     apoyo: "Para cuando cada persona lleva su propia planilla",
     soporte: /con condiciones que se acuerdan en la propuesta/,
     precio: /Se cotiza después del relevamiento/,
+    marca: "El estado de un pedido se consulta sin preguntarle a nadie",
   },
 ];
 
@@ -125,7 +128,7 @@ for (const { nombre, width, height } of viewports) {
         const contraste = page.getByRole("region", { name: "Antes y después" });
         await expect(contraste.getByRole("heading", { level: 3 })).toHaveText(["Antes", "Después"]);
         // El resaltador marca una frase de "después": si el texto del servicio cambia, este test avisa.
-        await expect(contraste.locator("mark")).toHaveCount(1);
+        await expect(contraste.locator("mark")).toHaveText(s.marca);
         await expect(page.getByRole("main")).not.toContainText(/diagnóstico|sin cobrarte/);
       });
     }

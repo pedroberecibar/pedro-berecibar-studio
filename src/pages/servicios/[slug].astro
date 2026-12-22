@@ -24,7 +24,7 @@ const ligar = (texto: string) => texto.replace(/ (\S+)$/, "\u00a0$1");
 const hechoSolo: Record<string, string> = {
   "consultas-por-whatsapp": "se responden en el momento",
   "automatizacion-y-tableros": "se actualiza automáticamente y marca qué cambió",
-  "sistemas-a-medida": "cada persona ve lo que le corresponde",
+  "sistemas-a-medida": "El estado de un pedido se consulta sin preguntarle a nadie",
 };
 const frase = hechoSolo[servicio.id];
 const [antesDeLaFrase, despuesDeLaFrase] = frase && s.despues.includes(frase) ? s.despues.split(frase) : [s.despues];
