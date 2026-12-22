@@ -17,7 +17,7 @@
 ---
 
 <script>
-  import { formatearEntero, numeroEnTexto, retrasoEscalonado, valorDeConteo } from "../lib/movimiento";
+  import { firmaDelCruce, formatearEntero, numeroEnTexto, retrasoEscalonado, valorDeConteo } from "../lib/movimiento";
 
   // Dentro de body: <html> también lleva data-mov, con el modo.
   const SELECTOR_APARICIONES = "body [data-mov], body [data-escena]";
@@ -147,6 +147,35 @@
     );
     objetivos.forEach((el) => observador?.observe(el));
   }
+
+  // El cruce entre páginas transforma solo la firma elegida. Las demás se quedan sin nombre y van con el fundido.
+  // Además tiene que estar en pantalla al salir y al llegar: si no, entraría o saldría volando por encima del texto.
+  let elegida: string | null = null;
+  const firmaElegida = () => document.querySelector<HTMLElement>(`[data-firma="${elegida}"]`);
+  function aLaVista(el: Element): boolean {
+    const { top, bottom, height } = el.getBoundingClientRect();
+    return Math.min(bottom, window.innerHeight) - Math.max(top, 0) >= height * 0.4;
+  }
+  function nombrarFirmas(doc: Document): void {
+    doc.querySelectorAll<HTMLElement>("[data-firma]").forEach((el) => {
+      const esta = el.dataset.firma === elegida;
+      el.style.viewTransitionName = esta ? "" : "none";
+      // La fila donde aterriza llega ya a la vista: si entrara después, la tarjeta desaparecería al terminar el viaje.
+      if (esta) el.closest('[data-mov="fila"]')?.classList.add("visto");
+    });
+  }
+  document.addEventListener("astro:before-preparation", (e) => {
+    elegida = firmaDelCruce(e.from.pathname, e.to.pathname, e.navigationType === "traverse");
+    const partida = firmaElegida();
+    if (partida && !aLaVista(partida)) elegida = null;
+    nombrarFirmas(document);
+  });
+  document.addEventListener("astro:before-swap", (e) => nombrarFirmas(e.newDocument));
+  // La página nueva ya está puesta y con su scroll, y todavía no se capturó.
+  document.addEventListener("astro:after-swap", () => {
+    const llegada = firmaElegida();
+    if (llegada && !aLaVista(llegada)) llegada.style.viewTransitionName = "none";
+  });
 
   document.addEventListener("astro:page-load", iniciar);
   document.addEventListener("astro:before-swap", () => {

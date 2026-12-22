@@ -16,6 +16,16 @@ export function retrasoEscalonado(indice: number, paso = 70, tope = 420): number
   return Math.min(Math.round(indice * paso), tope);
 }
 
+/**
+ * Id del servicio cuya firma se transforma al cambiar de página, o null si no se transforma ninguna.
+ * Se transforma la del destino; al volver (atrás del navegador o al índice de servicios), la de la página que se deja.
+ */
+export function firmaDelCruce(desde: string, hacia: string, volviendo: boolean): string | null {
+  const deServicio = (ruta: string) => /^\/servicios\/([^/]+)\/?$/.exec(ruta)?.[1] ?? null;
+  const alIndice = /^\/servicios\/?$/.test(hacia);
+  return deServicio(hacia) ?? (volviendo || alIndice ? deServicio(desde) : null);
+}
+
 export interface NumeroEnTexto {
   antes: string;
   valor: number;

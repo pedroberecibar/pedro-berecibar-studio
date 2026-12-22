@@ -244,7 +244,7 @@
 
 @media screen {
   /* Las escenas (la charla del hero, las firmas grandes, las firmas de las filas) esperan a estar a la vista. */
-  .mov-listo :is([data-escena], [data-mov="fila"]):not(.visto) * {
+  .mov-listo :is([data-escena], [data-mov="fila"], [data-mov="contraste"]):not(.visto) * {
     animation-play-state: paused;
   }
 
@@ -360,16 +360,6 @@
     }
   }
 
-  /* Antes y después: el "después" llega desde la derecha cuando el "antes" ya se leyó. */
-  [data-mov="contraste"] > :last-child > * {
-    transition:
-      opacity var(--duration-larga) var(--ease-salida) 300ms,
-      transform var(--duration-larga) var(--ease-salida) 300ms;
-  }
-  .mov-listo [data-mov="contraste"]:not(.visto) > :last-child > * {
-    opacity: 0;
-    transform: translateX(var(--distancia-media));
-  }
 }
 
 /* Movimiento pleno: lo que no se puede reducir con tokens. */
@@ -397,16 +387,33 @@
   .mov-listo [data-mov="cortina"]:not(.visto) img {
     clip-path: inset(100% 0 0 0);
   }
+
+  /* Antes y después: cuando el "antes" ya se ve, el "después" se descubre. De arriba hacia abajo con los paneles
+     apilados, y de izquierda a derecha cuando van uno al lado del otro. */
+  [data-mov="contraste"] > :last-child {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--duration-escena) var(--ease-morph) 300ms;
+  }
+  .mov-listo [data-mov="contraste"]:not(.visto) > :last-child {
+    clip-path: inset(0 0 100% 0);
+  }
+  @media (min-width: 48rem) {
+    .mov-listo [data-mov="contraste"]:not(.visto) > :last-child {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
 }
 
 /* Movimiento reducido: los barridos grandes pasan a fundido. */
 @media screen and (prefers-reduced-motion: reduce) {
   [data-mov="banda"],
-  [data-mov="cortina"] img {
+  [data-mov="cortina"] img,
+  [data-mov="contraste"] > :last-child {
     transition: opacity var(--duration-larga) var(--ease-salida);
   }
   .mov-listo [data-mov="banda"]:not(.visto),
-  .mov-listo [data-mov="cortina"]:not(.visto) img {
+  .mov-listo [data-mov="cortina"]:not(.visto) img,
+  .mov-listo [data-mov="contraste"]:not(.visto) > :last-child {
     opacity: 0;
   }
 }
@@ -583,20 +590,29 @@
   mix-blend-mode: normal;
 }
 
-/* La firma de la fila se transforma en la de la subpágina: la caja crece con una curva simétrica y las dos imágenes
-   se funden con la misma duración y curva, así suman 1 de opacidad. El grupo recorta lo que se pase de su caja. */
+/* La firma de la fila se transforma en la de la subpágina: la tarjeta crece con una curva simétrica. La imagen nueva entra
+   encima y la vieja se va recién cuando la nueva ya es opaca: no hay bache ni dos tarjetas legibles a la vez. */
 [data-firma] {
   view-transition-class: firma;
 }
 ::view-transition-group(*.firma) {
   animation-duration: 600ms;
   animation-timing-function: var(--ease-morph);
+  /* La imagen más alta se recorta al borde de la tarjeta, con margen para que la sombra viaje con ella. */
   overflow: clip;
+  overflow-clip-margin: 2rem;
 }
-::view-transition-old(*.firma),
+::view-transition-old(*.firma) {
+  animation: pagina-sale var(--duration-corta) var(--ease-salida) var(--duration-corta) both;
+  mix-blend-mode: normal;
+}
 ::view-transition-new(*.firma) {
-  animation-duration: 600ms;
-  animation-timing-function: var(--ease-morph);
+  animation: pagina-entra var(--duration-corta) var(--ease-salida) both;
+  mix-blend-mode: normal;
+}
+/* Si la firma no tiene dónde llegar en pantalla, se va rápido en su lugar: no queda flotando sobre el texto nuevo. */
+::view-transition-old(*.firma):only-child {
+  animation: pagina-sale var(--duration-corta) var(--ease-salida) both;
 }
 /* Con movimiento reducido no hay morph: la firma viaja dentro del fundido de la página. */
 @media (prefers-reduced-motion: reduce) {

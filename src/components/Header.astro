@@ -121,8 +121,11 @@ const actual = (seccion?: string) => {
 
     // El encabezado se compacta al bajar: la barra se achica con transform, así que no mueve la página.
     // Con el menú abierto vuelve a su tamaño, para que el menú cuelgue de la barra completa.
-    let compacto = false;
+    // Al navegar, el encabezado nuevo llega como estaba el anterior y recién después pasa a lo que pide el scroll.
+    let compacto = encabezado.hasAttribute("data-compacto");
+    let listo = false;
     function revisarScroll() {
+      if (!listo) return;
       const y = window.scrollY;
       const debe = !abierto() && (compacto ? y > 12 : y > 48);
       if (debe !== compacto) {
@@ -160,7 +163,15 @@ const actual = (seccion?: string) => {
     boton.hidden = false;
     cerrar(false);
     // Las transiciones se activan recién después del primer dibujo, así el estado inicial no se anima.
-    requestAnimationFrame(() => requestAnimationFrame(() => encabezado.setAttribute("data-listo", "")));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        encabezado.setAttribute("data-listo", "");
+        requestAnimationFrame(() => {
+          listo = true;
+          revisarScroll();
+        });
+      }),
+    );
 
     boton.addEventListener("click", () => (abierto() ? cerrar(false) : abrir()), { signal });
 
@@ -204,10 +215,12 @@ const actual = (seccion?: string) => {
     );
 
     escritorio.addEventListener("change", () => cerrar(false), { signal });
-
-    revisarScroll();
   }
 
+  document.addEventListener("astro:before-swap", (e) => {
+    const compacto = document.getElementById("encabezado")?.hasAttribute("data-compacto") ?? false;
+    e.newDocument.getElementById("encabezado")?.toggleAttribute("data-compacto", compacto);
+  });
   document.addEventListener("astro:page-load", iniciarEncabezado);
 </script>
 

@@ -364,11 +364,11 @@ Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con e
 - **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
 - **Foto del cierre:** una cortina sube de abajo hacia arriba (900ms, `--ease-morph`). Con movimiento reducido es un fundido.
-- **Antes y después:** el "después" llega 300ms después.
+- **Antes y después:** cuando el 65% del bloque está a la vista, el panel "Después" se descubre con `clip-path` (900ms, `--ease-morph`, con 300ms de espera): de izquierda a derecha, o de arriba hacia abajo con los paneles apilados. Después pasa el resaltador. Con movimiento reducido es un fundido.
 - **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y marca solo "lo que el sistema hizo solo".
 
 ### Entre páginas
-View Transitions de Astro (`ClientRouter`). El contenido se funde solo con opacidad en 280ms; lo que sale y lo que entra comparten duración y curva. El encabezado es un grupo aparte (`transition:name="encabezado"`) y no se mueve. La firma de la fila del índice y la firma grande de la subpágina comparten `transition:name="firma-<id>"` y se transforman una en la otra en 600ms con `--ease-morph`.
+View Transitions de Astro (`ClientRouter`). El contenido se funde solo con opacidad en 280ms; lo que sale y lo que entra comparten duración y curva. El encabezado es un grupo aparte (`transition:name="encabezado"`) y no se mueve. La firma de la fila del índice y la firma grande de la subpágina comparten `transition:name="firma-<id>"` y se transforman una en la otra en 600ms con `--ease-morph` (el nombre va en una caja del ancho de la tarjeta; la imagen nueva entra encima en 150ms y la vieja sale después). Viaja solo la firma elegida (`firmaDelCruce`): las demás quedan sin nombre y van con el fundido. El encabezado nuevo llega como estaba el anterior (compacto o no) y recién después pasa a lo que pide el scroll.
 
 ### Estados
 - **Botones:** hover con sombra flotante que crece en un pseudo-elemento (el botón no se mueve de debajo del puntero); al apretar se hunde a 0.975. La sombra, solo con `(hover: hover)`.
