@@ -21,8 +21,8 @@ describe("rutaDeOrigen", () => {
 describe("mensajeConOrigen", () => {
   it("agrega la página de origen antes del punto final", () => {
     expect(
-      mensajeConOrigen("Hola Pedro, quiero agendar el diagnóstico de 20 minutos.", "/servicios/sistemas-a-medida/"),
-    ).toBe("Hola Pedro, quiero agendar el diagnóstico de 20 minutos (desde /servicios/sistemas-a-medida).");
+      mensajeConOrigen("Hola Pedro, quiero agendar la reunión de 20 minutos.", "/servicios/sistemas-a-medida/"),
+    ).toBe("Hola Pedro, quiero agendar la reunión de 20 minutos (desde /servicios/sistemas-a-medida).");
   });
 
   it("agrega el origen al final si el mensaje no termina en punto", () => {

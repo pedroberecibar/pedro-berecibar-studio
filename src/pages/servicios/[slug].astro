@@ -208,7 +208,7 @@ const jsonLd = nodosDeServicio(Astro.site?.origin ?? "https://pobit.com.ar", ser
     </section>
 
     <IndiceServicios titulo="Otros servicios" excluir={[servicio.id]} fondo="mostrador" />
-    <Contacto servicio={servicio.id === "consultas-por-whatsapp" ? undefined : s.titulo} />
+    <Contacto servicio={s.titulo} nombrarServicio={servicio.id !== "consultas-por-whatsapp"} />
   </main>
   <Footer />
 </Base>

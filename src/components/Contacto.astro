@@ -1,58 +1,120 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { site } from "../data/site";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { mensajeConOrigen } from "../lib/origen";
 
 interface Props {
-  /** Servicio desde el que se pide el diagnóstico: cambia la bajada y precarga el mensaje de WhatsApp. */
+  /** Nombre corto del servicio, en su subpágina: cambia la bajada. */
   servicio?: string;
+  /** El mensaje de WhatsApp nombra el servicio. La subpágina del bot usa el mensaje de la home. */
+  nombrarServicio?: boolean;
+  /** Suma quién responde: foto (si existe), presentación, facturación y LinkedIn. Es el cierre de la home. */
+  conPersona?: boolean;
 }
 
-const { servicio } = Astro.props;
-const mensaje = servicio
-  ? `Hola Pedro, quiero agendar el diagnóstico de 20 minutos por ${servicio.toLowerCase()}.`
-  : "Hola Pedro, quiero agendar el diagnóstico de 20 minutos.";
+const { servicio, nombrarServicio = true, conPersona = false } = Astro.props;
+
+// La foto entra sola cuando exista el archivo. Sin él no hay recuadro provisorio.
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/pedro.{avif,jpg,jpeg,png,webp}", { eager: true });
+const foto = conPersona ? Object.values(fotos)[0]?.default : undefined;
+
+const sobre = servicio && nombrarServicio ? ` sobre ${servicio.charAt(0).toLowerCase()}${servicio.slice(1)}` : "";
 // El mensaje lleva la página de origen, para que Pedro sepa desde dónde llega cada consulta.
-const whatsapp = linkWhatsApp(site.whatsapp, mensajeConOrigen(mensaje, Astro.url.pathname));
+const whatsapp = linkWhatsApp(
+  site.whatsapp,
+  mensajeConOrigen(`Hola Pedro, quiero agendar la reunión de 20 minutos${sobre}.`, Astro.url.pathname),
+);
 const bajada = servicio
-  ? "Me contás cómo lo hacés hoy y te digo si lo puedo resolver y cómo. Si no es para vos, también te lo digo."
-  : "Me contás cómo atendés hoy y te digo si el bot te sirve. Si no es para vos, también te lo digo.";
-const agenda = site.agenda || whatsapp;
+  ? "En la reunión me contás cómo se hace hoy esta tarea. Te digo si se puede resolver y de qué forma."
+  : "En la reunión me contás cómo trabajan hoy. Te digo si alguno de los tres servicios lo resuelve o si te conviene otra opción.";
+// Con agenda hay dos botones. Sin ella, uno solo: el pedido de reunión va por WhatsApp.
+const principal = site.agenda
+  ? { href: site.agenda, texto: "Agendá la reunión" }
+  : whatsapp && { href: whatsapp, texto: "Pedí la reunión por WhatsApp" };
+const secundario = site.agenda && whatsapp;
 ---
 
-<section id="contacto" class="bg-pobit-700 text-white" aria-labelledby="titulo-contacto" data-mov="banda">
-  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-    <h2 id="titulo-contacto" class="max-w-[18ch] text-3xl font-extrabold leading-tight md:text-5xl">
-      ¿Lo vemos en 20 minutos?
-    </h2>
-    <p class="mt-5 max-w-[52ch] text-lg leading-relaxed text-pobit-100">
-      {bajada} Te contesto yo, no un bot.
-    </p>
-    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+<section id="contacto" class="relative bg-verde text-white" aria-labelledby="titulo-contacto" data-mov="banda">
+  {conPersona && <span id="sobre-mi" class="absolute inset-x-0 top-0 h-px" />}
+  <div
+    class:list={[
+      "mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32",
+      conPersona && "grid gap-10 lg:grid-cols-12 lg:gap-16",
+    ]}
+  >
+    {
+      foto && (
+        <figure class="lg:col-span-5" data-mov="cortina" data-umbral="0.4">
+          <div class="overflow-hidden rounded-tarjeta">
+            <Image
+              src={foto}
+              alt="Pedro Oscar Berecibar"
+              widths={[400, 640, 920]}
+              sizes="(min-width: 64rem) 28rem, 100vw"
+              class="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+            />
+          </div>
+          <figcaption class="mt-3 text-[0.9375rem] text-pobit-100">Pedro Oscar Berecibar, en Córdoba</figcaption>
+        </figure>
+      )
+    }
+    <div class:list={[foto ? "lg:col-span-7 lg:self-center" : "contents"]}>
+      <h2 id="titulo-contacto" class:list={["h2-declaracion max-w-[18ch]", conPersona && !foto && "lg:col-span-12"]}>
+        Una reunión de 20 minutos, sin costo
+      </h2>
       {
-        agenda ? (
-          <a
-            href={agenda}
-            class="boton inline-flex min-h-13 items-center justify-center rounded-boton bg-white px-7 text-[1.05rem] font-semibold text-pobit-900 no-underline hover:bg-pobit-50"
-          >
-            Agendá el diagnóstico
-          </a>
-        ) : (
-          <p class="text-[1.05rem] text-pobit-100">
-            El link para agendar y el WhatsApp se publican con el lanzamiento del sitio.
-          </p>
+        conPersona && (
+          <div class:list={["max-w-[58ch] space-y-3 text-pobit-100", foto ? "mt-8" : "lg:col-span-5"]}>
+            <h3 class="text-2xl font-bold text-white">Soy Pedro, de Córdoba</h3>
+            <p>
+              Soy {site.autor}, estudiante avanzado de Ingeniería en Sistemas en la UTN Facultad Regional Córdoba.
+              Desarrollo sistemas y automatizaciones con planillas y datos desde 2022.
+            </p>
+            <p>Tomo un proyecto a la vez y puedo visitar tu empresa o tu comercio en Córdoba.</p>
+          </div>
         )
       }
-      {
-        whatsapp && (
-          <a
-            href={whatsapp}
-            class="boton inline-flex min-h-13 items-center justify-center rounded-boton border border-white/50 px-7 text-[1.05rem] font-semibold text-white no-underline hover:border-white"
-          >
-            Escribime por WhatsApp
-          </a>
-        )
-      }
+      <div class:list={[conPersona ? (foto ? "mt-6" : "lg:col-span-7") : "mt-5"]}>
+        <p class:list={["bajada", conPersona ? "max-w-[50ch] text-white" : "max-w-[52ch] text-pobit-100"]}>
+          {bajada} Cada consulta la respondo personalmente.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          {
+            principal && (
+              <a
+                href={principal.href}
+                class="boton inline-flex min-h-13 items-center justify-center rounded-boton bg-white px-7 text-[1.05rem] font-semibold text-pobit-900 no-underline hover:bg-pobit-50"
+              >
+                {principal.texto}
+              </a>
+            )
+          }
+          {
+            secundario && (
+              <a
+                href={secundario}
+                class="boton inline-flex min-h-13 items-center justify-center rounded-boton border border-white/50 px-7 text-[1.05rem] font-semibold text-white no-underline hover:border-white"
+              >
+                Consultá por WhatsApp
+              </a>
+            )
+          }
+        </div>
+        {
+          conPersona && (
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 text-[0.9375rem] text-pobit-100">
+              <p>Emito factura C (monotributo).</p>
+              {site.linkedin && (
+                <a href={site.linkedin} class="inline-flex min-h-11 items-center font-semibold text-white">
+                  LinkedIn
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
     </div>
   </div>
 </section>
