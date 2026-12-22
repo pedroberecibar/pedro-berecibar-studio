@@ -114,6 +114,10 @@
   }
 
   async function revelar(el: HTMLElement): Promise<void> {
+    if (el.classList.contains("visto")) return;
+    // Una cola se llena siempre desde el principio, también si se llega desde abajo.
+    const previa = el.parentElement?.dataset.cola ? el.previousElementSibling : null;
+    if (previa instanceof HTMLElement) void revelar(previa);
     ponerEnCola(el);
     if (el.hasAttribute("data-escena")) await esperarTransicion();
     el.classList.add("visto");

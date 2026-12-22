@@ -277,6 +277,19 @@ test.describe("el riel del método en el celular", () => {
     await mitad(0, [50, 0, 0]);
   });
 
+  test("por tiempo, el riel se llena desde el primer paso aunque se llegue desde abajo", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.locator("[data-mov=paso]").last().evaluate((el) => {
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 100, behavior: "instant" });
+    });
+    await expect(page.locator("[data-mov=paso].visto")).toHaveCount(4);
+    const retrasos = await page
+      .locator("[data-num]")
+      .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).transitionDelay)));
+    retrasos.forEach((r, i) => expect(Math.abs(r - i * 0.48), `paso ${i + 1}: ${r}s`).toBeLessThan(0.05));
+  });
+
   for (const modo of ["con movimiento reducido", "sin animation-timeline"]) {
     test(`${modo} se llena por tiempo, en cola, no con el scroll`, async ({ page }) => {
       if (modo === "con movimiento reducido") await page.emulateMedia({ reducedMotion: "reduce" });

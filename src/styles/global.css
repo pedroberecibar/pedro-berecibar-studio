@@ -307,7 +307,7 @@
   }
 
   /* El riel del método: el nodo pasa de anillo a relleno y su línea se llena hacia el paso siguiente. El texto está
-     quieto y a la vista. Los pasos van en cola (data-cola): un nodo nunca se llena antes de que llegue el riel. En celular
+     quieto y a la vista. Los pasos van en cola (data-cola): el nodo se empieza a llenar cuando el riel está por llegar. En celular
      el riel va atado al scroll, más abajo; con movimiento reducido o sin animation-timeline también corre esto. */
   [data-mov="paso"] [data-num] {
     box-shadow: inset 0 0 0 2px var(--color-pobit-200);
@@ -390,7 +390,7 @@
       transition: none;
       animation: riel-nodo linear both;
       animation-timeline: view(block 60% 40%);
-      /* El nodo cambia en unos 9px de scroll: a mitad del cambio el número casi no se lee, y ahí no se puede quedar. */
+      /* El nodo cambia en unos 9px de scroll: a mitad del cambio el número casi no se lee, y así ese tramo es mínimo. */
       animation-range: cover 40% cover 60%;
     }
     [data-mov="paso"] [data-linea] {
