@@ -11,7 +11,9 @@ test.describe("cierre y pie", () => {
     const contacto = page.getByRole("region", { name: "Una reunión de 20 minutos, sin costo" });
     await expect(contacto).toContainText("Cada consulta la respondo personalmente.");
     await expect(contacto).not.toContainText("diagnóstico");
-    await expect(contacto.getByRole("link")).toHaveCount(1);
+    // En la home el cierre también presenta a Pedro. Un solo botón, y LinkedIn como link chico.
+    await expect(contacto.getByRole("heading", { level: 3, name: "Soy Pedro, de Córdoba" })).toBeVisible();
+    await expect(contacto.getByRole("link")).toHaveText(["Pedí la reunión por WhatsApp", "LinkedIn"]);
     expect(await textoDe(page, "Pedí la reunión por WhatsApp")).toBe(
       "Hola Pedro, quiero agendar la reunión de 20 minutos (desde la home).",
     );

@@ -86,11 +86,11 @@ rounded:
 spacing:
   gutter-mobile: "20px"
   gutter-desktop: "32px"
-  section-declaracion-mobile: "80px"
+  section-declaracion-mobile: "64px"
   section-declaracion-desktop: "128px"
-  section-estandar-mobile: "64px"
+  section-estandar-mobile: "48px"
   section-estandar-desktop: "104px"
-  section-compacta-mobile: "56px"
+  section-compacta-mobile: "48px"
   section-compacta-desktop: "72px"
   container: "72rem"
   container-tarjeta: "56rem"
@@ -165,8 +165,8 @@ Se rechaza la versión de plantilla: tres tarjetas iguales con íconos, azul gen
 
 **Pendientes (no son parte del sistema todavía):**
 - **Logotipo:** hoy es un wordmark provisorio, "Pobit" en Encode Sans Expanded 800 a 1.5rem con -0.03em y el punto en verde hoja. El logo está por diseñar.
-- **Foto de Pedro:** hasta tener la foto real, el bloque de la persona va solo con texto. El recuadro punteado que hoy tiene Sobre mí se elimina y no se reutiliza.
-- **Componentes en transición:** la home y las subpáginas adoptan las superficies, la escala y los bloques nuevos en los PRs de la iteración 3. Hasta entonces, algunas secciones conservan los tamaños y la línea de 1px anteriores.
+- **Foto de Pedro:** hasta tener la foto real, el bloque de la persona va solo con texto, sin recuadro provisorio.
+- **Componentes en transición:** la home ya usa las superficies, la escala y los bloques nuevos. `/servicios` y las subpáginas los adoptan en los PRs de la iteración 3; hasta entonces, algunas secciones conservan los tamaños y la línea de 1px anteriores.
 - **Agenda:** `site.ts` todavía no tiene el link; hasta entonces el botón de agendar lleva a WhatsApp.
 - **Copy final:** los textos se cierran en T2.2 (copywriting, copy-editing y humanizer).
 - **North Star:** el nombre "El mostrador que responde solo" sale de la dirección elegida; Pedro todavía no lo confirmó.
@@ -243,11 +243,14 @@ Los tamaños crecen de forma fluida entre 390 y 1440 px. Los roles con nombre en
 
 - **Contenedor:** 72rem centrado, con 20px de margen en celular y 32px desde md.
 - **Anchos internos:** la tarjeta de precio, 56rem centrada. Preguntas, una columna angosta de 42rem centrada.
-- **Aire de sección** (celular → escritorio), según el peso del bloque: declaración 80 → 128px, estándar 64 → 104px, compacto 56 → 72px.
+- **Aire de sección** (celular → escritorio), según el peso del bloque: declaración 64 → 128px, estándar 48 → 104px, compacto 48 → 72px. En el celular el aire es más corto porque el cambio de superficie ya separa los bloques.
 - **Retícula:** 12 columnas desde lg (1024px). La partición cambia de bloque a bloque (7/5 en el hero, el reporte a las 12, columna centrada en precio y preguntas): repetir 5/7 en toda la página es una plantilla.
 - **Breakpoints:** los de Tailwind: sm 640px, md 768px, lg 1024px. El menú de links aparece recién en lg; antes queda solo el wordmark y el botón.
 - **Header:** fijo arriba, 64px (72px desde md), blanco al 95% con desenfoque y línea inferior. `scroll-padding-top: 5rem`.
 - **Densidad:** aire generoso entre bloques (48px del título al contenido), listas compactas con divisores de 1px.
+
+### El orden de la home
+Hero (blanco), reporte (mostrador), método con los otros servicios al pie (noche), precio (blanco), preguntas (brote), persona y contacto (verde Pobit) y pie (noche). `tests/e2e/home.spec.ts` vigila el orden y que ningún par contiguo comparta fondo.
 
 ## Elevation & Depth
 

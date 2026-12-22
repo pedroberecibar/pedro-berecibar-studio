@@ -28,9 +28,9 @@ const whatsapp = linkWhatsApp(
 ---
 
 <section id="preguntas" class="bg-brote" aria-labelledby="titulo-preguntas">
-  <div class="mx-auto max-w-[46rem] px-5 py-14 md:px-8 lg:py-18">
+  <div class="mx-auto max-w-[46rem] px-5 py-12 md:px-8 md:py-14 lg:py-18">
     <h2 id="titulo-preguntas" class="h2-compacto text-center">Preguntas antes de empezar</h2>
-    <div class="acordeon mt-8 divide-y divide-pobit-200 border-y border-pobit-200 lg:mt-10">
+    <div class="acordeon mt-7 divide-y md:mt-8 divide-pobit-200 border-y border-pobit-200 lg:mt-10">
       {
         preguntas.map((q) => (
           <details class="group">
@@ -45,7 +45,7 @@ const whatsapp = linkWhatsApp(
     </div>
     {
       whatsapp && (
-        <p class="mt-8 text-center">
+        <p class="mt-6 text-center md:mt-8">
           ¿Tenés otra pregunta?{" "}
           <a href={whatsapp} class="inline-block py-2 font-semibold text-pobit-700 underline hover:text-pobit-900">Consultala por WhatsApp</a>
         </p>
