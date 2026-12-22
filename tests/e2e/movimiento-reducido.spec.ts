@@ -207,7 +207,26 @@ test("el conteo no corre: el contador del hero ya muestra el número final", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".contador")).toHaveText("143");
-  await expect(page.locator(".sube, .conteo-capa")).toHaveCount(0);
+  await expect(page.locator(".conteo-capa")).toHaveCount(0);
+  // El dígito no rueda: no tiene animación ni el 2 de antes.
+  const digito = await page.locator(".contador .digito").evaluate((el) => [
+    getComputedStyle(el).animationName,
+    getComputedStyle(el, "::before").content,
+  ]);
+  expect(digito).toEqual(["none", "none"]);
+});
+
+test("el conteo no corre: la cifra del reporte aparece con su valor final", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hoja = page.locator('[data-mov="cifra"]');
+  // La cifra se ve desde el principio, también antes de llegar.
+  await expect(hoja).not.toHaveClass(/visto/);
+  await expect(hoja.locator("[data-contar]")).toHaveCSS("opacity", "1");
+  await hoja.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(hoja).toHaveClass(/visto/);
+  await expect(hoja.locator("[data-contar]")).toHaveText("143");
+  await expect(hoja.locator(".contando, .conteo-capa")).toHaveCount(0);
 });
 
 test("cambiar la preferencia del sistema con la página abierta cambia el modo", async ({ page }) => {
