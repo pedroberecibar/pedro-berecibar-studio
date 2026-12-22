@@ -11,8 +11,8 @@
       "pobit-700": { "role": "primary", "displayName": "Verde Pobit", "canonical": "#0e5a47", "tonalRamp": ["#08362b", "#0a4638", "#0e5a47", "#1f8a6c", "#64b296", "#a9d3c0", "#d6ebe1", "#eef6f2"] },
       "pobit-800": { "role": "primary", "displayName": "Verde Pobit hondo", "canonical": "#0a4638" },
       "pobit-900": { "role": "primary", "displayName": "Verde noche", "canonical": "#08362b" },
-      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "#10201b", "tonalRamp": ["#10201b", "#2a3a35", "#44544e", "#6b7a74", "#9aa69f", "#dde3dc", "#f3f5f1", "#ffffff"] },
-      "tinta-suave": { "role": "neutral", "displayName": "Tinta suave", "canonical": "#44544e" },
+      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "#10201b", "tonalRamp": ["#10201b", "#2a3a35", "#3b4a44", "#6b7a74", "#9aa69f", "#dde3dc", "#f3f5f1", "#ffffff"] },
+      "tinta-suave": { "role": "neutral", "displayName": "Tinta suave", "canonical": "#3b4a44" },
       "mostrador": { "role": "neutral", "displayName": "Mostrador", "canonical": "#f3f5f1" },
       "linea": { "role": "neutral", "displayName": "Línea", "canonical": "#dde3dc" },
       "resaltador": { "role": "tertiary", "displayName": "Resaltador", "canonical": "#ffd84d", "tonalRamp": ["#4a3a00", "#7a6100", "#b38f00", "#e6b800", "#ffd84d", "#ffe27f", "#ffedb0", "#fff8e0"] },
@@ -20,12 +20,15 @@
       "blanco": { "role": "neutral", "displayName": "Blanco", "canonical": "#ffffff" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Solo el título del hero: 2.35rem en celular, 3rem desde sm, 3.6rem desde lg, tres líneas en 7/12." },
-      "headline": { "displayName": "Headline", "purpose": "Títulos de sección: 1.875rem en celular, 2.6rem desde md." },
+      "display": { "displayName": "Display", "purpose": "El h1 de la home: 2.5rem a 390 px, 4rem a 1440 px." },
+      "display-sub": { "displayName": "Display de subpágina", "purpose": "El h1 de cada servicio: 2.25 a 3.25rem." },
+      "h2-declaracion": { "displayName": "h2 declaración", "purpose": "Bandas de método y cierre: 2.25 a 3.5rem." },
+      "h2-estandar": { "displayName": "h2 estándar", "purpose": "El resto de los bloques: 1.875 a 2.5rem." },
+      "h2-compacto": { "displayName": "h2 compacto", "purpose": "Junto a un protagonista grande: 1.625 a 2rem." },
       "title": { "displayName": "Title", "purpose": "Pasos, nombre del paquete y subtítulos de tarjeta." },
-      "figure": { "displayName": "Figure", "purpose": "El precio desde." },
-      "body-lg": { "displayName": "Body large", "purpose": "Bajadas de sección en tinta suave." },
-      "body": { "displayName": "Body", "purpose": "Texto de pasos, respuestas y listas." },
+      "cifra": { "displayName": "Cifra", "purpose": "El 143 del reporte y el precio desde: 3.5 a 5rem." },
+      "bajada": { "displayName": "Bajada", "purpose": "Debajo de un título: 1.125 a 1.25rem." },
+      "cuerpo": { "displayName": "Cuerpo", "purpose": "Base de body: 1.0625 a 1.125rem." },
       "small": { "displayName": "Small", "purpose": "Menú, garantía, filas del reporte, botón del header." },
       "label": { "displayName": "Label", "purpose": "Hora de mensajes, rótulos Ejemplo, días del gráfico." }
     },
@@ -34,10 +37,10 @@
       { "name": "flotante", "value": "0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28)", "purpose": "El celular y la tarjeta de reporte solapada del hero." }
     ],
     "motion": [
-      { "name": "ease-salida", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrada de mensajes, escribiendo y resaltado de la charla del hero." },
-      { "name": "entrar", "value": "0.5s, translateY(10px) scale(0.98) blur(3px) a reposo", "purpose": "Aparición de cada burbuja, escalonada con --d." },
-      { "name": "resaltar", "value": "0.7s, background-size 0% a 100%, delay 2.4s", "purpose": "El amarillo se pinta sobre la fila que el bot resolvió." },
-      { "name": "detalles", "value": "300ms rotate(45deg)", "purpose": "El + de las preguntas al abrir." }
+      { "name": "ease-salida", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Lo que llega: filas, texto del hero, banda de cierre." },
+      { "name": "ease-charla", "value": "cubic-bezier(0.2, 0.9, 0.3, 1), 220ms", "purpose": "Burbujas de la charla." },
+      { "name": "ease-medicion", "value": "cubic-bezier(0.22, 1, 0.36, 1), 900ms", "purpose": "Barras del reporte." },
+      { "name": "ease-morph", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Tildes, líneas, resaltador y el morph de la firma." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -75,7 +78,7 @@
       "kind": "nav",
       "description": "Header fijo con wordmark, links de ancla y botón.",
       "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Pobit<span class=\"ds-punto\">.</span></span><nav><a class=\"ds-nav-link\" href=\"#\">Cómo funciona</a><a class=\"ds-nav-link\" href=\"#\">Precio</a><a class=\"ds-nav-link\" href=\"#\">Preguntas</a></nav><a class=\"ds-btn-header\" href=\"#\">Agendá el diagnóstico</a></header>",
-      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 32px; background: rgb(255 255 255 / 0.95); border-bottom: 1px solid rgb(221 227 220 / 0.7); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; } .ds-header nav { display: flex; gap: 32px; } .ds-wordmark { font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #10201b; } .ds-punto { color: #1f8a6c; } .ds-nav-link { font-size: 0.95rem; font-weight: 500; color: #44544e; text-decoration: none; padding: 8px 0; transition: color 150ms; } .ds-nav-link:hover { color: #10201b; } .ds-nav-link:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; border-radius: 6px; } .ds-btn-header { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 20px; border-radius: 999px; background: #0e5a47; color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none; } .ds-btn-header:hover { background: #0a4638; } .ds-btn-header:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; } .ds-btn-header:active { background: #08362b; }"
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 32px; background: rgb(255 255 255 / 0.95); border-bottom: 1px solid rgb(221 227 220 / 0.7); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; } .ds-header nav { display: flex; gap: 32px; } .ds-wordmark { font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; color: #10201b; } .ds-punto { color: #1f8a6c; } .ds-nav-link { font-size: 0.95rem; font-weight: 500; color: #3b4a44; text-decoration: none; padding: 8px 0; transition: color 150ms; } .ds-nav-link:hover { color: #10201b; } .ds-nav-link:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; border-radius: 6px; } .ds-btn-header { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 20px; border-radius: 999px; background: #0e5a47; color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none; } .ds-btn-header:hover { background: #0a4638; } .ds-btn-header:focus-visible { outline: 3px solid #1f8a6c; outline-offset: 3px; } .ds-btn-header:active { background: #08362b; }"
     },
     {
       "name": "Tarjeta con callout de garantía",
@@ -83,7 +86,7 @@
       "refersTo": "card",
       "description": "Tarjeta blanca sobre mostrador, con el callout verde claro.",
       "html": "<div class=\"ds-fondo\"><div class=\"ds-tarjeta\"><h3 class=\"ds-titulo\">Piloto de consultas por WhatsApp</h3><p class=\"ds-precio\"><span>desde</span> USD 400</p><div class=\"ds-callout\"><p><strong>La garantía</strong></p><p>Si no se cumple lo acordado, lo ajusto sin cobrarte.</p></div></div></div>",
-      "css": ".ds-fondo { background: #f3f5f1; padding: 32px; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; color: #10201b; } .ds-tarjeta { background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 32px; box-shadow: 0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14); } .ds-titulo { margin: 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; } .ds-precio { margin: 24px 0 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; } .ds-precio span { font-family: 'Encode Sans', sans-serif; font-size: 1rem; font-weight: 400; color: #44544e; letter-spacing: 0; } .ds-callout { margin-top: 32px; background: #eef6f2; border-radius: 12px; padding: 20px; color: #08362b; font-size: 0.95rem; line-height: 1.6; } .ds-callout p { margin: 0 0 8px; }"
+      "css": ".ds-fondo { background: #f3f5f1; padding: 32px; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; color: #10201b; } .ds-tarjeta { background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 32px; box-shadow: 0 1px 2px rgb(16 32 27 / 0.06), 0 8px 24px -8px rgb(16 32 27 / 0.14); } .ds-titulo { margin: 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; } .ds-precio { margin: 24px 0 0; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-size: 3rem; font-weight: 800; letter-spacing: -0.03em; } .ds-precio span { font-family: 'Encode Sans', sans-serif; font-size: 1rem; font-weight: 400; color: #3b4a44; letter-spacing: 0; } .ds-callout { margin-top: 32px; background: #eef6f2; border-radius: 12px; padding: 20px; color: #08362b; font-size: 0.95rem; line-height: 1.6; } .ds-callout p { margin: 0 0 8px; }"
     },
     {
       "name": "Chip Ejemplo",
@@ -91,7 +94,7 @@
       "refersTo": "chip-ejemplo",
       "description": "Rótulo obligatorio sobre todo dato de demostración.",
       "html": "<span class=\"ds-chip\">Ejemplo</span>",
-      "css": ".ds-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid #dde3dc; background: #f3f5f1; color: #44544e; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; }"
+      "css": ".ds-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid #dde3dc; background: #f3f5f1; color: #3b4a44; font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; }"
     },
     {
       "name": "La charla en el celular",
@@ -105,7 +108,7 @@
       "kind": "card",
       "description": "Firma: filas con números tabulares y el resaltador sobre lo que el bot resolvió.",
       "html": "<aside class=\"ds-reporte\"><p class=\"ds-rep-titulo\">Reporte de la semana <span>Ejemplo</span></p><dl><div><dt>Respondidas solas</dt><dd>143</dd></div><div><dt>Pasadas a una persona</dt><dd>12</dd></div><div><dt>Lo más consultado</dt><dd><mark class=\"ds-resaltado\">Cemento 50 kg</mark></dd></div></dl></aside>",
-      "css": ".ds-reporte { max-width: 22rem; background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 20px; box-shadow: 0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; color: #10201b; } .ds-rep-titulo { margin: 0; display: flex; justify-content: space-between; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-weight: 700; } .ds-rep-titulo span { font-family: 'Encode Sans', sans-serif; font-size: 0.75rem; font-weight: 500; color: #44544e; } .ds-reporte dl { margin: 12px 0 0; } .ds-reporte dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #dde3dc; } .ds-reporte dl div:first-child { border-top: 0; } .ds-reporte dt { color: #44544e; } .ds-reporte dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-resaltado { background: #ffd84d; color: #10201b; border-radius: 6px; padding: 0 6px; }"
+      "css": ".ds-reporte { max-width: 22rem; background: #fff; border: 1px solid #dde3dc; border-radius: 20px; padding: 20px; box-shadow: 0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28); font-family: 'Encode Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; color: #10201b; } .ds-rep-titulo { margin: 0; display: flex; justify-content: space-between; font-family: 'Encode Sans Expanded', 'Encode Sans', sans-serif; font-weight: 700; } .ds-rep-titulo span { font-family: 'Encode Sans', sans-serif; font-size: 0.75rem; font-weight: 500; color: #3b4a44; } .ds-reporte dl { margin: 12px 0 0; } .ds-reporte dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid #dde3dc; } .ds-reporte dl div:first-child { border-top: 0; } .ds-reporte dt { color: #3b4a44; } .ds-reporte dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-resaltado { background: #ffd84d; color: #10201b; border-radius: 6px; padding: 0 6px; }"
     }
   ],
   "narrative": {

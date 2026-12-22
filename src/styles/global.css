@@ -63,11 +63,14 @@
   --color-pobit-800: #0a4638;
   --color-pobit-900: #08362b;
   --color-tinta: #10201b;
-  --color-tinta-suave: #44544e;
+  --color-tinta-suave: #3b4a44;
   --color-mostrador: #f3f5f1;
   --color-linea: #dde3dc;
   --color-resaltador: #ffd84d;
   --color-alerta: #b42318;
+
+  /* Cuerpo base: 1.0625rem a 390 px, 1.125rem a 1440 px. */
+  --text-cuerpo: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem);
 
   --radius-boton: 999px;
   --radius-tarjeta: 20px;
@@ -77,6 +80,67 @@
   --shadow-flotante: 0 2px 4px rgb(16 32 27 / 0.08), 0 18px 40px -12px rgb(16 32 27 / 0.28);
 
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Superficies de bloque: blanco (bg-white), mostrador, brote, noche y verde. Son roles sobre colores que ya existen.
+   Texto secundario por superficie: tinta-suave en las claras, pobit-200 en noche, pobit-100 en verde. */
+@theme inline {
+  --color-brote: var(--color-pobit-100);
+  --color-noche: var(--color-pobit-900);
+  --color-verde: var(--color-pobit-700);
+}
+
+/* Escala tipográfica: fluida de 390 a 1440 px. Cada bloque usa un solo elemento grande; si es la cifra, el título se achica. */
+@utility display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.9429rem + 2.2857vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+@utility display-sub {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.8786rem + 1.5238vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+@utility h2-declaracion {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.7857rem + 1.9048vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+@utility h2-estandar {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.6429rem + 0.9524vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility h2-compacto {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.4857rem + 0.5714vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@utility cifra {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2.9429rem + 2.2857vw, 5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+@utility bajada {
+  font-size: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);
+  line-height: 1.55;
+}
+@utility cuerpo {
+  font-size: var(--text-cuerpo);
+  line-height: 1.6;
 }
 
 /* Movimiento: tokens del sistema. Están en un bloque static para que salgan siempre, también los que solo usa el CSS de los componentes. */
@@ -112,6 +176,7 @@
     font-family: var(--font-sans);
     color: var(--color-tinta);
     background: #fff;
+    font-size: var(--text-cuerpo);
     font-feature-settings: "tnum" 0;
     -webkit-font-smoothing: antialiased;
   }
