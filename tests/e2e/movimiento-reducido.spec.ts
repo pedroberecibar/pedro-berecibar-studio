@@ -188,7 +188,7 @@ for (const { nombre, width, height } of [
         };
         requestAnimationFrame(mirar);
       });
-      await page.getByRole("link", { name: /Ver el servicio\s*: Automatización y tableros/ }).click();
+      await page.getByRole("link", { name: /Ver el servicio\s*: Automatización de planillas y reportes/ }).click();
       await expect(page).toHaveURL(/\/servicios\/automatizacion-y-tableros\/?$/);
       await expect(page.locator("html")).toHaveAttribute("data-mov", "quieto");
       await expect(page.locator("html")).not.toHaveAttribute("data-astro-transition", /.*/);

@@ -79,12 +79,13 @@ describe("nodosDelSitio", () => {
 });
 
 describe("nodosDeServicio", () => {
-  const conPrecio = { titulo: "Consultas por WhatsApp", resumen: "Resumen A.", precio: "publicado" as const };
-  const sinPrecio = { titulo: "Sistemas a medida", resumen: "Resumen B.", precio: "tras-diagnostico" as const };
+  const conPrecio = { nombre: "Bot de WhatsApp para consultas", titulo: "Bot de WhatsApp", resumen: "Resumen A.", precio: "publicado" as const };
+  const sinPrecio = { nombre: "Sistemas de gestión a medida", titulo: "Sistemas a medida", resumen: "Resumen B.", precio: "tras-diagnostico" as const };
 
-  it("arma Service con serviceType, description y provider", () => {
+  it("arma Service con name, serviceType, description y provider", () => {
     const servicio = tipo(nodosDeServicio(BASE, "sistemas-a-medida", sinPrecio, "USD 400"), "Service")!;
-    expect(servicio.serviceType).toBe("Sistemas a medida");
+    expect(servicio.name).toBe("Sistemas de gestión a medida");
+    expect(servicio.serviceType).toBe("Sistemas de gestión a medida");
     expect(servicio.description).toBe("Resumen B.");
     expect(servicio.provider).toEqual({ "@id": "https://pobit.com.ar/#negocio" });
     expect(servicio.areaServed).toBeTruthy();
@@ -154,7 +155,8 @@ describe("contenido real de servicios", () => {
     const datos = esquemaServicio.parse(parse(front));
     const nodos = nodosDeServicio(BASE, slug, datos, "USD 400");
     const servicio = tipo(nodos, "Service")!;
-    expect(servicio.serviceType).toBe(datos.titulo);
+    expect(servicio.name).toBe(datos.nombre);
+    expect(servicio.serviceType).toBe(datos.nombre);
     expect(servicio.description).toBe(datos.resumen);
     expect("offers" in servicio).toBe(slug === "consultas-por-whatsapp");
   });

@@ -223,7 +223,7 @@ test.describe("transiciones entre páginas", () => {
 
     await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }).click();
     await expect(page).toHaveURL(/\/servicios\/?$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tres servicios para trabajar menos a mano.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Servicios de automatización y software para pymes");
     // El link activo se actualiza porque el encabezado es el de la página nueva.
     await expect(
       page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Servicios", exact: true }),
@@ -253,7 +253,7 @@ test.describe("transiciones entre páginas", () => {
       };
       requestAnimationFrame(mirar);
     });
-    await page.getByRole("link", { name: /Ver el servicio\s*: Consultas por WhatsApp/ }).click();
+    await page.getByRole("link", { name: /Ver el servicio\s*: Bot de WhatsApp para consultas de precio y stock/ }).click();
     await expect(page).toHaveURL(/\/servicios\/consultas-por-whatsapp\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const nombreGrande = await page

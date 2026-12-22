@@ -113,7 +113,7 @@ test.describe("navegación a 1280 px", () => {
 
   test("el hero enlaza a los servicios", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("link", { name: /automatización con planillas y sistemas a medida/ })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: /Otros servicios: automatización de planillas y sistemas de gestión a medida/ })).toHaveAttribute(
       "href",
       "/servicios",
     );

@@ -15,15 +15,33 @@ import Footer from "../../components/Footer.astro";
     <section class="bg-white" aria-labelledby="titulo-servicios-pagina">
       <div class="mx-auto max-w-6xl px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-20">
         <h1 id="titulo-servicios-pagina" class="max-w-[20ch] text-[2.35rem] font-extrabold leading-[1.04] sm:text-5xl lg:text-[3.6rem]">
-          Tres servicios para trabajar menos a mano.
+          Servicios de automatización y software para pymes
         </h1>
         <p class="mt-5 max-w-[58ch] text-lg leading-relaxed text-tinta-suave md:mt-6 md:text-xl">
-          Los tres se hacen con el mismo método. Empezamos con un diagnóstico gratis de 20 minutos, acordamos por escrito
-          qué se va a lograr y cómo se mide, y lo ponemos en marcha con tu equipo.
+          Los tres servicios siguen el mismo método. Empiezan con una reunión sin costo y una propuesta escrita con
+          alcance, plazo y precio.
         </p>
       </div>
     </section>
-    <IndiceServicios />
+    <IndiceServicios datos />
+    <section class="border-t border-linea bg-mostrador" aria-labelledby="titulo-guia">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12">
+        <h2 id="titulo-guia" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
+          ¿Cuál corresponde a tu caso?
+        </h2>
+        <div class="max-w-[58ch] space-y-4 text-lg leading-relaxed lg:col-span-7">
+          <p>
+            La automatización trabaja sobre las planillas que ya usás y les quita la carga manual. Un sistema de gestión
+            las reemplaza cuando varias personas cargan el mismo proceso y no hay un dato confiable. Si no está claro, se
+            define en la reunión inicial.
+          </p>
+          <p>
+            Los servicios se pueden combinar, por ejemplo el bot con la automatización de planillas. Se cotizan juntos,
+            en una sola propuesta.
+          </p>
+        </div>
+      </div>
+    </section>
     <Contacto />
   </main>
   <Footer />

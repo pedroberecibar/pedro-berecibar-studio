@@ -51,6 +51,8 @@ El agente de IA que trae WhatsApp Business y los chatbots por suscripción no pu
 
 **Términos:** piloto, criterio de aceptación, derivar, reporte semanal, diagnóstico.
 
+**Texto visible:** el botón dice "Agendá una reunión sin costo". "Diagnóstico" queda como nombre interno de la reunión inicial de 20 minutos.
+
 **Sin decidir:** los montos exactos (están en el repo privado y entran al sitio en T2.2), el canal de agenda y el email de contacto.
 
 ## Brand Commitments

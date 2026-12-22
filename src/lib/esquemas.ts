@@ -16,14 +16,16 @@ export const esquemaCaso = z.object({
 export const firmas = ["celular", "planilla", "pantalla"] as const;
 
 export const esquemaServicio = z.object({
-  /** Nombre corto del servicio, para el menú, las filas y los títulos. */
+  /** Nombre completo del servicio: el h1 de la subpágina y el título de cada fila. */
+  nombre: z.string().min(1),
+  /** Nombre corto, para el menú, el pie, el mensaje de WhatsApp y las migas. */
   titulo: z.string(),
-  /** El problema en palabras del dueño. Es el titular de la fila en la home. */
+  /** Línea de apoyo "Para cuando…": la situación en la que sirve el servicio. Se muestra sin comillas. */
   problema: z.string(),
   /** Lo que se entrega. */
   entregables: z.array(z.string()).min(1),
   orden: z.number(),
-  /** Qué cambia para el cliente, en una oración. Es el titular de la subpágina. */
+  /** Bajada debajo del nombre: qué hace el servicio, en una oración. */
   resultado: z.string(),
   /** Cápsula de 40 a 60 palabras: qué es, para quién, dónde y cómo se mide. */
   resumen: z.string(),
