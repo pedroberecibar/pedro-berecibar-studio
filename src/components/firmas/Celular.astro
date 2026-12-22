@@ -76,7 +76,7 @@ const grande = tamano === "grande";
     max-width: 85%;
     border-radius: 1.1rem;
     padding: 0.6rem 0.85rem 0.45rem;
-    animation: entrar 0.5s var(--ease-salida) both;
+    animation: entrar var(--duration-charla) var(--ease-charla) both;
     animation-delay: var(--d);
   }
   .msg-cliente {
@@ -114,7 +114,6 @@ const grande = tamano === "grande";
     border-bottom-right-radius: 0.3rem;
   }
   @keyframes entrar {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(3px); }
-    to { opacity: 1; transform: none; filter: none; }
+    from { opacity: 0; transform: translateY(var(--distancia-corta)) scale(var(--escala-desde)); }
   }
 </style>

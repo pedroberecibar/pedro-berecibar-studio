@@ -236,18 +236,21 @@ const actual = (seccion?: string) => {
       transform var(--duration-media) var(--ease-salida),
       opacity var(--duration-media) var(--ease-salida);
   }
-  #encabezado > div {
-    transition: transform var(--duration-media) var(--ease-salida);
-  }
-  #encabezado[data-compacto]::before,
-  #encabezado[data-compacto]::after {
-    transform: scaleY(0.875);
-  }
   #encabezado[data-compacto]::after {
     opacity: 1;
   }
-  #encabezado[data-compacto] > div {
-    transform: translateY(-0.3rem);
+  /* Con movimiento reducido no se compacta: solo aparece la sombra. */
+  @media (prefers-reduced-motion: no-preference) {
+    #encabezado > div {
+      transition: transform var(--duration-media) var(--ease-salida);
+    }
+    #encabezado[data-compacto]::before,
+    #encabezado[data-compacto]::after {
+      transform: scaleY(0.875);
+    }
+    #encabezado[data-compacto] > div {
+      transform: translateY(-0.3rem);
+    }
   }
 
   /* Links de escritorio: una línea se dibuja bajo el link que recibe el puntero. */
@@ -261,20 +264,32 @@ const actual = (seccion?: string) => {
     height: 2px;
     border-radius: 1px;
     background: var(--color-pobit-500);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--duration-media) var(--ease-salida);
+    opacity: 0;
+    transition: opacity var(--duration-media) var(--ease-salida);
   }
   .enlace-nav[aria-current]::after {
     display: none;
   }
   @media (hover: hover) and (min-width: 64rem) {
     .enlace-nav:hover::after {
-      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enlace-nav::after {
+      opacity: 1;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duration-media) var(--ease-salida);
+    }
+    @media (hover: hover) and (min-width: 64rem) {
+      .enlace-nav:hover::after {
+        transform: scaleX(1);
+      }
     }
   }
 
-  /* El ícono del botón pasa de tres rayas a cruz girando. */
+  /* El ícono del botón pasa de tres rayas a cruz girando. Con movimiento reducido, se funden. */
   .icono {
     transform-box: fill-box;
     transform-origin: center;
@@ -282,27 +297,37 @@ const actual = (seccion?: string) => {
       opacity var(--duration-corta) var(--ease-suave),
       transform var(--duration-media) var(--ease-suave);
   }
-  .icono-cerrar {
+  .icono-cerrar,
+  [aria-expanded="true"] .icono-abrir {
     opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
   }
   [aria-expanded="true"] .icono-cerrar {
     opacity: 1;
-    transform: none;
   }
-  [aria-expanded="true"] .icono-abrir {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.6);
+  @media (prefers-reduced-motion: no-preference) {
+    .icono-cerrar {
+      transform: rotate(-90deg) scale(0.6);
+    }
+    [aria-expanded="true"] .icono-cerrar {
+      transform: none;
+    }
+    [aria-expanded="true"] .icono-abrir {
+      transform: rotate(90deg) scale(0.6);
+    }
   }
 
   /* Menú del celular: baja revelándose con clip-path y sus links entran uno tras otro. Al cerrar es más rápido.
      El texto no se desvanece: queda opaco todo el tiempo, así el contraste se mantiene. */
   @media (max-width: 63.999rem) {
+    #menu-principal[data-cerrado] {
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
     #menu-principal {
       clip-path: inset(0 -3rem -3rem -3rem);
     }
     #menu-principal[data-cerrado] {
-      visibility: hidden;
       transform: translateY(-0.75rem);
       clip-path: inset(0 -3rem 100% -3rem);
     }
@@ -329,6 +354,15 @@ const actual = (seccion?: string) => {
     #menu-principal[data-cerrado] > a {
       transform: translateY(1.25rem);
       transition-delay: 0ms;
+    }
+  }
+  /* Con movimiento reducido el menú no cae ni se recorta: se funde al abrir y se va de golpe al cerrar. */
+  @media (max-width: 63.999rem) and (prefers-reduced-motion: reduce) {
+    #menu-principal[data-cerrado] {
+      opacity: 0;
+    }
+    #encabezado[data-listo] #menu-principal:not([data-cerrado]) {
+      transition: opacity var(--duration-media) var(--ease-salida);
     }
   }
 </style>

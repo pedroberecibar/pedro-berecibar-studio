@@ -129,13 +129,13 @@ const whatsapp = linkWhatsApp(
 <style>
   /* El celular sube y se asienta; el reporte llega después, ya con la charla en marcha. */
   .chat {
-    animation: subir-celular 900ms var(--ease-salida) backwards;
+    animation: subir-celular var(--duration-escena) var(--ease-salida) backwards;
   }
   .reporte {
-    animation: llegar-reporte 900ms var(--ease-salida) 500ms backwards;
+    animation: llegar-reporte var(--duration-escena) var(--ease-salida) 500ms backwards;
   }
   @keyframes subir-celular {
-    from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-larga)) scale(0.98); }
+    from { opacity: 0; filter: blur(var(--desenfoque-suave)); transform: translateY(var(--distancia-larga)); }
   }
   @keyframes llegar-reporte {
     from { opacity: 0; transform: translate(var(--distancia-media), var(--distancia-larga)); }
@@ -145,7 +145,7 @@ const whatsapp = linkWhatsApp(
     max-width: 85%;
     border-radius: 1.1rem;
     padding: 0.6rem 0.85rem 0.45rem;
-    animation: entrar 0.5s var(--ease-salida) both;
+    animation: entrar var(--duration-charla) var(--ease-charla) both;
     animation-delay: var(--d);
   }
   .msg-cliente {
@@ -197,26 +197,21 @@ const whatsapp = linkWhatsApp(
   .burbuja-escribe span:nth-child(3) { animation-delay: calc(var(--d) + 0.3s); }
   .fila-nueva {
     background: linear-gradient(var(--color-resaltador), var(--color-resaltador)) no-repeat 0 0 / 0% 100%;
-    animation: resaltar 0.7s var(--ease-salida) both;
+    animation: resaltar var(--duration-barrido) var(--ease-morph) both;
     animation-delay: 2.4s;
   }
   @keyframes entrar {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(3px); }
-    to { opacity: 1; transform: none; filter: none; }
+    from { opacity: 0; transform: translateY(var(--distancia-corta)) scale(var(--escala-desde)); }
   }
   @keyframes escribiendo {
-    0% { opacity: 0; transform: translateY(6px) scale(0.92); }
-    20%, 80% { opacity: 1; transform: none; }
-    100% { opacity: 0; transform: translateY(-2px) scale(0.96); }
+    0%, 100% { opacity: 0; transform: scale(var(--escala-desde)); }
+    20%, 80% { opacity: 1; transform: scale(1); }
   }
   @keyframes punto {
     0%, 100% { transform: translateY(0); opacity: 0.5; }
-    50% { transform: translateY(-3px); opacity: 1; }
+    50% { transform: translateY(calc(var(--distancia-corta) * -0.5)); opacity: 1; }
   }
   @keyframes resaltar {
     to { background-size: 100% 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .escribiendo { display: none; }
   }
 </style>
