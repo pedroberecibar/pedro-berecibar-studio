@@ -1,0 +1,23 @@
+---
+// Preguntas y respuestas de un bloque brote: la home y las subpáginas usan la misma lista. El movimiento (altura y giro
+// del "+") está en la clase .acordeon de global.css.
+interface Props {
+  preguntas: { pregunta: string; respuesta: string }[];
+}
+
+const { preguntas } = Astro.props;
+---
+
+<div class="acordeon mt-7 divide-y divide-pobit-200 border-y border-pobit-200 md:mt-8 lg:mt-10">
+  {
+    preguntas.map((q) => (
+      <details class="group">
+        <summary class="flex min-h-17 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug marker:hidden md:text-xl md:leading-snug">
+          <span class="text-balance">{q.pregunta}</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="size-[1.375rem] shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
+        </summary>
+        <p class="cuerpo max-w-[60ch] pb-6 text-tinta-suave">{q.respuesta}</p>
+      </details>
+    ))
+  }
+</div>
