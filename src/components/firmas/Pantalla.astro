@@ -45,7 +45,7 @@ const pedidos = [
         </dl>
         <ol class="mt-3 divide-y divide-linea border-t border-linea text-[0.95rem]">
           <li class="paso flex gap-3 py-2" style="--d:.3s"><span class="tabular w-16 shrink-0 text-tinta-suave">09:12</span><span>Pedido cargado</span></li>
-          <li class="paso flex gap-3 py-2" style="--d:.9s"><span class="tabular w-16 shrink-0 text-tinta-suave">09:12</span><span><Marca anima retraso={1.4}>Stock descontado solo</Marca></span></li>
+          <li class="paso flex gap-3 py-2" style="--d:.9s"><span class="tabular w-16 shrink-0 text-tinta-suave">09:12</span><span><Marca anima retraso={1.4}>Stock descontado automáticamente</Marca></span></li>
           <li class="paso flex gap-3 py-2" style="--d:1.8s"><span class="tabular w-16 shrink-0 text-tinta-suave">11:40</span><span>Listo para entregar</span></li>
         </ol>
       </div>
@@ -64,7 +64,7 @@ const pedidos = [
                 <span class="tabular font-semibold">#{p.numero}</span>
                 <span class="text-tinta-suave">{p.estado}</span>
               </span>
-              {p.actual && <span class="mt-1 block text-xs"><Marca anima retraso={0.7}>stock descontado solo</Marca></span>}
+              {p.actual && <span class="mt-1 block text-xs"><Marca anima retraso={0.7}>stock descontado automáticamente</Marca></span>}
             </li>
           ))
         }
