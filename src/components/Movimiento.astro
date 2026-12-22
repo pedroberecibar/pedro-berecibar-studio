@@ -2,19 +2,29 @@
 // Script de movimiento de todo el sitio. No dibuja nada: marca con .visto lo que entra a la pantalla y arranca
 // los conteos. El CSS (src/styles/global.css) decide cómo se ve cada aparición, una distinta por tipo de contenido.
 //
+// Corre igual con movimiento reducido: ahí el CSS deja las apariciones en fundidos y este script no cuenta números.
+// El modo está en <html data-mov="pleno|quieto">, que mantiene el script de Base.astro.
+//
 // Mejora progresiva: sin este script el contenido está a la vista; el estado inicial lo pone .mov-listo, que agrega
-// el script de Base.astro solo cuando hay JS y no hay movimiento reducido.
+// el script de Base.astro solo cuando hay JS.
+//
+// Atributos para los componentes:
+// - data-mov="<tipo>" o data-escena: la pieza que aparece. Recibe .visto una sola vez.
+// - data-umbral="0.4": arranca cuando se ve esa parte de la pieza (para las piezas grandes). Sin el atributo, 0.1.
+// - data-contar: el número cuenta desde 0. Solo para mediciones.
 ---
 
 <script>
   import { formatearEntero, numeroEnTexto, retrasoEscalonado, valorDeConteo } from "../lib/movimiento";
 
-  const SELECTOR_APARICIONES = "main h2, [data-mov], [data-escena]";
+  // Dentro de body: <html> también lleva data-mov, con el modo.
+  const SELECTOR_APARICIONES = "body [data-mov], body [data-escena]";
+  const UMBRAL = 0.1;
 
   let observador: IntersectionObserver | null = null;
 
-  function sinMovimiento(): boolean {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function quieto(): boolean {
+    return document.documentElement.dataset.mov === "quieto";
   }
 
   // Espera a que termine la transición entre páginas (Astro marca <html data-astro-transition> mientras dura),
@@ -50,10 +60,10 @@
     el.append(capa);
     el.classList.add("contando");
 
-    const duracion = 1000;
+    const duracion = 1200;
     const inicio = performance.now();
     const paso = (ahora: number) => {
-      const progreso = Math.min(1, (ahora - inicio) / duracion);
+      const progreso = quieto() ? 1 : Math.min(1, (ahora - inicio) / duracion);
       capa.textContent = `${n.antes}${formatearEntero(valorDeConteo(n.valor, progreso))}${n.despues}`;
       if (progreso < 1) requestAnimationFrame(paso);
       else {
@@ -70,15 +80,29 @@
     if (final === undefined) return;
     const despues = Number(el.dataset.despues ?? 0);
     window.setTimeout(() => {
+      if (el.textContent === final) return;
       el.textContent = final;
       el.classList.add("sube");
     }, despues);
   }
 
+  // Con movimiento reducido los números no cambian a la vista: muestran su valor final desde el principio.
+  function mostrarFinales(): void {
+    document.querySelectorAll<HTMLElement>("[data-final]").forEach((el) => {
+      if (el.dataset.final !== undefined) el.textContent = el.dataset.final;
+    });
+  }
+
+  // Parte visible de la pieza, de 0 a 1. Una pieza más alta que la pantalla se mide contra la pantalla.
+  function parteVisible(entrada: IntersectionObserverEntry): number {
+    const alto = Math.min(entrada.boundingClientRect.height, entrada.rootBounds?.height ?? Infinity);
+    return alto > 0 ? entrada.intersectionRect.height / alto : 1;
+  }
+
   async function revelar(el: HTMLElement): Promise<void> {
     if (el.hasAttribute("data-escena")) await esperarTransicion();
     el.classList.add("visto");
-    if (el.hasAttribute("data-contar")) contar(el);
+    if (el.hasAttribute("data-contar") && !quieto()) contar(el);
     el.querySelectorAll<HTMLElement>("[data-final]").forEach(programarCambio);
   }
 
@@ -98,16 +122,8 @@
     observador?.disconnect();
     observador = null;
 
-    // Con movimiento reducido todo queda en su estado final, sin animar nada.
-    if (sinMovimiento()) {
-      document.documentElement.classList.remove("mov-listo");
-      document.querySelectorAll<HTMLElement>("[data-final]").forEach((el) => {
-        if (el.dataset.final !== undefined) el.textContent = el.dataset.final;
-      });
-      return;
-    }
-
     document.documentElement.classList.add("mov-listo");
+    if (quieto()) mostrarFinales();
     escalonar();
 
     const objetivos = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR_APARICIONES));
@@ -120,17 +136,22 @@
     observador = new IntersectionObserver(
       (entradas, obs) => {
         for (const entrada of entradas) {
-          if (!entrada.isIntersecting) continue;
-          obs.unobserve(entrada.target);
-          void revelar(entrada.target as HTMLElement);
+          const el = entrada.target as HTMLElement;
+          if (!entrada.isIntersecting || parteVisible(entrada) < Number(el.dataset.umbral ?? UMBRAL)) continue;
+          obs.unobserve(el);
+          void revelar(el);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+      { rootMargin: "0px 0px -8% 0px", threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
     objetivos.forEach((el) => observador?.observe(el));
   }
 
   document.addEventListener("astro:page-load", iniciar);
+  // La preferencia puede cambiar con la página abierta. El CSS cambia solo; acá se cierran los números pendientes.
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+    if (e.matches) mostrarFinales();
+  });
   document.addEventListener("astro:before-swap", () => {
     observador?.disconnect();
     observador = null;

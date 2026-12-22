@@ -100,7 +100,7 @@ const servicios = (await getCollection("servicios"))
     transition: transform var(--duration-media) var(--ease-salida);
   }
   @media (hover: hover) {
-    .fila:hover .area-texto { transform: translateX(6px); }
+    .fila:hover .area-texto { transform: translateX(var(--distancia-corta)); }
   }
   .area-firma { grid-area: firma; }
   .area-ver { grid-area: ver; min-height: 2.75rem; }
