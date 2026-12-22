@@ -1,4 +1,4 @@
-// Origen del diagnóstico: agrega al mensaje de WhatsApp la página desde la que llegó la consulta,
+// Origen de la consulta: agrega al mensaje de WhatsApp la página desde la que llegó la consulta,
 // para saber qué página trae cada pedido. Sin analítica ni cookies: viaja en el texto que escribe la persona.
 
 /** Deja la ruta lista para mostrar: sin query, sin hash y sin barra final. La raíz queda como "/". */
@@ -11,8 +11,8 @@ export function rutaDeOrigen(ruta: string): string {
 
 /**
  * Agrega "(desde <ruta>)" al mensaje. Si el mensaje termina en punto, el origen va antes del punto.
- * Ejemplo: "Hola Pedro, quiero agendar el diagnóstico." + "/servicios/sistemas-a-medida/"
- * → "Hola Pedro, quiero agendar el diagnóstico (desde /servicios/sistemas-a-medida)."
+ * Ejemplo: "Hola Pedro, quiero agendar la reunión." + "/servicios/sistemas-a-medida/"
+ * → "Hola Pedro, quiero agendar la reunión (desde /servicios/sistemas-a-medida)."
  */
 export function mensajeConOrigen(mensaje: string, ruta: string): string {
   const base = mensaje.trim();

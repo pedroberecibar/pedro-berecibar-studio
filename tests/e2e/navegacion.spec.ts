@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const enlaces = [
   { texto: "Servicios", href: "/servicios" },
-  { texto: "Cómo trabajo", href: "/#como-funciona" },
+  { texto: "Método", href: "/#como-funciona" },
   { texto: "Precio", href: "/#precio" },
   { texto: "Preguntas", href: "/#preguntas" },
   { texto: "Sobre mí", href: "/#sobre-mi" },

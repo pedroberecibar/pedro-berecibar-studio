@@ -326,7 +326,7 @@ La hoja del signature a las 12 columnas sobre mostrador: la cifra a la izquierda
 Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El número va en `cifra` y la moneda a 2rem; la garantía va en un recuadro brote, y "No incluye" visible y más chico.
 
 ### La persona con el contacto
-Bloque verde Pobit de cierre: foto real a la izquierda y, a la derecha, el título, dos líneas de bio y los botones. Sin foto queda solo el texto, sin recuadro provisorio.
+Bloque verde Pobit de cierre (`Contacto` con `conPersona`): foto real 4:5 a la izquierda (4:3 en celular) y, a la derecha, el título, dos líneas de bio y los botones. La foto aparece sola cuando existe `src/assets/pedro.*`, sin metadatos EXIF. Sin foto, el título va arriba y debajo la persona en 5/12 y el contacto en 7/12, sin recuadro provisorio.
 
 ### La subpágina de un servicio
 Cinco bloques: la promesa con su firma, el antes y después sobre noche, la tarjeta de la oferta sobre mostrador (con la medición junto a la garantía), las preguntas sobre brote y el cierre.
@@ -363,6 +363,7 @@ Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con e
 - **Precio:** no cuenta. El conteo (`data-contar`) se permite solo en mediciones.
 - **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
+- **Foto del cierre:** una cortina sube de abajo hacia arriba (900ms, `--ease-morph`). Con movimiento reducido es un fundido.
 - **Antes y después:** el "después" llega 300ms después.
 - **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y marca solo "lo que el sistema hizo solo".
 

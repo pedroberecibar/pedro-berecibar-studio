@@ -4,7 +4,7 @@ import Logo from "./Logo.astro";
 // Los links son absolutos (/ + ancla) para que funcionen igual desde la home y desde cualquier subpágina.
 const links = [
   { href: "/servicios", texto: "Servicios", seccion: "/servicios" },
-  { href: "/#como-funciona", texto: "Cómo trabajo" },
+  { href: "/#como-funciona", texto: "Método" },
   { href: "/#precio", texto: "Precio" },
   { href: "/#preguntas", texto: "Preguntas" },
   { href: "/#sobre-mi", texto: "Sobre mí" },
@@ -34,7 +34,7 @@ const actual = (seccion?: string) => {
       <a
         href="/#contacto"
         class="boton hidden min-h-11 items-center rounded-boton bg-pobit-700 px-5 text-[0.95rem] font-semibold text-white no-underline hover:bg-pobit-800 sm:inline-flex"
-        >Agendá el diagnóstico</a
+        >Agendá una reunión</a
       >
       <button
         type="button"
@@ -86,7 +86,7 @@ const actual = (seccion?: string) => {
         href="/#contacto"
         style={`--i:${links.length}`}
         class="boton mt-4 inline-flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-[1.05rem] font-semibold text-white no-underline hover:bg-pobit-800 sm:hidden"
-        >Agendá el diagnóstico</a
+        >Agendá una reunión</a
       >
     </nav>
   </div>

@@ -388,14 +388,25 @@
   .mov-listo [data-mov="banda"]:not(.visto) {
     clip-path: inset(12% min(5%, 1rem) 0 min(5%, 1rem) round 28px);
   }
+
+  /* Foto del cierre: una cortina que sube. Se recorta la imagen y no la pieza observada, para que el disparo la vea. */
+  [data-mov="cortina"] img {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--duration-escena) var(--ease-morph);
+  }
+  .mov-listo [data-mov="cortina"]:not(.visto) img {
+    clip-path: inset(100% 0 0 0);
+  }
 }
 
 /* Movimiento reducido: los barridos grandes pasan a fundido. */
 @media screen and (prefers-reduced-motion: reduce) {
-  [data-mov="banda"] {
+  [data-mov="banda"],
+  [data-mov="cortina"] img {
     transition: opacity var(--duration-larga) var(--ease-salida);
   }
-  .mov-listo [data-mov="banda"]:not(.visto) {
+  .mov-listo [data-mov="banda"]:not(.visto),
+  .mov-listo [data-mov="cortina"]:not(.visto) img {
     opacity: 0;
   }
 }
