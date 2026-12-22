@@ -305,7 +305,7 @@ Bisel tinta con barra de estado (hora, isla, señal, batería), cabecera de cont
 Tarjeta de una fila, solapada al pie del celular: "Esta semana", la cifra en display 800 a 1.5rem, "respondidas por el bot" con el resaltador y el chip "Ejemplo". Donde no entra en una fila (celular, y 1024–1279px) la cifra baja a un segundo renglón. El 142 rueda a 143 (`--duration-media`, `--ease-suave`) en el instante en que llega la primera respuesta, y después pasa el resaltador. El texto real es siempre 143.
 
 ### Signature: el reporte
-Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y números tabulares. En la versión grande, barras apiladas de 7 días (verde Pobit = resueltas solas, verde claro = pasadas a una persona) sobre fondo mostrador.
+Tarjeta con título display 700, rótulo de ejemplo, filas dt/dd con divisores y números tabulares. En la versión grande, barras apiladas de 7 días (verde Pobit = respondidas por el bot, verde claro = derivadas a una persona) sobre fondo mostrador.
 
 ### Signature: la planilla
 Tarjeta con título display 700 ("Lista de precios, 07:00") y chip "Ejemplo". Dos columnas: "Lista del proveedor" a la izquierda y "Tu lista" a la derecha, con filas de 5rem alineadas, divisores de 1px y precios tabulares. Las celdas que cambiaron se pintan con el resaltador y llevan debajo el rótulo "actualizado solo, 07:00" en label. En la versión grande el marcador se pasa de izquierda a derecha celda por celda y el rótulo aparece después; con `prefers-reduced-motion` el rótulo solo se funde.
@@ -320,7 +320,7 @@ Las tres firmas (celular, planilla, pantalla) comparten la prop `tamano`. **Gran
 Bloque noche a todo el ancho, con h2 declaración en blanco. Los cuatro pasos van unidos por un riel (horizontal en escritorio, vertical en celular) con nodos de 2.75rem, y el riel completo es el protagonista: no hay números gigantes. Cada paso lleva título, un texto corto y lo que el dueño recibe ("Recibís: …"), con tilde; en escritorio esas filas se alinean entre columnas. Al pie, separado por una línea `pobit-800`, va el índice de servicios "en banda" (prop `otrosServicios` de `ComoFunciona`), con la firma mini sobre una placa blanca. El foco se marca en `pobit-200`.
 
 ### El reporte protagonista
-La hoja del signature a las 12 columnas sobre mostrador: la cifra a la izquierda, las barras al centro y "Lo más consultado" a la derecha. "Ejemplo con datos inventados" va dentro de la misma figura que la cifra. Sin fila de cifras de apoyo.
+La hoja del signature a las 12 columnas sobre mostrador: la cifra a la izquierda, las barras al centro y "Lo más consultado" a la derecha. "Ejemplo con datos inventados" va dentro de la misma figura que la cifra. Sin fila de cifras de apoyo. El título va centrado arriba, en h2 estándar. Los totales se calculan de los mismos días que dibujan las barras. En celular se apila: cifra, barras y lista.
 
 ### La tarjeta de precio
 Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El número va en `cifra` y la moneda a 2rem; la garantía va en un recuadro brote, y "No incluye" visible y más chico.
@@ -356,7 +356,7 @@ Están en `@theme static` de `src/styles/global.css`.
 
 ### Una aparición por tipo de contenido
 Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con el 10% visible; las piezas grandes llevan `data-umbral="0.4"` y arrancan con el 40%.
-- **Barras del reporte:** crecen desde la base con `scaleY`, una tras otra, y después el resaltador marca "lo más consultado".
+- **El reporte:** cifra, barras y lista tienen cada una su disparo, con el 40% visible: en escritorio entran juntas y en celular, una por una. La cifra cuenta hasta 143 (1200ms) mientras las barras crecen desde la base con `scaleY`, cada 60ms; después el resaltador marca "respondidas por el bot" y, por último, "Cemento 50 kg". `--m` dice cuándo le toca a cada marca.
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
 - **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve. Las filas bajas (`compacta` y `en-banda`) recorren 16px, con 90ms entre una y otra; las altas, 32px y 110ms.
 - **Riel del método:** cada nodo pasa de anillo a relleno y su línea se llena hacia el paso siguiente (`background-size`). El texto está quieto y a la vista. Los pasos van en cola, de a uno cada 480ms (`data-cola`), siempre desde el primero: el nodo se empieza a llenar cuando su línea está por llegar. En celular el riel va atado al scroll (`animation-timeline: view()`): se llena hasta el 60% del alto de la pantalla y vuelve atrás al subir. Con movimiento reducido, o sin `animation-timeline`, se llena por tiempo al llegar a cada paso.
