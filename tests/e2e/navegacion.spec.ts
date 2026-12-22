@@ -10,8 +10,10 @@ const enlaces = [
 ];
 
 async function esperarAnimaciones(page: Page) {
-  // La charla del hero se anima una vez al entrar: axe mide el estado final.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+  // La charla del hero se anima una vez al entrar: axe mide el estado final. El riel del método, atado al scroll, se descarta.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState !== "running"),
+  );
 }
 
 test.describe("navegación a 360 px", () => {
