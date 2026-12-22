@@ -20,8 +20,9 @@ for (const { nombre, width, height } of viewports) {
       );
 
       // La charla del hero se anima una vez al entrar: axe mide el estado final.
+      // El riel del método va atado al scroll y no termina nunca: se descarta.
       await page.waitForFunction(() =>
-        document.getAnimations().every((a) => a.playState !== "running"),
+        document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState !== "running"),
       );
 
       const resultados = await new AxeBuilder({ page }).analyze();

@@ -155,6 +155,7 @@
   --duration-dibujo: 520ms;
   --duration-barrido: 700ms;
   --duration-medicion: 900ms;
+  --duration-profundidad: 700ms;
   --duration-escena: 900ms;
   --duration-cruce: 280ms;
 
@@ -176,7 +177,6 @@
   --distancia-larga: 32px;
   --desenfoque-suave: 4px;
   --escala-desde: 0.92;
-  --escala-nodo: 0.6;
 }
 
 /* Movimiento reducido: menos y más suave, no apagado. Con los tokens espaciales en 0, el mismo CSS queda en fundidos. */
@@ -187,10 +187,10 @@
     --distancia-larga: 0px;
     --desenfoque-suave: 0px;
     --escala-desde: 1;
-    --escala-nodo: 1;
     --duration-media: 250ms;
     --duration-larga: 300ms;
     --duration-escena: 300ms;
+    --duration-profundidad: 300ms;
   }
 }
 
@@ -290,6 +290,37 @@
     stroke-dashoffset: 1.08;
   }
 
+  /* Precio: la tarjeta pasa de plana a flotante. La sombra es de un pseudo-elemento, así se anima solo su opacidad.
+     La tarjeta está siempre a la vista y el número no cambia. */
+  [data-mov="tarjeta"] {
+    transition: transform var(--duration-profundidad) var(--ease-salida);
+  }
+  [data-mov="tarjeta"]::after {
+    content: "";
+    position: absolute;
+    /* Llega hasta el borde de 1px: con 0, la sombra lo pinta y lo ensucia. */
+    inset: -1px;
+    border-radius: inherit;
+    box-shadow: var(--shadow-flotante);
+    pointer-events: none;
+    transition: opacity var(--duration-profundidad) var(--ease-salida);
+  }
+  .mov-listo [data-mov="tarjeta"]:not(.visto) {
+    transform: translateY(var(--distancia-media));
+  }
+  .mov-listo [data-mov="tarjeta"]:not(.visto)::after {
+    opacity: 0;
+  }
+  /* Sus tildes esperan a que la tarjeta termine de subir. En celular la lista queda más abajo y llega después sola. */
+  .mov-listo [data-mov="tarjeta"]:not(.visto) [data-mov="tildes"] svg path[pathLength] {
+    stroke-dashoffset: 1.08;
+  }
+  @media (min-width: 64rem) {
+    [data-mov="tarjeta"] [data-mov="tildes"] svg path[pathLength] {
+      transition-delay: calc(var(--r, 0ms) + 450ms);
+    }
+  }
+
   /* Índice de servicios: cada fila entra desde el costado. El divisor no se mueve.
      El .mov-listo le gana en especificidad al transition propio de .fila; sin él, la fila aparece de golpe. */
   .mov-listo [data-mov="fila"] > a {
@@ -303,21 +334,28 @@
     opacity: 0;
     transform: translateX(calc(var(--distancia-larga) * -1));
   }
+  /* Las filas bajas (al pie del método y en el cierre de una subpágina) son un apoyo: se corren la mitad. */
+  .mov-listo :is([data-variante="en-banda"], [data-variante="compacta"]) [data-mov="fila"]:not(.visto) > a {
+    transform: translateX(calc(var(--distancia-media) * -1));
+  }
 
-  /* Cómo funciona: el número aparece, su línea se dibuja hacia el paso siguiente y después llega el texto. */
+  /* El riel del método: el nodo pasa de anillo a relleno y su línea se llena hacia el paso siguiente. El texto está
+     quieto y a la vista. Los pasos van en cola (data-cola): el nodo se empieza a llenar cuando el riel está por llegar. En celular
+     el riel va atado al scroll, más abajo; con movimiento reducido o sin animation-timeline también corre esto. */
   [data-mov="paso"] [data-num] {
+    box-shadow: inset 0 0 0 2px var(--color-pobit-200);
     transition:
-      transform var(--duration-media) var(--ease-salida),
-      opacity var(--duration-media) var(--ease-salida);
+      background-color var(--duration-media) var(--ease-salida),
+      color var(--duration-media) var(--ease-salida);
+    transition-delay: var(--r, 0ms);
   }
   .mov-listo [data-mov="paso"]:not(.visto) [data-num] {
-    transform: scale(var(--escala-nodo));
-    opacity: 0;
+    background-color: transparent;
+    color: var(--color-pobit-200);
   }
-  /* La línea se llena con background-size, que vale en los dos modos. */
   [data-mov="paso"] [data-linea] {
-    background: linear-gradient(var(--color-pobit-200), var(--color-pobit-200)) no-repeat 0 0 / 100% 100%;
-    transition: background-size var(--duration-dibujo) var(--ease-morph) 100ms;
+    background: linear-gradient(var(--color-pobit-200), var(--color-pobit-200)) no-repeat 0 0 / 100% 100% var(--color-pobit-700);
+    transition: background-size var(--duration-dibujo) var(--ease-morph) calc(var(--r, 0ms) + 80ms);
   }
   .mov-listo [data-mov="paso"]:not(.visto) [data-linea] {
     background-size: 100% 0%;
@@ -335,15 +373,6 @@
   .sube {
     display: inline-block;
     animation: sube var(--duration-media) var(--ease-salida) backwards;
-  }
-
-  /* Pasos: el texto se descubre de arriba hacia abajo, como si se corriera una tapa. */
-  [data-mov="paso"] [data-texto] {
-    clip-path: inset(0 0 0 0);
-    transition: clip-path var(--duration-larga) var(--ease-morph) 100ms;
-  }
-  .mov-listo [data-mov="paso"]:not(.visto) [data-texto] {
-    clip-path: inset(0 0 100% 0);
   }
 
   /* Banda de cierre: el verde se abre desde adentro hasta tomar todo el ancho. El recorte lateral es menor que el margen
@@ -383,13 +412,11 @@
 
 /* Movimiento reducido: los barridos grandes pasan a fundido. */
 @media screen and (prefers-reduced-motion: reduce) {
-  [data-mov="paso"] [data-texto],
   [data-mov="banda"],
   [data-mov="cortina"] img,
   [data-mov="contraste"] > :last-child {
     transition: opacity var(--duration-larga) var(--ease-salida);
   }
-  .mov-listo [data-mov="paso"]:not(.visto) [data-texto],
   .mov-listo [data-mov="banda"]:not(.visto),
   .mov-listo [data-mov="cortina"]:not(.visto) img,
   .mov-listo [data-mov="contraste"]:not(.visto) > :last-child {
@@ -397,10 +424,31 @@
   }
 }
 
-/* En escritorio los cuatro pasos están a la vista juntos y se encadenan. */
-@media screen and (min-width: 64rem) {
-  [data-mov="paso"] [data-num] { transition-delay: var(--r, 0ms); }
-  [data-mov="paso"] :is([data-linea], [data-texto]) { transition-delay: calc(var(--r, 0ms) + 100ms); }
+/* El riel en celular: lo único del sitio atado al scroll. Se llena hasta una línea fija, al 60% del alto de la pantalla,
+   y vuelve atrás si se sube. Los márgenes de view() dejan esa línea como única zona visible: el avance de cada tramo es
+   la parte que ya la cruzó. */
+@keyframes riel-tramo {
+  from { background-size: 100% 0%; }
+  to { background-size: 100% 100%; }
+}
+@keyframes riel-nodo {
+  from { background-color: transparent; color: var(--color-pobit-200); }
+  to { background-color: var(--color-brote); color: var(--color-noche); }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+    [data-mov="paso"] :is([data-num], [data-linea]) {
+      transition: none;
+      animation: riel-nodo linear both;
+      animation-timeline: view(block 60% 40%);
+      /* El nodo cambia en unos 9px de scroll: a mitad del cambio el número casi no se lee, y así ese tramo es mínimo. */
+      animation-range: cover 40% cover 60%;
+    }
+    [data-mov="paso"] [data-linea] {
+      animation-name: riel-tramo;
+      animation-range: cover;
+    }
+  }
 }
 
 /* Conteo de una medición: lo hace el script, solo con movimiento pleno. Mientras cuenta, el texto real queda debajo,

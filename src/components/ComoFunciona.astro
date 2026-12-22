@@ -1,65 +1,93 @@
 ---
-// El método es el mismo para las tres líneas de servicio: lo que cambia es qué se construye en el paso 3.
+import IndiceServicios from "./servicios/IndiceServicios.astro";
+
+interface Props {
+  /** Suma al pie de la banda las filas de los otros servicios. Quien lo activa saca el índice suelto de la página:
+      las dos listas juntas repetirían el nombre de transición de cada firma. */
+  otrosServicios?: boolean;
+}
+
+const { otrosServicios = false } = Astro.props;
+
+// El método es el mismo para los tres servicios: lo que cambia es qué se construye en la tercera etapa.
 const pasos = [
   {
-    titulo: "Charlamos 20 minutos",
+    titulo: "Reunión inicial",
     texto:
-      "Me contás qué te come tiempo, cómo lo hacés hoy y con qué herramientas. Si no hay un caso claro, te lo digo ahí.",
-    recibis: "Sin costo y sin compromiso.",
+      "En 20 minutos contás qué tarea lleva más tiempo y cómo se hace hoy. Si no hay un caso claro, lo sabés en esa misma reunión.",
+    recibis: "una opinión clara sobre si conviene avanzar, sin costo.",
   },
   {
-    titulo: "Veo cómo trabajás",
+    titulo: "Relevamiento y propuesta",
     texto:
-      "Miro tus planillas o tu sistema y cómo se hace la tarea en el día a día, con quien la hace. Anotamos qué se resuelve y qué queda afuera.",
-    recibis: "Una propuesta de una página, con alcance, plazo y precio.",
+      "Pobit revisa tus planillas o tu sistema con la persona que hace la tarea todos los días. Queda por escrito qué se resuelve y qué queda afuera.",
+    recibis: "una propuesta de una página, con alcance, plazo y precio.",
   },
   {
-    titulo: "Lo construyo",
+    titulo: "Desarrollo y prueba",
     texto:
-      "Armo el bot, la automatización o el sistema que acordamos, sobre las herramientas que ya usás. Lo probamos juntos con tus datos.",
-    recibis: "Todo queda a tu nombre.",
+      "El bot, la automatización o el sistema se construye sobre las herramientas que ya usás. Lo probás con tus datos antes de usarlo en el día a día.",
+    recibis: "las cuentas, los datos y el código, a tu nombre.",
   },
   {
-    titulo: "Lo medimos",
+    titulo: "Medición del resultado",
     texto:
-      "Antes de empezar acordamos cómo se mide que funciona. Después lo revisamos juntos con datos reales.",
-    recibis: "Un reporte o un tablero con lo que el sistema hizo.",
+      "Antes de empezar se fija por escrito el resultado esperado. Al final, se compara con datos reales.",
+    recibis: "un reporte con lo que hizo el sistema frente a lo acordado.",
   },
 ];
 ---
 
-<section id="como-funciona" class="border-t border-linea bg-mostrador" aria-labelledby="titulo-como">
-  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-    <h2 id="titulo-como" class="max-w-[24ch] text-3xl font-extrabold leading-tight md:text-[2.6rem]">
-      Cómo trabajo, de la primera charla a que ande.
-    </h2>
-    <p class="mt-4 max-w-[56ch] text-lg leading-relaxed text-tinta-suave">
-      Son los mismos cuatro pasos para un bot de consultas, una automatización con planillas o un sistema a medida.
-    </p>
-    <ol class="mt-12 grid gap-0 lg:grid-cols-4 lg:gap-8" data-escalonar data-paso="200" data-tope="600">
+<section id="como-funciona" class="bg-noche text-white" aria-labelledby="titulo-como">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 lg:py-32">
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <h2 id="titulo-como" class="h2-declaracion lg:col-span-7">Método de trabajo en cuatro etapas</h2>
+      <p class="bajada max-w-[52ch] text-pobit-200 lg:col-span-5">
+        Es el mismo para los tres servicios. Lo que cambia es qué se construye en la tercera etapa.
+      </p>
+    </div>
+    {/* En escritorio cada paso usa las cuatro filas del riel (nodo, título, texto y "Recibís"), así quedan alineadas entre columnas. */}
+    <ol class="mt-11 grid lg:mt-20 lg:grid-cols-4 lg:gap-x-8" data-cola="480">
       {
         pasos.map((p, i) => (
-          <li class="grid grid-cols-[2.75rem_1fr] gap-x-5 lg:block" data-mov="paso">
-            <div class="flex flex-col items-center lg:flex-row lg:gap-4">
+          <li class="grid grid-cols-[2.75rem_1fr] gap-x-5 lg:row-span-4 lg:grid-cols-1 lg:grid-rows-subgrid" data-mov="paso" data-umbral="0.4">
+            <div class="flex flex-col items-center lg:flex-row">
               <span
                 data-num
-                class="grid size-11 shrink-0 place-items-center rounded-full bg-pobit-700 font-display text-lg font-extrabold text-white"
+                class="grid size-11 shrink-0 place-items-center rounded-full bg-brote font-display text-lg font-extrabold text-noche"
                 aria-hidden="true"
               >
                 {i + 1}
               </span>
               {i < pasos.length - 1 && (
-                <span data-linea class="my-2 w-px flex-1 bg-pobit-200 lg:my-0 lg:h-px lg:w-auto" aria-hidden="true" />
+                <span data-linea class="w-0.5 flex-1 lg:-mr-8 lg:h-0.5 lg:w-auto" aria-hidden="true" />
               )}
             </div>
-            <div data-texto class:list={["lg:mt-5", i < pasos.length - 1 ? "pb-10 lg:pb-0" : ""]}>
-              <h3 class="pt-2 text-xl font-bold lg:pt-0">{p.titulo}</h3>
-              <p class="mt-3 max-w-[52ch] leading-relaxed text-tinta-suave lg:max-w-[38ch]">{p.texto}</p>
-              <p class="mt-4 font-semibold text-pobit-800">{p.recibis}</p>
+            <div class:list={["lg:contents", { "pb-10": i < pasos.length - 1 }]}>
+              <h3 class="pt-1.5 text-xl font-bold leading-snug lg:pt-7 lg:text-[1.375rem]">{p.titulo}</h3>
+              <p class="mt-3 max-w-[52ch] text-[1.0625rem] leading-relaxed text-pobit-200">{p.texto}</p>
+              <p class="mt-4 flex max-w-[52ch] gap-2.5 text-[1.0625rem] leading-normal">
+                <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+                <span><strong class="font-semibold">Recibís:</strong> {p.recibis}</span>
+              </p>
             </div>
           </li>
         ))
       }
     </ol>
+    {
+      otrosServicios && (
+        <div class="mt-16 border-t border-pobit-800 pt-10 lg:mt-26 lg:pt-14">
+          <IndiceServicios variante="en-banda" titulo="Otros servicios" excluir={["consultas-por-whatsapp"]} todos />
+        </div>
+      )
+    }
   </div>
 </section>
+
+<style>
+  /* Sobre noche, el anillo de foco verde hoja apenas se distingue. */
+  section :global(:focus-visible) {
+    outline-color: var(--color-pobit-200);
+  }
+</style>

@@ -33,9 +33,9 @@ const servicios = [
   },
 ];
 
-// Las firmas se animan una vez al entrar: axe mide el estado final.
+// Las firmas se animan una vez al entrar: axe mide el estado final. El riel del método, atado al scroll, se descarta.
 async function esperarAnimaciones(page: Page) {
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState !== "running"));
 }
 
 async function sinViolacionesDeAxe(page: Page) {
