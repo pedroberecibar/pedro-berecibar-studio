@@ -11,6 +11,8 @@
 // Atributos para los componentes:
 // - data-mov="<tipo>" o data-escena: la pieza que aparece. Recibe .visto una sola vez.
 // - data-umbral="0.4": arranca cuando se ve esa parte de la pieza (para las piezas grandes). Sin el atributo, 0.1.
+// - data-cola="480" en el contenedor: sus piezas van de a una. Cada una espera en --r a que pasen esos milisegundos
+//   desde que arrancó la anterior, lleguen juntas a la pantalla o no.
 // - data-contar: el número cuenta desde 0, en la pieza que aparece o adentro de ella. Solo para mediciones.
 ---
 
@@ -80,7 +82,24 @@
     return alto > 0 ? entrada.intersectionRect.height / alto : 1;
   }
 
+  // Cuándo queda libre cada cola, en el reloj de performance.now().
+  const colas = new WeakMap<Element, number>();
+
+  function ponerEnCola(el: HTMLElement): void {
+    const cola = el.parentElement;
+    if (!cola?.dataset.cola) return;
+    const ahora = performance.now();
+    const turno = Math.max(ahora, colas.get(cola) ?? 0);
+    colas.set(cola, turno + Number(cola.dataset.cola));
+    el.style.setProperty("--r", `${Math.round(turno - ahora)}ms`);
+  }
+
   async function revelar(el: HTMLElement): Promise<void> {
+    if (el.classList.contains("visto")) return;
+    // Una cola se llena siempre desde el principio, también si se llega desde abajo.
+    const previa = el.parentElement?.dataset.cola ? el.previousElementSibling : null;
+    if (previa instanceof HTMLElement) void revelar(previa);
+    ponerEnCola(el);
     if (el.hasAttribute("data-escena")) await esperarTransicion();
     el.classList.add("visto");
     if (!quieto()) {

@@ -137,8 +137,8 @@ components:
     rounded: "{rounded.boton}"
     padding: "4px 10px"
   step-number:
-    backgroundColor: "{colors.pobit-700}"
-    textColor: "{colors.blanco}"
+    backgroundColor: "{colors.pobit-100}"
+    textColor: "{colors.pobit-900}"
     rounded: "{rounded.boton}"
     size: "2.75rem"
 ---
@@ -176,11 +176,11 @@ Se rechaza la versión de plantilla: tres tarjetas iguales con íconos, azul gen
 Paleta fría y terrosa: verdes de la misma familia, tinta casi negra con tinte verde y un amarillo de marcador como único contraste cálido.
 
 ### Primary
-- **Verde Pobit** (#0e5a47): campo de marca. Botón primario, burbuja del bot, número de paso, barras de "respondidas solas" y la banda de contacto.
+- **Verde Pobit** (#0e5a47): campo de marca. Botón primario, burbuja del bot, barras de "respondidas solas" y la banda de contacto.
 - **Verde Pobit hondo** (#0a4638): hover del botón primario, texto de énfasis verde ("Sin costo y sin compromiso.").
 - **Verde noche** (#08362b): superficie "noche" (la banda del método o del antes y después), fondo del pie y texto sobre el callout de garantía.
 - **Verde hoja** (#1f8a6c): tildes, punto del wordmark, anillo de foco. Nunca como fondo grande.
-- **Verdes claros** (#eef6f2, #d6ebe1, #a9d3c0): el #d6ebe1 es la superficie "brote". Además, callout de garantía, avatar, barras de "pasadas a una persona", conectores entre pasos y texto sobre la banda verde.
+- **Verdes claros** (#eef6f2, #d6ebe1, #a9d3c0): el #d6ebe1 es la superficie "brote". Además, callout de garantía, avatar, barras de "pasadas a una persona", riel y nodos del método, y texto sobre noche y verde.
 
 ### Tertiary
 - **Resaltador** (#ffd84d): el marcador amarillo. Marca lo que el sistema hizo solo: lo que el bot resolvió, lo que su reporte destaca (la fila "Cemento 50 kg"), los precios que la planilla actualizó sola y el paso que el sistema cumplió sin intervención. Además, `::selection`.
@@ -263,7 +263,7 @@ Profundidad corta y ambiental, teñida con la tinta (rgb 16 32 27). Las superfic
 
 - **Píldora** (999px): todos los botones, chips y números de paso.
 - **Tarjeta** (20px): tarjetas, figura del reporte, marco de foto. La tarjeta solapada del hero usa 1.25rem (el mismo valor).
-- **Chico** (12px): callout de garantía. Las barras del gráfico usan 8px y las marcas de resaltado 6px.
+- **Chico** (12px): recuadro de garantía. Las barras del gráfico usan 8px y las marcas de resaltado 6px.
 - **Celular:** bisel de 2.4rem con pantalla interior de 1.95rem (radio concéntrico con 0.625rem de bisel).
 - **Burbujas:** 1.1rem con la esquina del lado del hablante cerrada a 0.35rem.
 - **Bordes:** 1px en línea (#dde3dc); el botón secundario usa tinta al 15%.
@@ -293,6 +293,8 @@ Links 500 a 0.9375rem en tinta suave, hover a tinta, separados 32px. Ancla a sec
 ### Fila de servicio
 Lista con divisores de 1px y sin tarjetas (`IndiceServicios`). Cada fila es un solo link y muestra el nombre del servicio en display 700 (1.5rem, 1.75rem desde md), la bajada (`resultado`) en tinta, el apoyo (`problema`, sin comillas) en tinta suave, en `/servicios` una línea de plazo y precio en 600 (`datos`), la firma mini y "Ver el servicio" en verde Pobit 600 con flecha que se corre 4px en hover. 7/5 desde md; en celular se apila (texto, firma, link) con 2rem de relleno vertical, así que el objetivo táctil ocupa todo el ancho. Hover: fondo de tinta al 3%. Se excluyen ids con `excluir` (el bot en la home, el servicio actual en su subpágina). Con `titulo` abre con un h2 y sube un borde superior; sin `titulo` se rotula "Servicios" y sigue a un hero.
 
+La prop `variante` cambia la densidad. `lista` (por defecto) es la de arriba. `compacta` usa título h2 compacto y filas bajas, con texto, firma y link en una sola línea desde lg: es el cierre de una subpágina. `en-banda` es la misma fila sin fondo ni márgenes propios, con h3 y colores para noche. En las dos últimas, al pasar el puntero la firma mini repite el barrido de su marca.
+
 ### Lists
 Listas con divisores de 1px en línea. "Incluye" con tilde verde hoja; "No incluye" con guión en tinta suave al 70%. Preguntas en `<details>` con un "+" que gira 45° (300ms).
 
@@ -315,13 +317,13 @@ Ventana de aplicación sin marca, con barra mostrador, título "Pedidos" y chip 
 Las tres firmas (celular, planilla, pantalla) comparten la prop `tamano`. **Grande** (máx. 25–26rem) va en el hero de cada subpágina y tiene su escena animada, que arranca cuando la transición de página terminó. **Mini** (máx. 17rem) va en la fila de servicio: no tiene escena, solo se pinta su marca amarilla cuando la fila entra; lleva `aria-hidden` y su texto equivalente es el de la fila. Las dos llevan el chip "Ejemplo" y están dibujadas con HTML, SVG y tokens, sin imágenes.
 
 ### La banda del método
-Bloque noche a todo el ancho, con h2 declaración en blanco. Los cuatro pasos van unidos por un riel (horizontal en escritorio, vertical en celular) con nodos de 2.75rem, y el riel completo es el protagonista: no hay números gigantes. Cada paso lleva título, una línea y lo que el dueño recibe, con tilde. Al pie, separado por una línea `pobit-800`, va el índice de servicios "en banda", con la firma mini sobre una placa blanca.
+Bloque noche a todo el ancho, con h2 declaración en blanco. Los cuatro pasos van unidos por un riel (horizontal en escritorio, vertical en celular) con nodos de 2.75rem, y el riel completo es el protagonista: no hay números gigantes. Cada paso lleva título, un texto corto y lo que el dueño recibe ("Recibís: …"), con tilde; en escritorio esas filas se alinean entre columnas. Al pie, separado por una línea `pobit-800`, va el índice de servicios "en banda" (prop `otrosServicios` de `ComoFunciona`), con la firma mini sobre una placa blanca. El foco se marca en `pobit-200`.
 
 ### El reporte protagonista
 La hoja del signature a las 12 columnas sobre mostrador: la cifra a la izquierda, las barras al centro y "Lo más consultado" a la derecha. "Ejemplo con datos inventados" va dentro de la misma figura que la cifra. Sin fila de cifras de apoyo. El título va centrado arriba, en h2 estándar. Los totales se calculan de los mismos días que dibujan las barras. En celular se apila: cifra, barras y lista.
 
 ### La tarjeta de precio
-Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El precio va en `cifra`, la garantía en un recuadro brote, y "No incluye" visible y más chico.
+Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante. El número va en `cifra` y la moneda a 2rem; la garantía va en un recuadro brote, y "No incluye" visible y más chico.
 
 ### La persona con el contacto
 Bloque verde Pobit de cierre: foto real a la izquierda y, a la derecha, el título, dos líneas de bio y los botones. Sin foto queda solo el texto, sin recuadro provisorio.
@@ -341,13 +343,14 @@ Están en `@theme static` de `src/styles/global.css`.
 | Llegada | `--ease-salida` | `--duration-larga` 550ms | Filas, "después" |
 | Charla | `--ease-charla` `cubic-bezier(0.2, 0.9, 0.3, 1)` | `--duration-charla` 220ms | Burbujas. Las pausas largas van entre mensaje y mensaje |
 | Medición | `--ease-medicion` `cubic-bezier(0.22, 1, 0.36, 1)` | `--duration-medicion` 900ms | Barras. El conteo dura 1200ms |
+| Profundidad | `--ease-salida` | `--duration-profundidad` 700ms | La tarjeta de precio, de plana a flotante |
 | Dibujo | `--ease-morph` `cubic-bezier(0.65, 0, 0.35, 1)` | `--duration-dibujo` 520ms | Tildes y líneas |
 | Barrido | `--ease-morph` | `--duration-barrido` 700ms | Resaltador |
 | Escena | `--ease-salida` | `--duration-escena` 900ms | Banda de cierre |
 | Cruce de páginas | `--ease-salida` | `--duration-cruce` 280ms | Solo opacidad |
 
 - **Generales:** `--duration-corta` 150ms (feedback y salidas) y `--duration-media` 350ms (estado, capa). `--ease-entrada` para lo que se va; `--ease-suave` y `--ease-cierre` para capas que se abren y cierran a la vista. Sin rebote ni elástico.
-- **Espaciales:** `--distancia-corta` 6px, `--distancia-media` 16px, `--distancia-larga` 32px, `--desenfoque-suave` 4px, `--escala-desde` 0.92, `--escala-nodo` 0.6. Todo desplazamiento, escala o desenfoque sale de acá, para que el modo reducido funcione sin escribir otra versión.
+- **Espaciales:** `--distancia-corta` 6px, `--distancia-media` 16px, `--distancia-larga` 32px, `--desenfoque-suave` 4px, `--escala-desde` 0.92. Todo desplazamiento, escala o desenfoque sale de acá, para que el modo reducido funcione sin escribir otra versión.
 - Lo que se cierra es más rápido que lo que se abre: el menú abre en 420ms y cierra en 220ms; el acordeón, 350 y 200ms.
 - Como máximo 3 animaciones a la vez por pantalla. Un solo movimiento atado al scroll en todo el sitio: el riel del método, en celular.
 
@@ -355,9 +358,10 @@ Están en `@theme static` de `src/styles/global.css`.
 Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con el 10% visible; las piezas grandes llevan `data-umbral="0.4"` y arrancan con el 40%.
 - **El reporte:** cifra, barras y lista tienen cada una su disparo, con el 40% visible: en escritorio entran juntas y en celular, una por una. La cifra cuenta hasta 143 (1200ms) mientras las barras crecen desde la base con `scaleY`, cada 60ms; después el resaltador marca "respondidas por el bot" y, por último, "Cemento 50 kg". `--m` dice cuándo le toca a cada marca.
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
-- **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve.
-- **Pasos del método:** el número aparece, su línea se llena hacia el paso siguiente (`background-size`) y el texto se descubre con `clip-path`. En escritorio se encadenan; en celular cada paso se dispara al llegar.
+- **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve. Las filas bajas (`compacta` y `en-banda`) recorren 16px, con 90ms entre una y otra; las altas, 32px y 110ms.
+- **Riel del método:** cada nodo pasa de anillo a relleno y su línea se llena hacia el paso siguiente (`background-size`). El texto está quieto y a la vista. Los pasos van en cola, de a uno cada 480ms (`data-cola`), siempre desde el primero: el nodo se empieza a llenar cuando su línea está por llegar. En celular el riel va atado al scroll (`animation-timeline: view()`): se llena hasta el 60% del alto de la pantalla y vuelve atrás al subir. Con movimiento reducido, o sin `animation-timeline`, se llena por tiempo al llegar a cada paso.
 - **Precio:** no cuenta. El conteo (`data-contar`) se permite solo en mediciones.
+- **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
 - **Antes y después:** el "después" llega 300ms después.
 - **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y marca solo "lo que el sistema hizo solo".

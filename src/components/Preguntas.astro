@@ -1,45 +1,55 @@
 ---
+import { site } from "../data/site";
+import { linkWhatsApp } from "../lib/whatsapp";
+import { mensajeConOrigen } from "../lib/origen";
+
 const preguntas = [
   {
-    p: "WhatsApp ya trae un bot. ¿Para qué necesito esto?",
-    r: "El de WhatsApp contesta en general, pero no sabe si tenés un producto ni cuánto sale. El que armo lee tu lista de precios y tu stock, te pasa lo que no puede resolver y cada lunes te muestra qué pasó.",
+    p: "WhatsApp ya trae respuestas automáticas. ¿Para qué necesito un bot?",
+    r: "Las respuestas que trae WhatsApp Business son generales: no saben si tenés un producto ni cuánto sale. El bot de Pobit lee tu lista y tu stock, y deriva a una persona lo que no puede resolver.",
   },
   {
     p: "¿Y si el bot le contesta cualquier cosa a un cliente?",
-    r: "Responde solo con lo que está en tu lista. Si la consulta no está ahí, o es un reclamo, se la pasa a una persona y te avisa. Antes de prenderlo lo probamos juntos con consultas reales.",
+    r: "El bot responde únicamente con lo que figura en tu lista. Si la consulta no está ahí, o es un reclamo, la deriva a una persona y te avisa. Antes de activarlo, se prueba con consultas reales de tu comercio.",
   },
   {
-    p: "¿Qué pasa si no funciona como esperaba?",
-    r: "Antes de empezar fijamos un número para decir que funciona. Si no se cumple, lo ajusto sin cobrarte hasta 2 semanas más, y si aun así no llega, te devuelvo la mitad del piloto.",
+    p: "¿Funciona con mi planilla o mi sistema de gestión?",
+    r: "Funciona con una planilla de Excel o de Google Sheets. Con un sistema de gestión, depende de si permite leer precios y stock; si no lo permite, se usa una planilla que se actualiza desde el sistema. Si la lista todavía no está ordenada, ese es el primer paso.",
   },
   {
     p: "Trabajás solo. ¿Qué pasa si un día no estás?",
-    r: "Todo queda a tu nombre: la cuenta, los datos y el código, con la documentación de cómo funciona. No quedás atado a mí para seguir usándolo.",
-  },
-  {
-    p: "No tengo una lista de precios ordenada. ¿Sirve igual?",
-    r: "Primero hay que ordenarla, y eso lo vemos en el diagnóstico. A veces el primer paso es justamente ese, y el bot viene después.",
+    r: "Las cuentas, los datos y el código quedan a tu nombre, con documentación de cómo funciona. Otro desarrollador puede continuarlo sin depender de Pobit.",
   },
 ];
+const whatsapp = linkWhatsApp(
+  site.whatsapp,
+  mensajeConOrigen("Hola Pedro, quiero consultar por el bot de WhatsApp para mi comercio.", Astro.url.pathname),
+);
 ---
 
-<section id="preguntas" class="border-t border-linea bg-white" aria-labelledby="titulo-preguntas">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 pb-20 pt-16 md:px-8 md:pb-28 md:pt-20 lg:grid-cols-12">
-    <h2 id="titulo-preguntas" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
-      Lo que me preguntan antes de arrancar.
-    </h2>
-    <div class="acordeon divide-y divide-linea border-y border-linea lg:col-span-7">
+<section id="preguntas" class="bg-brote" aria-labelledby="titulo-preguntas">
+  <div class="mx-auto max-w-[46rem] px-5 py-14 md:px-8 lg:py-18">
+    <h2 id="titulo-preguntas" class="h2-compacto text-center">Preguntas antes de empezar</h2>
+    <div class="acordeon mt-8 divide-y divide-pobit-200 border-y border-pobit-200 lg:mt-10">
       {
         preguntas.map((q) => (
-          <details class="group py-1">
-            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold marker:hidden">
-              {q.p}
-              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
+          <details class="group">
+            <summary class="flex min-h-17 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug marker:hidden md:text-xl md:leading-snug">
+              <span class="text-balance">{q.p}</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-[1.375rem] shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
             </summary>
-            <p class="max-w-[62ch] pb-6 leading-relaxed text-tinta-suave">{q.r}</p>
+            <p class="cuerpo max-w-[60ch] pb-6 text-tinta-suave">{q.r}</p>
           </details>
         ))
       }
     </div>
+    {
+      whatsapp && (
+        <p class="mt-8 text-center">
+          ¿Tenés otra pregunta?{" "}
+          <a href={whatsapp} class="inline-block py-2 font-semibold text-pobit-700 underline hover:text-pobit-900">Consultala por WhatsApp</a>
+        </p>
+      )
+    }
   </div>
 </section>
