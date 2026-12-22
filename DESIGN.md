@@ -355,8 +355,8 @@ Cada una ocurre una sola vez. El disparo depende de la pieza: por defecto, con e
 - **Tildes de "Qué incluye":** se dibujan con `stroke-dashoffset`, uno tras otro (130ms).
 - **Filas del índice de servicios:** entran desde la izquierda, escalonadas. El divisor no se mueve.
 - **Pasos del método:** el número aparece, su línea se llena hacia el paso siguiente (`background-size`) y el texto se descubre con `clip-path`. En escritorio se encadenan; en celular cada paso se dispara al llegar.
-- **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Precio:** no cuenta. El conteo (`data-contar`) se permite solo en mediciones.
+- **Tarjeta de precio:** pasa de plana a flotante: sube 16px y su sombra aparece en opacidad (700ms). Después se dibujan sus tildes. Está a la vista desde el principio.
 - **Banda de cierre:** el verde se abre con `clip-path` desde adentro hasta el ancho completo.
 - **Antes y después:** el "después" llega 300ms después.
 - **Firmas y la charla del hero:** son escenas con su propia secuencia y arrancan cuando ya se ven. El resaltador amarillo se pasa de izquierda a derecha y marca solo "lo que el sistema hizo solo".
