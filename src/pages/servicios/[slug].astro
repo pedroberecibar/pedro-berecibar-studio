@@ -6,6 +6,7 @@ import Firma from "../../components/firmas/Firma.astro";
 import Marca from "../../components/firmas/Marca.astro";
 import IndiceServicios from "../../components/servicios/IndiceServicios.astro";
 import Contacto from "../../components/Contacto.astro";
+import Acordeon from "../../components/Acordeon.astro";
 import Footer from "../../components/Footer.astro";
 import { oferta } from "../../data/oferta";
 import { nodosDeServicio } from "../../lib/schema";
@@ -18,6 +19,8 @@ export async function getStaticPaths() {
 const { servicio } = Astro.props;
 const s = servicio.data;
 const publicado = s.precio === "publicado";
+// "USD 400": la moneda va más chica que el número, que es la cifra del bloque.
+const [moneda, monto] = oferta.piloto.desde.split(" ");
 // Une las dos últimas palabras para que un texto no termine en una palabra sola.
 const ligar = (texto: string) => texto.replace(/ (\S+)$/, "\u00a0$1");
 // La frase de "después" que marca el resaltador: lo que el sistema hace sin que nadie lo haga a mano.
@@ -68,7 +71,7 @@ const jsonLd = nodosDeServicio(Astro.site?.origin ?? "https://pobit.com.ar", ser
     </section>
 
     <section class="bg-noche text-white" aria-labelledby="titulo-antes-despues">
-      <div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-[6.5rem]">
+      <div class="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-[6.5rem]">
         <h2 id="titulo-antes-despues" class="h2-estandar">Antes y después</h2>
         <div class="mt-8 grid gap-3 md:mt-12 md:grid-cols-2 md:gap-6" data-mov="contraste" data-umbral="0.65">
           <div class="rounded-tarjeta bg-pobit-800 p-6 text-pobit-200 md:p-10">
@@ -86,150 +89,125 @@ const jsonLd = nodosDeServicio(Astro.site?.origin ?? "https://pobit.com.ar", ser
       </div>
     </section>
 
-    <section id="alcance" class="border-t border-linea bg-white" aria-labelledby="titulo-incluye">
-      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <h2 id="titulo-incluye" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:text-[2.25rem]">
-            Qué incluye y qué no.
-          </h2>
-          <p class="mt-5 max-w-[46ch] leading-relaxed text-tinta-suave">{s.paraQuien}</p>
-        </div>
-        <div class="grid gap-10 sm:grid-cols-2 lg:col-span-7">
-          <div>
-            <h3 class="font-display text-base font-bold">Qué incluye</h3>
-            <ul class="mt-4 space-y-3" data-mov="tildes" data-escalonar data-paso="130" data-tope="650">
+    <section id="alcance" class="bg-mostrador" aria-labelledby="titulo-alcance">
+      <div class="mx-auto max-w-[68rem] px-4 py-12 md:px-8 md:py-[6.5rem]">
+        <h2 id="titulo-alcance" class="h2-estandar text-center">Alcance, plazo y precio</h2>
+        <div class="relative mt-8 rounded-tarjeta border border-linea bg-white md:mt-12" data-mov="tarjeta" data-umbral="0.4">
+          <div class="grid lg:grid-cols-12">
+            {/* Va primero en el documento: en celular, el plazo y el precio se leen antes que el detalle. */}
+            <div class="rounded-t-[calc(var(--radius-tarjeta)-1px)] bg-brote px-5 py-7 sm:p-10 lg:order-last lg:col-span-5 lg:rounded-tl-none">
+              <dl class="space-y-6">
+                <div>
+                  <dt class="font-display text-base font-bold text-pobit-800">Plazo</dt>
+                  <dd class="mt-2 text-lg font-semibold leading-snug">{ligar(s.plazo)}</dd>
+                </div>
+                <div>
+                  <dt class="font-display text-base font-bold text-pobit-800">Precio</dt>
+                  <dd class="mt-2">
+                    {
+                      publicado ? (
+                        <>
+                          <p class="flex flex-wrap items-baseline gap-x-2.5">
+                            <span class="text-lg text-tinta-suave">desde</span>{" "}
+                            <span class="flex items-baseline gap-2.5">
+                              <span class="font-display text-[2rem] font-extrabold leading-none">{moneda}</span>{" "}<span class="cifra">{monto}</span>
+                            </span>
+                          </p>
+                          <p class="mt-3 text-[0.9375rem] leading-normal text-tinta-suave">{oferta.piloto.nota}.</p>
+                        </>
+                      ) : (
+                        <p class="max-w-[40ch] font-display text-xl font-bold leading-snug text-pobit-900">
+                          Se cotiza después del relevamiento, en una propuesta de una página con alcance, plazo y precio cerrado.
+                        </p>
+                      )
+                    }
+                  </dd>
+                </div>
+              </dl>
+              <a
+                href="#contacto"
+                class="boton mt-7 flex min-h-13 w-full items-center justify-center rounded-boton bg-pobit-700 px-6 text-center text-[1.0625rem] font-semibold text-white no-underline hover:bg-pobit-800"
+                >Agendá una reunión sin costo</a
+              >
               {
-                s.entregables.map((t) => (
-                  <li class="flex gap-3 leading-snug">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" pathLength="1" /></svg>
-                    <span>{t}</span>
-                  </li>
-                ))
+                publicado && (
+                  <div class="mt-6 rounded-chico bg-white p-5 text-pobit-900">
+                    <p class="font-semibold">Garantía</p>
+                    <p class="mt-1.5 max-w-[60ch] text-[0.9375rem] leading-relaxed">
+                      El resultado se acuerda por escrito antes de empezar. Si al final no se cumple, el ajuste sigue sin costo hasta{" "}
+                      {oferta.garantia.ajusteSinCosto}. Si aun así no se cumple, se devuelve {oferta.garantia.devolucion} del precio del piloto.
+                    </p>
+                  </div>
+                )
               }
-            </ul>
-          </div>
-          {
-            s.noIncluye.length > 0 && (
-              <div>
-                <h3 class="font-display text-base font-bold">Qué no incluye</h3>
-                <ul class="mt-4 space-y-3 text-tinta-suave">
-                  {
-                    s.noIncluye.map((t) => (
-                      <li class="flex gap-3 leading-snug">
-                        <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-tinta-suave/70" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10h10" /></svg>
-                        <span>{t}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
-            )
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="border-t border-linea bg-mostrador" aria-labelledby="titulo-medir">
-      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12">
-        <h2 id="titulo-medir" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
-          Cómo sabemos que funciona.
-        </h2>
-        <p class="max-w-[58ch] text-lg leading-relaxed lg:col-span-7">{s.comoSeMide}</p>
-      </div>
-    </section>
-
-    <section class="border-t border-linea bg-white" aria-labelledby="titulo-precio-servicio">
-      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-        <h2 id="titulo-precio-servicio" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
-          Plazo y precio.
-        </h2>
-        <div class="lg:col-span-7">
-          <dl class="divide-y divide-linea border-y border-linea">
-            <div class="grid gap-1 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
-              <dt class="text-tinta-suave">Plazo</dt>
-              <dd class="text-lg font-semibold">{ligar(s.plazo)}</dd>
             </div>
-            <div class="grid gap-1 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
-              <dt class="text-tinta-suave">Precio</dt>
-              <dd>
+            <div class="px-5 py-7 sm:p-10 lg:col-span-7">
+              <h3 class="text-base font-bold">Incluye</h3>
+              <ul class="mt-4 space-y-3" data-mov="tildes" data-umbral="0.5" data-escalonar data-paso="130" data-tope="650">
                 {
-                  publicado ? (
-                    <p class="flex flex-wrap items-baseline gap-x-2">
-                      <span class="text-tinta-suave">desde</span>
-                      <span class="tabular font-display text-5xl font-extrabold tracking-[-0.03em]" data-mov="precio">{oferta.piloto.desde}</span>
-                    </p>
-                  ) : (
-                    <p class="max-w-[46ch] text-lg leading-relaxed">
-                      Se cotiza después del relevamiento, en una propuesta de una página con alcance, plazo y precio cerrado.
-                    </p>
-                  )
+                  s.entregables.map((t) => (
+                    <li class="flex gap-3 leading-snug">
+                      <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-5 shrink-0 text-pobit-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" pathLength="1" /></svg>
+                      <span>{t}</span>
+                    </li>
+                  ))
                 }
-                {publicado && <p class="mt-2 text-[0.95rem] text-tinta-suave">{oferta.piloto.nota}.</p>}
-              </dd>
+              </ul>
+              {
+                s.noIncluye.length > 0 && (
+                  <>
+                    <h3 class="mt-8 text-[0.9375rem] font-bold text-tinta-suave">No incluye</h3>
+                    <ul class="mt-3 space-y-2 text-[0.9375rem] text-tinta-suave">
+                      {s.noIncluye.map((t) => (
+                        <li class="flex gap-3 leading-snug">
+                          <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-tinta-suave/70" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10h10" /></svg>
+                          <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )
+              }
+              <h3 class="mt-8 text-base font-bold">Para quién es</h3>
+              <p class="mt-3 max-w-[58ch] leading-relaxed">{s.paraQuien}</p>
             </div>
-          </dl>
-          {
-            publicado && (
-              <div class="mt-8 rounded-chico bg-pobit-50 p-5">
-                <p class="font-semibold text-pobit-900">Garantía</p>
-                <p class="mt-2 max-w-[50ch] text-[0.95rem] leading-relaxed text-pobit-900">
-                  El resultado se acuerda por escrito antes de empezar. Si al final no se cumple, el ajuste sigue sin costo hasta{" "}
-                  {oferta.garantia.ajusteSinCosto}. Si aun así no se cumple, se devuelve {oferta.garantia.devolucion} del precio del piloto.
-                </p>
-              </div>
-            )
-          }
+          </div>
+          <div class="grid gap-2 border-t border-linea px-5 py-6 sm:px-10 lg:grid-cols-[14rem_1fr] lg:items-baseline lg:gap-8 lg:py-8">
+            <h3 class="text-lg font-bold leading-snug">Cómo se mide el resultado</h3>
+            <p class="max-w-[62ch] leading-relaxed text-tinta-suave">{s.comoSeMide}</p>
+          </div>
+          <div class="rounded-b-[calc(var(--radius-tarjeta)-1px)] border-t border-linea bg-mostrador px-5 py-5 sm:px-10" data-soporte>
+            <h3 class="text-base font-bold">Después del proyecto</h3>
+            <p class="mt-1.5 max-w-[75ch] text-[0.9375rem] leading-relaxed text-tinta-suave">
+              {
+                publicado ? (
+                  <>
+                    Soporte opcional desde <strong class="font-semibold text-tinta">{oferta.soporte.desde} {oferta.soporte.periodo}</strong>,
+                    con revisión del funcionamiento y ajustes menores.
+                  </>
+                ) : (
+                  "Soporte opcional, con condiciones que se acuerdan en la propuesta."
+                )
+              }
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     {
       s.preguntas.length > 0 && (
-        <section class="border-t border-linea bg-mostrador" aria-labelledby="titulo-preguntas-servicio">
-          <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-            <h2 id="titulo-preguntas-servicio" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
-              Lo que suelen preguntar.
-            </h2>
-            <div class="acordeon divide-y divide-linea border-y border-linea lg:col-span-7">
-              {
-                s.preguntas.map((q) => (
-                  <details class="group py-1">
-                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold marker:hidden">
-                      {q.pregunta}
-                      <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5 shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
-                    </summary>
-                    <p class="max-w-[62ch] pb-6 leading-relaxed text-tinta-suave">{q.respuesta}</p>
-                  </details>
-                ))
-              }
-            </div>
+        <section class="bg-brote" aria-labelledby="titulo-preguntas-servicio">
+          <div class="mx-auto max-w-[46rem] px-5 py-12 md:px-8 md:py-14 lg:py-18">
+            <h2 id="titulo-preguntas-servicio" class="h2-compacto text-center">Preguntas sobre este servicio</h2>
+            <Acordeon preguntas={s.preguntas} />
           </div>
         </section>
       )
     }
 
-    <section class="border-t border-linea bg-white" aria-labelledby="titulo-soporte">
-      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12">
-        <h2 id="titulo-soporte" class="max-w-[16ch] text-3xl font-extrabold leading-tight md:text-[2.6rem] lg:col-span-5 lg:text-[2.25rem]">
-          Después del proyecto.
-        </h2>
-        <p class="max-w-[58ch] text-lg leading-relaxed text-tinta-suave lg:col-span-7">
-          {
-            publicado ? (
-              <>
-                Soporte opcional desde <strong class="font-semibold text-tinta">{oferta.soporte.desde} {oferta.soporte.periodo}</strong>,
-                con revisión del funcionamiento y ajustes menores.
-              </>
-            ) : (
-              "Soporte opcional, con condiciones que se acuerdan en la propuesta."
-            )
-          }
-        </p>
-      </div>
-    </section>
-
-    <IndiceServicios titulo="Otros servicios" excluir={[servicio.id]} fondo="mostrador" />
-    <Contacto servicio={s.titulo} nombrarServicio={servicio.id !== "consultas-por-whatsapp"} />
+    <IndiceServicios titulo="Otros servicios" excluir={[servicio.id]} variante="compacta" />
+    <Contacto conPersona servicio={s.titulo} nombrarServicio={servicio.id !== "consultas-por-whatsapp"} />
   </main>
   <Footer />
 </Base>

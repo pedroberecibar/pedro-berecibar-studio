@@ -233,6 +233,24 @@ test.describe("con movimiento", () => {
     await expect(page.locator("[data-escena] .msg-bot").first()).toHaveCSS("opacity", "1");
   });
 
+  test("sobre la burbuja verde el texto del resaltador se lee en todo el barrido", async ({ page }) => {
+    // Fundiendo el color, a mitad del barrido quedaban letras oscuras sobre verde y claras sobre amarillo.
+    await page.goto("/servicios/consultas-por-whatsapp");
+    const marca = page.locator("[data-escena] .msg-bot .marca");
+    const colores = await marca.evaluate((el) => {
+      const barrido = el.getAnimations()[0];
+      barrido.pause();
+      const { delay = 0, activeDuration } = barrido.effect!.getComputedTiming();
+      return [0, 0.5, 1].map((parte) => {
+        barrido.currentTime = delay + Number(activeDuration) * parte;
+        const c = getComputedStyle(el);
+        return [c.color, c.backgroundColor];
+      });
+    });
+    // Tinta sobre pobit-100 (y sobre el amarillo que lo tapa) en los tres momentos.
+    expect(colores).toEqual(Array(3).fill(["rgb(16, 32, 27)", "rgb(214, 235, 225)"]));
+  });
+
   test("el reporte se mide: la cifra cuenta hasta 143 y después pasa el resaltador", async ({ page }) => {
     await page.goto("/");
     const hoja = page.locator("figure[aria-labelledby=pie-reporte]");

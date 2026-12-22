@@ -206,7 +206,7 @@ Un bloque a todo el ancho usa una de estas cinco. Brote, noche y verde son roles
 Un panel dentro de noche usa `pobit-800`. Sobre verde o noche el texto secundario se tiñe de verde claro, nunca es gris. El verde hoja sobre noche da 3,12: sirve para íconos, no para texto.
 
 ### Named Rules
-**The Resaltador Rule.** El amarillo marca lo que el sistema hizo solo y nada más: nunca en botones, títulos ni decoración. No hay superficies amarillas, ni siquiera puntuales. Si un elemento amarillo no es algo que el sistema respondió, actualizó o descontó sin que nadie lo hiciera a mano, está mal. En las firmas lo pinta el componente `Marca`; no se escribe a mano.
+**The Resaltador Rule.** El amarillo marca lo que el sistema hizo solo y nada más: nunca en botones, títulos ni decoración. No hay superficies amarillas, ni siquiera puntuales. Si un elemento amarillo no es algo que el sistema respondió, actualizó o descontó sin que nadie lo hiciera a mano, está mal. En las firmas lo pinta el componente `Marca`; no se escribe a mano. Sobre una burbuja verde (`sobreOscuro`) el texto es tinta sobre una pastilla `pobit-100` que el marcador va tapando, así se lee en todo el barrido.
 
 **The Two Fields Rule.** Una página lleva como mucho dos campos de color fuertes: uno noche (el método, o el antes y después) y uno verde Pobit (el cierre), nunca contiguos. El pie queda aparte. En el resto, el verde vive en botones, burbujas y datos.
 
@@ -242,7 +242,7 @@ Los tamaños crecen de forma fluida entre 390 y 1440 px. Los roles con nombre en
 ## Layout
 
 - **Contenedor:** 72rem centrado, con 20px de margen en celular y 32px desde md.
-- **Anchos internos:** la tarjeta de precio, 56rem centrada. Preguntas, una columna angosta de 42rem centrada.
+- **Anchos internos:** la tarjeta de precio, 56rem centrada, y la de la oferta de una subpágina, 64rem. Preguntas, una columna angosta de 42rem centrada.
 - **Aire de sección** (celular → escritorio), según el peso del bloque: declaración 64 → 128px, estándar 48 → 104px, compacto 48 → 72px. En el celular el aire es más corto porque el cambio de superficie ya separa los bloques.
 - **Retícula:** 12 columnas desde lg (1024px). La partición cambia de bloque a bloque (7/5 en el hero, el reporte a las 12, columna centrada en precio y preguntas): repetir 5/7 en toda la página es una plantilla.
 - **Breakpoints:** los de Tailwind: sm 640px, md 768px, lg 1024px. El menú de links aparece recién en lg; antes queda solo el wordmark y el botón.
@@ -332,7 +332,9 @@ Una tarjeta destacada de 56rem con borde completo `pobit-200` y sombra flotante.
 Bloque verde Pobit de cierre (`Contacto` con `conPersona`): foto real 4:5 a la izquierda (4:3 en celular) y, a la derecha, el título, dos líneas de bio y los botones. La foto aparece sola cuando existe `src/assets/pedro.*`, sin metadatos EXIF. Sin foto, el título va arriba y debajo la persona en 5/12 y el contacto en 7/12, sin recuadro provisorio.
 
 ### La subpágina de un servicio
-Cinco bloques: la promesa con su firma, el antes y después sobre noche, la tarjeta de la oferta sobre mostrador (con la medición junto a la garantía), las preguntas sobre brote y el cierre.
+Cinco bloques: la promesa con su firma, el antes y después sobre noche, la tarjeta de la oferta sobre mostrador, las preguntas sobre brote y el cierre.
+
+La tarjeta de la oferta lleva a la izquierda qué incluye, qué no y para quién es. A la derecha, un panel brote con plazo, precio, el botón y la garantía (solo si el precio está publicado); en celular el panel va primero. Abajo, a todo el ancho, cómo se mide el resultado y el soporte. Se mueve como la tarjeta de precio. Las preguntas usan `Acordeon`, igual que la home. El cierre son los otros dos servicios en filas compactas y después `Contacto` con `conPersona`.
 
 ## Motion
 

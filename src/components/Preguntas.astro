@@ -1,24 +1,25 @@
 ---
+import Acordeon from "./Acordeon.astro";
 import { site } from "../data/site";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { mensajeConOrigen } from "../lib/origen";
 
 const preguntas = [
   {
-    p: "WhatsApp ya trae respuestas automáticas. ¿Para qué necesito un bot?",
-    r: "Las respuestas que trae WhatsApp Business son generales: no saben si tenés un producto ni cuánto sale. El bot de Pobit lee tu lista y tu stock, y deriva a una persona lo que no puede resolver.",
+    pregunta: "WhatsApp ya trae respuestas automáticas. ¿Para qué necesito un bot?",
+    respuesta: "Las respuestas que trae WhatsApp Business son generales: no saben si tenés un producto ni cuánto sale. El bot de Pobit lee tu lista y tu stock, y deriva a una persona lo que no puede resolver.",
   },
   {
-    p: "¿Y si el bot le contesta cualquier cosa a un cliente?",
-    r: "El bot responde únicamente con lo que figura en tu lista. Si la consulta no está ahí, o es un reclamo, la deriva a una persona y te avisa. Antes de activarlo, se prueba con consultas reales de tu comercio.",
+    pregunta: "¿Y si el bot le contesta cualquier cosa a un cliente?",
+    respuesta: "El bot responde únicamente con lo que figura en tu lista. Si la consulta no está ahí, o es un reclamo, la deriva a una persona y te avisa. Antes de activarlo, se prueba con consultas reales de tu comercio.",
   },
   {
-    p: "¿Funciona con mi planilla o mi sistema de gestión?",
-    r: "Funciona con una planilla de Excel o de Google Sheets. Con un sistema de gestión, depende de si permite leer precios y stock; si no lo permite, se usa una planilla que se actualiza desde el sistema. Si la lista todavía no está ordenada, ese es el primer paso.",
+    pregunta: "¿Funciona con mi planilla o mi sistema de gestión?",
+    respuesta: "Funciona con una planilla de Excel o de Google Sheets. Con un sistema de gestión, depende de si permite leer precios y stock; si no lo permite, se usa una planilla que se actualiza desde el sistema. Si la lista todavía no está ordenada, ese es el primer paso.",
   },
   {
-    p: "Trabajás solo. ¿Qué pasa si un día no estás?",
-    r: "Las cuentas, los datos y el código quedan a tu nombre, con documentación de cómo funciona. Otro desarrollador puede continuarlo sin depender de Pobit.",
+    pregunta: "Trabajás solo. ¿Qué pasa si un día no estás?",
+    respuesta: "Las cuentas, los datos y el código quedan a tu nombre, con documentación de cómo funciona. Otro desarrollador puede continuarlo sin depender de Pobit.",
   },
 ];
 const whatsapp = linkWhatsApp(
@@ -30,19 +31,7 @@ const whatsapp = linkWhatsApp(
 <section id="preguntas" class="bg-brote" aria-labelledby="titulo-preguntas">
   <div class="mx-auto max-w-[46rem] px-5 py-12 md:px-8 md:py-14 lg:py-18">
     <h2 id="titulo-preguntas" class="h2-compacto text-center">Preguntas antes de empezar</h2>
-    <div class="acordeon mt-7 divide-y md:mt-8 divide-pobit-200 border-y border-pobit-200 lg:mt-10">
-      {
-        preguntas.map((q) => (
-          <details class="group">
-            <summary class="flex min-h-17 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug marker:hidden md:text-xl md:leading-snug">
-              <span class="text-balance">{q.p}</span>
-              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-[1.375rem] shrink-0 text-pobit-700 transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg>
-            </summary>
-            <p class="cuerpo max-w-[60ch] pb-6 text-tinta-suave">{q.r}</p>
-          </details>
-        ))
-      }
-    </div>
+    <Acordeon preguntas={preguntas} />
     {
       whatsapp && (
         <p class="mt-6 text-center md:mt-8">

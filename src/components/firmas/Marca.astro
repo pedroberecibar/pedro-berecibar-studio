@@ -5,12 +5,14 @@ interface Props {
   anima?: boolean;
   /** Retraso de la animación, en segundos. */
   retraso?: number;
+  /** La marca está sobre una superficie oscura con texto claro: el texto no se funde, espera sobre una pastilla clara. */
+  sobreOscuro?: boolean;
 }
 
-const { anima = false, retraso = 0 } = Astro.props;
+const { anima = false, retraso = 0, sobreOscuro = false } = Astro.props;
 ---
 
-<mark class:list={["marca", { anima }]} style={`--r:${retraso}s`}><slot /></mark>
+<mark class:list={["marca", { anima, "sobre-oscuro": sobreOscuro }]} style={`--r:${retraso}s`}><slot /></mark>
 
 <style>
   .marca {
@@ -30,5 +32,12 @@ const { anima = false, retraso = 0 } = Astro.props;
   @keyframes marcar {
     from { color: inherit; }
     to { background-size: 100% 100%; }
+  }
+  /* Sobre la burbuja verde ese fundido dejaba a mitad del barrido letras oscuras sobre verde y claras sobre amarillo.
+     Ahí el texto es oscuro desde el principio, sobre una pastilla clara que el marcador va tapando. El !important le
+     gana al color de los keyframes, también al repetir el barrido con el puntero en el índice de servicios. */
+  .marca.sobre-oscuro {
+    background-color: var(--color-pobit-100);
+    color: var(--color-tinta) !important;
   }
 </style>
